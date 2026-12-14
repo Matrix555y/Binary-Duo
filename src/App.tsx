@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import BandCard from './BandCard';
+import Catalog from './Catalog';
 import Globe from './Globe';
-import { bands, cities, byCity, GENRES } from './lib/data';
+import { bands, GENRES } from './lib/data';
 import { loadStations, type Station } from './lib/radio';
 
 export default function App() {
   const [genre, setGenre] = useState('');
   const [cityId, setCity] = useState('');
+  const [region, setRegion] = useState('');
+  function selectCity(id: string) { setCity(id); setRegion(''); }
+  function selectRegion(name: string) { setRegion(name); setCity(''); }
   const [stations, setStations] = useState<Station[]>([]);
   const [radioState, setRadioState] = useState('Ищем радиостанции…');
   const [now, setNow] = useState<Station>();
@@ -23,13 +26,9 @@ export default function App() {
     audio.current!.src = s.url_resolved;
     audio.current!.play().catch(() => setStatus('Станция не отвечает, выберите другую'));
   };
-  const city = cities.find((c) => c.id === cityId);
-  const top = byCity(bands, genre);
-  const list = top.find((x) => x.city.id === cityId)?.bands ?? [];
-
   return (
     <>
-      <Globe bands={bands} genre={genre} stations={stations} focus={cityId} onCity={setCity} onStation={play} />
+      <Globe bands={bands} genre={genre} stations={stations} focus={cityId} region={region} onRegion={selectRegion} onCity={selectCity} onStation={play} />
 
       <header>
         <h1>Музыкальная карта</h1>
@@ -40,23 +39,7 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <aside>
-        {city ? (
-          <>
-            <button className="back" onClick={() => setCity('')}>Все города</button>
-            <h2>{city.name}</h2>
-            <p>{city.region}</p>
-            {!list.length && <p>В этом городе пока нет групп выбранного жанра</p>}
-            {list.map(b => <BandCard key={b.id} band={b} />)}
-          </>
-        ) : (
-          <>
-            <h2>Где играют</h2>
-            {!top.length && <p>Этого жанра пока нет в базе</p>}
-            {top.map((x) => <button className="row" key={x.city.id} onClick={() => setCity(x.city.id)}>{x.city.name}<b>{x.bands.length}</b></button>)}
-          </>
-        )}
-      </aside>
+      <aside><Catalog genre={genre} cityId={cityId} region={region} selectCity={selectCity} selectRegion={selectRegion} clear={() => selectCity('')} /></aside>
       <footer><strong>◉ Эфир</strong>
         <span>{now ? `${now.name}, ${now.country}. ${status}` : radioState || 'Зелёные точки — живое радио, нажмите на любую'}</span>
         <audio ref={audio} controls hidden={!now} onPlaying={() => setStatus('В эфире')} onError={() => setStatus('Станция не отвечает, выберите другую')} />
