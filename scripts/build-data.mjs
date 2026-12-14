@@ -53,11 +53,27 @@ const bands = read('bands').map((b) => {
   };
 });
 unique(bands);
+const concerts = read('concerts').map((concert) => {
+  const { id, cityId, title, venue, startsAt, sourceUrl } = concert;
+  const iso = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d[+-](?:0\d|1[0-4]):[0-5]\d$/;
+  const date = iso.exec(startsAt)?.[1];
+  check(cityId && cities.some((c) => c.id === cityId) && title && venue, 'Данные концерта: ' + id);
+  check(
+    date &&
+      Number.isFinite(Date.parse(date)) &&
+      new Date(date).toISOString().startsWith(date) &&
+      Number.isFinite(Date.parse(startsAt)),
+    'Дата концерта: ' + id
+  );
+  check(sourceUrl && new URL(sourceUrl).protocol === 'https:', 'Источник концерта: ' + id);
+  return { id, cityId, title, venue, startsAt, sourceUrl };
+});
+unique(concerts.map(({ id, title }) => ({ id, name: title })));
 if (process.argv.includes('--production'))
   check(
     bands.every((b) => b.verified && b.sourceUrl && !/^TEST BAND \d+$/.test(b.name)),
     'Остались непроверенные записи'
   );
-for (const [name, rows] of Object.entries({ cities, bands }))
+for (const [name, rows] of Object.entries({ cities, bands, concerts }))
   writeFileSync(`src/data/${name}.json`, JSON.stringify(rows));
-console.log(`Городов ${cities.length}, групп ${bands.length}`);
+console.log(`Городов ${cities.length}, групп ${bands.length}, концертов ${concerts.length}`);

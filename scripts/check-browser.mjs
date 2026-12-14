@@ -182,9 +182,33 @@ try {
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
         false
       );
+      await page.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
+      await page.getByRole('button', { name: 'Афиша', exact: true }).click();
+      const afisha = page.getByRole('dialog', { name: 'Якутск' });
+      const cityConcerts = page.getByRole('button', { name: /^Якутск/ });
+      await cityConcerts.click();
+      await afisha.waitFor();
+      await afisha.getByRole('heading', { name: 'Юбилейный концерт Германа Хатылаева' }).waitFor();
+      assert.equal(
+        await afisha.locator('time').first().getAttribute('datetime'),
+        '2026-12-19T16:00+09:00'
+      );
+      assert.match(await afisha.getByRole('link').first().getAttribute('href'), /^https:\/\//);
+      await page.keyboard.press('Escape');
+      await afisha.waitFor({ state: 'hidden' });
+      assert.equal(await cityConcerts.evaluate((node) => node === document.activeElement), true);
+      await page.getByRole('button', { name: '30 дней', exact: true }).click();
+      await cityConcerts.click();
+      await afisha.getByRole('heading', { name: 'Зима начинается с Якутии' }).waitFor();
+      await afisha.getByRole('button', { name: 'Закрыть афишу' }).click();
+      await afisha.waitFor({ state: 'hidden' });
+      await page.clock.setFixedTime(new Date('2027-03-01T00:00:00Z'));
+      await page.getByRole('button', { name: 'Каталог', exact: true }).click();
+      await page.getByRole('button', { name: 'Афиша', exact: true }).click();
+      await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
       assert.deepEqual(errors, []);
       console.log(
-        `${width} px: поиск, город, полигон, радио, экскурсия и ссылка на тур — пройдены`
+        `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`
       );
     } finally {
       await context.close();

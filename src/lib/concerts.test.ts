@@ -1,0 +1,23 @@
+import { expect, test } from 'vitest';
+import { upcomingConcerts, type ConcertPeriod } from './concerts';
+
+function eventsIn(cityId: string, now: string, days: ConcertPeriod) {
+  return (
+    upcomingConcerts(Date.parse(now), days).find(({ city }) => city.id === cityId)?.events ?? []
+  );
+}
+
+test('афиша учитывает местные сутки площадки и убирает прошедшие концерты', () => {
+  const localMorning = eventsIn('vladivostok', '2026-12-18T15:00:00Z', 7);
+  expect(localMorning[0]).toMatchObject({ id: 'vladivostok-carnival', today: true, time: '18:00' });
+  expect(eventsIn('vladivostok', '2026-12-19T08:01:00Z', 7)).toEqual([]);
+});
+
+test('период меняет количество концертов и порядок городов', () => {
+  const now = '2026-12-14T12:00:00Z';
+  expect(eventsIn('yakutsk', now, 7).some(({ id }) => id === 'yakutsk-winter')).toBe(false);
+  expect(eventsIn('yakutsk', now, 30).some(({ id }) => id === 'yakutsk-winter')).toBe(true);
+  const counts = upcomingConcerts(Date.parse(now), 30).map(({ events }) => events.length);
+  expect(counts).toEqual([...counts].sort((a, b) => b - a));
+  expect(upcomingConcerts(Date.parse('2027-03-01T00:00:00Z'), 30)).toEqual([]);
+});

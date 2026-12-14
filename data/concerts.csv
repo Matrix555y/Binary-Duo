@@ -1,0 +1,28 @@
+id,cityId,title,venue,startsAt,sourceUrl
+moscow-gergiev,moscow,Оркестр Большого театра и Валерий Гергиев,Зарядье,2026-12-14T19:00+03:00,https://zaryadyehall.ru/events/festival/9905/
+moscow-twilight,moscow,«Сумерки. Сага» · Nella Musica Orchestra,Дом музыки · Камерный зал,2026-12-17T19:00+03:00,https://www.mmdm.ru/event/sumerki-saga-nella-musica-orchestra?event_pk=6877
+moscow-lundstrem,moscow,Jingle Bells · Оркестр имени Олега Лундстрема,Дом музыки · Театральный зал,2026-12-17T19:00+03:00,https://www.mmdm.ru/event/jingle-bells-orkestr-imeni-o-lundstrema?event_pk=6878
+moscow-choir,moscow,Григорианское Рождество. Хор и орган,Дом музыки · Камерный зал,2026-12-20T19:00+03:00,https://www.mmdm.ru/event/grigorianskoe-rozhdestvo-hor-i-organ-1?event_pk=7349
+moscow-vienna,moscow,Новогодний концерт в Вене,Дом музыки · Светлановский зал,2026-12-20T19:00+03:00,https://www.mmdm.ru/event/novogodnij-koncert-v-vene-solisty-venskoj-opery?event_pk=7404
+moscow-jazz,moscow,Джаз — детям. Рождество,Дом музыки · Зал Шнитке,2026-12-26T13:00+03:00,https://www.mmdm.ru/event/dzhaz-detyam-rozhdestvo-interaktivnyj-koncert-1?event_pk=6815
+spb-basta,spb,Баста,Газпром Арена,2026-12-19T19:00+03:00,https://spb.kassir.ru/koncert/basta
+spb-trubetskoy,spb,Trubetskoy,Factory 3,2026-12-19T20:00+03:00,https://spb.kassir.ru/koncert/factory/trubetskoy_2026-12-19
+spb-kuzmin,spb,Владимир Кузьмин,БКЗ «Октябрьский»,2027-01-05T19:00+03:00,https://spb.kassir.ru/koncert/vladimir-kuzmin
+spb-mtv,spb,Рок-хиты MTV,Money Honey,2027-01-05T21:00+03:00,https://spb.kassir.ru/koncert/rok-hityi-mtv-novogodniy-shou-kontsert
+kaliningrad-miracle,kaliningrad,В ожидании чуда,Кафедральный собор,2026-12-19T18:00+02:00,https://kgd.afishagoroda.ru/events/koncert-v-ozhidanii-chuda-2026?at=1797696000000
+kaliningrad-organ,kaliningrad,Мировые шедевры на органе,Калининградская областная филармония,2026-12-20T18:00+02:00,https://filarmonia39.ru/afisha/mirovye-shedevry-na-organe-2026-12-20/
+kaliningrad-company,kaliningrad,Новый год в хорошей компании,Калининградская областная филармония,2026-12-24T19:00+02:00,https://filarmonia39.ru/afisha/novyy-god-v-khoroshey-kompanii-2026-24-12/
+kaliningrad-christmas,kaliningrad,Сияние Рождества,Калининградская областная филармония,2026-12-25T19:00+02:00,https://filarmonia39.ru/afisha/siyanie-rozhdestva-organ-i-saksofon/
+kaliningrad-jazz,kaliningrad,Золотые хиты джаза,Калининградская областная филармония,2026-12-29T18:30+02:00,https://filarmonia39.ru/afisha/zolotye-khity-dzhaza-29-12-2026/
+kazan-nutcracker,kazan,Щелкунчик. Путеводитель по музыкальным сказкам,ГБКЗ имени Салиха Сайдашева,2026-12-19T17:00+03:00,https://kuda-kazan.ru/place/gosudarstvennyj-bolshoj-koncertnyj-zal-im-salixa-sajdasheva/
+kazan-babadjanyan,kazan,Арно Бабаджанян. Мелодия,ГБКЗ имени Салиха Сайдашева,2026-12-20T18:00+03:00,https://kzn.kassir.ru/koncert/arno-babadjanyan-melodiya
+ekb-irony,ekb,"Ирония судьбы, или Новый год с Молодёжным оркестром",Свердловская филармония,2026-12-20T20:00+05:00,https://afishapoisk.ru/ekb/koncerty/ironiia-sudby-ili-novyi-god-s-molodeznym-orkestrom-72802
+nsk-amphibian,novosibirsk,Человек-амфибия,Новосибирская филармония · Камерный зал,2026-12-18T19:00+07:00,https://nsk.kassir.ru/koncert/chelovek-amfibiya
+nsk-serenades,novosibirsk,Вечер серенад. Продолжение…,Новосибирская филармония · Камерный зал,2026-12-20T18:00+07:00,https://nsk.kassir.ru/koncert/gauk-nso-novosibirskaya-filarmoniya/vecher-serenad-prodoljenie_2026-12-20
+yakutsk-khatylaev,yakutsk,Юбилейный концерт Германа Хатылаева,Государственный театр эстрады Республики Саха (Якутия),2026-12-19T16:00+09:00,https://artspace1977.ru/e/yubileynyy-kontsert-germana-khatylaeva-b67be2
+yakutsk-melodies,yakutsk,Мелодии родной земли,Центр культуры «Тускул»,2026-12-20T19:00+09:00,https://artspace1977.ru/e/kontsert-melodii-rodnoy-zemli-de9dad
+yakutsk-winter,yakutsk,Зима начинается с Якутии,Государственный театр эстрады Республики Саха (Якутия),2026-12-30T15:00+09:00,https://artspace1977.ru/e/kontsert-zima-nachinaetsya-s-yakutii-67e1d9
+yakutsk-tatiana,yakutsk,Татьянин день,Государственный театр эстрады Республики Саха (Якутия),2027-01-22T18:30+09:00,https://artspace1977.ru/e/kontsert-tatyanin-den-d87170
+vladivostok-carnival,vladivostok,Карнавальная ночь,Приморская краевая филармония,2026-12-19T18:00+10:00,https://vvo.burocultura.ru/events/karnavalnaya-noch-bolshoy-novogodniy-kontsert
+vladivostok-nutcracker,vladivostok,Щелкунчик-бал,Приморская краевая филармония,2026-12-26T18:00+10:00,https://afisha.org.ru/novogodnyaya-kontsertnaya-programma-shchelkunchik-bal-vladivostok-26-12-2026/
+vladivostok-blues,vladivostok,Легенды блюза · Blues Doctors,Концерт Холл,2027-01-07T19:00+10:00,https://afisha.org.ru/legendy-blyuza-s-simfonicheskim-orkestrom-blues-doctors-vladivostok-07-01-2027/

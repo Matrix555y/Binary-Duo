@@ -1,0 +1,132 @@
+import { useEffect, useRef } from 'react';
+import Icon from './Icon';
+import { concertCount, concertPeriods, type ConcertCity, type ConcertPeriod } from './lib/concerts';
+
+const shortDate = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const labelDate = (date: string) => shortDate.format(new Date(date));
+
+export function ConcertPanel({
+  listing,
+  period,
+  changePeriod,
+  openCity,
+}: {
+  listing: ConcertCity[];
+  period: ConcertPeriod;
+  changePeriod(days: ConcertPeriod): void;
+  openCity(id: string): void;
+}) {
+  const count = listing.reduce((total, { events }) => total + events.length, 0);
+  return (
+    <section className="catalog concert-panel" aria-labelledby="concert-heading">
+      <h2 id="concert-heading">Куда на концерт?</h2>
+      <p className="concert-meta" aria-live="polite">
+        {concertCount(count)} · Городов: {listing.length}
+      </p>
+      <div className="concert-periods" role="group" aria-label="Период афиши">
+        {concertPeriods.map((days) => (
+          <button
+            key={days}
+            className="action"
+            aria-pressed={period === days}
+            onClick={() => changePeriod(days)}
+          >
+            {days} дней
+          </button>
+        ))}
+      </div>
+      {listing.length ? (
+        <ul className="concert-cities">
+          {listing.map(({ city, events }) => (
+            <li key={city.id}>
+              <button className="row" onClick={() => openCity(city.id)} aria-haspopup="dialog">
+                <span>
+                  <strong>{city.name}</strong>
+                  <small>{events[0].today ? 'Сегодня' : labelDate(events[0].date)}</small>
+                </span>
+                <b>{concertCount(events.length)}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="empty">
+          {period < 30
+            ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
+            : 'На ближайшие 30 дней в подборке пока нет концертов.'}
+        </p>
+      )}
+      <p className="concert-checked">
+        Подборка по афишам площадок и билетных сервисов · 14 декабря 2026
+      </p>
+    </section>
+  );
+}
+
+export function ConcertPopup({ listing, close }: { listing: ConcertCity; close(): void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const node = dialog.current!;
+    const previous = document.activeElement;
+    node.showModal();
+    return () => {
+      node.close();
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return (
+    <dialog
+      className="dialog concert-popup"
+      ref={dialog}
+      aria-labelledby="concert-city"
+      aria-describedby="concert-info"
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <div className="dialog-body">
+        <div className="dialog-title">
+          <div>
+            <p className="concert-popup-label">
+              <Icon name="calendar" /> Афиша концертов
+            </p>
+            <h2 id="concert-city">{listing.city.name}</h2>
+          </div>
+          <button className="action icon-button" onClick={close} aria-label="Закрыть афишу">
+            <Icon name="close" />
+          </button>
+        </div>
+        <p id="concert-info" className="concert-meta">
+          {concertCount(listing.events.length)} · Местное время
+        </p>
+        <ol className="concert-events">
+          {listing.events.map((event) => (
+            <li key={event.id}>
+              <time dateTime={event.startsAt}>
+                {event.today ? 'Сегодня' : labelDate(event.date)} <span>{event.time}</span>
+              </time>
+              <div>
+                <h3>{event.title}</h3>
+                <p>{event.venue}</p>
+                <a
+                  href={event.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={'Открыть источник: ' + event.title}
+                >
+                  На сайте события <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="concert-checked">Расписание и наличие билетов уточняйте у площадки.</p>
+      </div>
+    </dialog>
+  );
+}

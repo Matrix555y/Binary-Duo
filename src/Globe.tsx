@@ -7,11 +7,15 @@ import Icon from './Icon';
 import { collection, point } from './mapFeatures';
 
 import type { Tour } from './lib/tour';
+import { concertCount, type ConcertCity } from './lib/concerts';
 
 interface Props {
   route: Tour;
   onInteract(): void;
   planning: boolean;
+  concertMode: boolean;
+  concertCities: ConcertCity[];
+  onConcertCity(id: string): void;
   bands: Band[];
   genre: string;
   stations: Station[];
@@ -106,13 +110,17 @@ export default function Globe(p: Props) {
       module.addLayers(m);
       regionIds.current = module.regions.features.map((f) => f.properties!.name);
       const hitLayers = () =>
-        callbacks.current.planning
-          ? ['cities', 'radio', 'radio-clusters']
-          : ['cities', 'radio', 'radio-clusters', 'regions'];
+        callbacks.current.concertMode
+          ? ['concerts']
+          : callbacks.current.planning
+            ? ['cities', 'radio', 'radio-clusters']
+            : ['cities', 'radio', 'radio-clusters', 'regions'];
       m.on('click', async (e) => {
         const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
         if (!hit) return;
-        if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
+        hideTip();
+        if (hit.layer.id === 'concerts') callbacks.current.onConcertCity(hit.properties.id);
+        else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
         else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
         else if (hit.layer.id === 'radio-clusters') {
           const source = m.getSource('radio') as GeoJSONSource;
@@ -165,16 +173,18 @@ export default function Globe(p: Props) {
           ? m.getFeatureState({ source: 'regions', id: hit.id }).count || 0
           : hit.properties.n;
         tip.textContent =
-          callbacks.current.planning && hit.layer.id === 'cities'
-            ? hit.properties.name +
-              (callbacks.current.route.stops.some((city) => city.id === hit.properties.id)
-                ? ' · убрать из маршрута'
-                : ' · добавить в маршрут')
-            : hit.layer.id === 'radio'
-              ? hit.properties.name
-              : hit.layer.id === 'radio-clusters'
-                ? 'Станций: ' + hit.properties.point_count + ' · открыть список'
-                : hit.properties.name + ' · групп: ' + count;
+          hit.layer.id === 'concerts'
+            ? hit.properties.name + ' · ' + concertCount(hit.properties.count)
+            : callbacks.current.planning && hit.layer.id === 'cities'
+              ? hit.properties.name +
+                (callbacks.current.route.stops.some((city) => city.id === hit.properties.id)
+                  ? ' · убрать из маршрута'
+                  : ' · добавить в маршрут')
+              : hit.layer.id === 'radio'
+                ? hit.properties.name
+                : hit.layer.id === 'radio-clusters'
+                  ? 'Станций: ' + hit.properties.point_count + ' · открыть список'
+                  : hit.properties.name + ' · групп: ' + count;
         tip.hidden = false;
         tip.style.left =
           Math.max(
@@ -277,6 +287,52 @@ export default function Globe(p: Props) {
     );
   }, [ready, p.bands, p.genre, p.planning, p.route]);
   useEffect(() => {
+    if (!ready) return;
+    const m = map.current!;
+    const concertLayers = ['concert-halo', 'concerts', 'concert-count'];
+    const catalogLayers = [
+      'regions',
+      'glow',
+      'cities',
+      'city-names',
+      'radio',
+      'radio-clusters',
+      'radio-cluster-count',
+      'on-air',
+    ];
+    for (const id of concertLayers)
+      m.setLayoutProperty(id, 'visibility', p.concertMode ? 'visible' : 'none');
+    for (const id of catalogLayers)
+      m.setLayoutProperty(id, 'visibility', p.concertMode ? 'none' : 'visible');
+    if (tooltip.current) tooltip.current.hidden = true;
+    m.getCanvas().style.cursor = '';
+    if (p.concertMode) {
+      setSpin(false);
+      m.flyTo({
+        center: home,
+        zoom: homeZoom(el.current!),
+        ...northUp,
+        duration: reduced() ? 0 : 850,
+      });
+    }
+  }, [ready, p.concertMode]);
+  useEffect(() => {
+    if (!ready) return;
+    (map.current!.getSource('concerts') as GeoJSONSource).setData(
+      collection(
+        p.concertCities.map(({ city, events }) =>
+          point([city.lon, city.lat], {
+            id: city.id,
+            name: city.name,
+            count: events.length,
+            radius: Math.min(7 + Math.sqrt(events.length) * 2, 19),
+          })
+        )
+      )
+    );
+    if (tooltip.current) tooltip.current.hidden = true;
+  }, [ready, p.concertCities]);
+  useEffect(() => {
     if (ready)
       (map.current!.getSource('radio') as GeoJSONSource).setData(
         collection(
@@ -363,7 +419,7 @@ export default function Globe(p: Props) {
   }, [ready, p.route]);
   function reset() {
     setSpin(false);
-    p.onCity('');
+    if (!p.concertMode) p.onCity('');
     map.current?.flyTo({
       center: home,
       zoom: homeZoom(el.current!),
@@ -386,24 +442,30 @@ export default function Globe(p: Props) {
       {failed ? (
         <>
           <p className="map-notice">
-            3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.
+            3D-карта недоступна на этом устройстве. Выберите город в списке.
           </p>
         </>
       ) : (
         <>
-          <div className="legend">
-            <span>Группы</span>
-            <button
-              type="button"
-              className="map-radio"
-              onClick={p.onOpenStations}
-              aria-label="Открыть радио на карте"
-              aria-haspopup="dialog"
-            >
-              <i />
-              Радио <b>{p.stations.length}</b>
-            </button>
-          </div>
+          {p.concertMode ? (
+            <div className="legend concert-legend">
+              <span>Концерты</span>
+            </div>
+          ) : (
+            <div className="legend">
+              <span>Группы</span>
+              <button
+                type="button"
+                className="map-radio"
+                onClick={p.onOpenStations}
+                aria-label="Открыть радио на карте"
+                aria-haspopup="dialog"
+              >
+                <i />
+                Радио <b>{p.stations.length}</b>
+              </button>
+            </div>
+          )}
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">
               <Icon name="home" />

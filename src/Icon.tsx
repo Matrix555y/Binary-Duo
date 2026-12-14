@@ -30,6 +30,7 @@ const paths = {
   next: <path d="m7 6 8 6-8 6zm10 0v12" />,
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
+  calendar: <path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16m-12 5h3m3 0h2" />,
   route: (
     <>
       <circle cx="6" cy="6" r="2" />

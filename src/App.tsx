@@ -14,6 +14,10 @@ import MapHero from './MapHero';
 import logo from './assets/favicon.svg?inline';
 import TourPanel from './TourPanel';
 import { readTourLink } from './lib/tourLink';
+import { ConcertPanel, ConcertPopup } from './Concerts';
+import { upcomingConcerts, type ConcertPeriod } from './lib/concerts';
+
+type Mode = 'catalog' | 'tour' | 'concerts';
 
 const Globe = lazy(() =>
   import('./Globe').catch(() => ({
@@ -34,7 +38,12 @@ export default function App() {
   const [genre, setGenre] = useState(linked.genre);
   const [cityId, setCity] = useState('');
   const [region, setRegion] = useState('');
-  const [tourMode, setTourMode] = useState(linked.ids.length > 0);
+  const [mode, setMode] = useState<Mode>(linked.ids.length ? 'tour' : 'catalog');
+  const tourMode = mode === 'tour';
+  const concertMode = mode === 'concerts';
+  const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
+  const [concertNow, setConcertNow] = useState(() => Date.now());
+  const [concertCity, setConcertCity] = useState('');
   const [cityIds, setCityIds] = useState(linked.ids);
   const [guide, setGuide] = useState<string[]>([]);
   const [introDismissed, setIntroDismissed] = useState(() => {
@@ -54,7 +63,27 @@ export default function App() {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
-  }, [cityId, region, tourMode]);
+  }, [cityId, region, mode]);
+  useEffect(() => {
+    if (!concertMode) return;
+    const update = () => setConcertNow(Date.now());
+    const timer = window.setInterval(update, 60_000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [concertMode]);
+  const concertListing = useMemo(
+    () => (concertMode ? upcomingConcerts(concertNow, concertPeriod) : []),
+    [concertMode, concertNow, concertPeriod]
+  );
+  const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
+
+  function openConcertCity(id: string) {
+    studio.tone();
+    setConcertCity(id);
+  }
   const radio = useRadio(),
     search = useSearch();
   const route = useMemo(() => planTour(tourMode ? cityIds : []), [tourMode, cityIds]);
@@ -67,7 +96,7 @@ export default function App() {
   function playFromList(station: Station) {
     setGuide([]);
     radio.play(station);
-    if (!tourMode) setRevealStation({ ...station });
+    if (mode === 'catalog') setRevealStation({ ...station });
   }
   function toggleTourCity(id: string) {
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
@@ -80,7 +109,7 @@ export default function App() {
     setGuide([]);
     setCity(id);
     setRegion('');
-    setTourMode(false);
+    setMode('catalog');
   }
   function selectRegion(name: string) {
     studio.tone();
@@ -88,18 +117,21 @@ export default function App() {
     setGuide([]);
     setRegion(name);
     setCity('');
-    setTourMode(false);
+    setMode('catalog');
   }
   function chooseGenre(id: string) {
     studio.tone();
     setGuide([]);
     setGenre(id);
   }
-  function changeMode(tour: boolean) {
+  function changeMode(next: Mode) {
+    if (next === mode) return;
     setGuide([]);
     setCity('');
     setRegion('');
-    setTourMode(tour);
+    setConcertCity('');
+    if (next === 'concerts') setConcertNow(Date.now());
+    setMode(next);
   }
   function dismissIntro() {
     setIntroDismissed(true);
@@ -117,7 +149,7 @@ export default function App() {
     );
     if (!order.length) return;
     dismissIntro();
-    setTourMode(false);
+    setMode('catalog');
     setRegion('');
     setCity(order[0]);
     setGuideTotal(order.length);
@@ -136,6 +168,7 @@ export default function App() {
   }, [guide.length, advanceExcursion]);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
+      if (concertPopup) return;
       if (event.key === 'Escape' && !dialog && guide.length) setGuide([]);
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
@@ -152,7 +185,7 @@ export default function App() {
     }
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
-  }, [dialog, guide.length]);
+  }, [dialog, guide.length, concertPopup]);
   useEffect(() => {
     if (!secret) return;
     const timer = setTimeout(() => setSecret(false), 3500);
@@ -169,7 +202,8 @@ export default function App() {
       },
     })),
     { label: 'Запустить экскурсию', action: startExcursion },
-    { label: 'Открыть план тура', action: () => changeMode(true) },
+    { label: 'Открыть план тура', action: () => changeMode('tour') },
+    { label: 'Открыть афишу концертов', action: () => changeMode('concerts') },
     { label: 'Выбрать радиостанцию', action: () => openStations() },
     {
       label: radio.active ? 'Остановить радио' : 'Включить радио',
@@ -184,7 +218,7 @@ export default function App() {
   return (
     <>
       <MapHero
-        showIntro={!introDismissed && !cityId && !region && !tourMode}
+        showIntro={!introDismissed && !cityId && !region && mode === 'catalog'}
         onGuide={startExcursion}
         onSkip={dismissIntro}
         onAdvance={advanceExcursion}
@@ -217,6 +251,9 @@ export default function App() {
             onRegion={selectRegion}
             onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
             planning={tourMode}
+            concertMode={concertMode}
+            concertCities={concertListing}
+            onConcertCity={openConcertCity}
             onStation={radio.play}
             onStationGroup={openStations}
             onOpenStations={() => openStations()}
@@ -281,23 +318,29 @@ export default function App() {
             </button>
           </div>
         </div>
-        <nav aria-label="Фильтр по жанру">
-          <button aria-pressed={!genre} onClick={() => chooseGenre('')}>
-            Все жанры
-          </button>
-          {Object.entries(GENRES).map(([id, [name, color]]) => (
-            <button
-              key={id}
-              aria-pressed={genre === id}
-              style={{ '--c': color } as React.CSSProperties}
-              onClick={() => chooseGenre(id)}
-            >
-              {name}
+        {!concertMode && (
+          <nav aria-label="Фильтр по жанру">
+            <button aria-pressed={!genre} onClick={() => chooseGenre('')}>
+              Все жанры
             </button>
-          ))}
-        </nav>
+            {Object.entries(GENRES).map(([id, [name, color]]) => (
+              <button
+                key={id}
+                aria-pressed={genre === id}
+                style={{ '--c': color } as React.CSSProperties}
+                onClick={() => chooseGenre(id)}
+              >
+                {name}
+              </button>
+            ))}
+          </nav>
+        )}
       </header>
-      <aside aria-label="Каталог и план тура" ref={panel} className={expanded ? 'expanded' : ''}>
+      <aside
+        aria-label="Каталог, афиша и план тура"
+        ref={panel}
+        className={expanded ? 'expanded' : ''}
+      >
         <button
           className="sheet-toggle"
           aria-label={expanded ? 'Свернуть панель' : 'Развернуть панель'}
@@ -306,15 +349,25 @@ export default function App() {
         >
           <i />
         </button>
-        <div className="modes" aria-label="Режим каталога">
-          <button aria-pressed={!tourMode} onClick={() => changeMode(false)}>
+        <div className="modes" role="group" aria-label="Режим карты">
+          <button aria-pressed={mode === 'catalog'} onClick={() => changeMode('catalog')}>
             <Icon name="record" /> Каталог
           </button>
-          <button aria-pressed={tourMode} onClick={() => changeMode(true)}>
+          <button aria-pressed={concertMode} onClick={() => changeMode('concerts')}>
+            <Icon name="calendar" /> Афиша
+          </button>
+          <button aria-pressed={tourMode} onClick={() => changeMode('tour')}>
             <Icon name="route" /> План тура
           </button>
         </div>
-        {tourMode ? (
+        {concertMode ? (
+          <ConcertPanel
+            listing={concertListing}
+            period={concertPeriod}
+            changePeriod={setConcertPeriod}
+            openCity={openConcertCity}
+          />
+        ) : tourMode ? (
           <TourPanel
             ids={cityIds}
             genre={genre}
@@ -349,6 +402,7 @@ export default function App() {
         )}
       </aside>
       <RadioBar radio={radio} openStations={() => openStations()} />
+      {concertPopup && <ConcertPopup listing={concertPopup} close={() => setConcertCity('')} />}
       {dialog && (
         <ControlsDialog
           key={dialog}
