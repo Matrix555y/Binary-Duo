@@ -1,35 +1,73 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import Catalog from './Catalog';
-const Globe = lazy(() => import('./Globe').catch(() => ({ default: () => <div className="map-stage"><p className="map-notice">Карта не загрузилась. Каталог доступен справа или ниже. <button className="action" onClick={() => location.reload()}>Повторить</button></p></div> })));
-import { GENRES } from './lib/data';
+import { bands, byCity, GENRES } from './lib/data';
+import { planTour } from './lib/tour';
 import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
 import RadioBar from './RadioBar';
+import TourPanel from './TourPanel';
 
+const Globe = lazy(() => import('./Globe').catch(() => ({
+  default: () => <div className="map-stage"><p className="map-notice">Карта не загрузилась. Выберите город в каталоге. <button className="action" onClick={()=>location.reload()}>Повторить</button></p></div>
+})));
 export default function App() {
-  const [genre, setGenre] = useState('');
-  const [cityId, setCity] = useState('');
-  const [region, setRegion] = useState('');
-  function selectCity(id: string) { setCity(id); setRegion(''); }
-  function selectRegion(name: string) { setRegion(name); setCity(''); }
-  const radio = useRadio();
-  const search = useSearch();
-  return (
-    <>
-      <Suspense fallback={<div className="map-stage"><p className="map-notice">Загружаем глобус…</p></div>}><Globe bands={search.results} genre={genre} stations={radio.stations} focus={cityId} region={region} onRegion={selectRegion} onCity={selectCity} onStation={radio.play} /></Suspense>
+  const [genre,setGenre] = useState('');
+  const [cityId,setCity] = useState('');
+  const [region,setRegion] = useState('');
+  const [tourMode,setTourMode] = useState(false);
+  const [cityIds,setCityIds] = useState<string[]>([]);
+  const [guide,setGuide] = useState<string[]>([]);
+  const [expanded,setExpanded] = useState(false);
+  const radio=useRadio(), search=useSearch();
+  const route=useMemo(()=>planTour(tourMode ? cityIds : []),[tourMode,cityIds]);
+  const catalog=tourMode ? bands : search.results;
 
-      <header>
-        <h1>Музыкальная карта</h1>
-        <nav aria-label="Фильтр по жанру">
-          <button aria-pressed={!genre} onClick={() => setGenre('')}>Все жанры</button>
-          {Object.entries(GENRES).map(([id, [name, color]]) => (
-            <button key={id} aria-pressed={genre === id} style={{ '--c': color } as React.CSSProperties} onClick={() => setGenre(id)}>{name}</button>
-          ))}
-        </nav>
-      </header>
-      <aside>{!cityId && !region && <SearchBox active={search.query} status={search.status} submit={q=>{selectCity('');search.submit(q);}} />}<Catalog catalog={search.results} genre={genre} cityId={cityId} region={region} selectCity={selectCity} selectRegion={selectRegion} clear={() => selectCity('')} /></aside>
-      <RadioBar radio={radio} />
-    </>
-  );
+  function selectCity(id:string){setGuide([]);setCity(id);setRegion('');setTourMode(false);}
+  function selectRegion(name:string){setGuide([]);setRegion(name);setCity('');setTourMode(false);}
+  function chooseGenre(id:string){setGuide([]);setGenre(id);}
+  function changeMode(tour:boolean){setGuide([]);setCity('');setRegion('');setTourMode(tour);}
+  function excursion(){
+    if(guide.length){setGuide([]);return;}
+    const stops=byCity(search.results,genre).map(x=>x.city.id);
+    // Две опорные точки демо открывают экскурсию, если подходят под фильтр.
+    const order=[...new Set(['kaliningrad','yakutsk',...stops])].filter(id=>stops.includes(id));
+    if(!order.length)return;
+    setTourMode(false);setRegion('');setCity(order[0]);setGuide(order);
+  }
+  useEffect(()=>{
+    if(!guide.length)return;
+    const timer=setTimeout(()=>{
+      const rest=guide.slice(1);
+      if(rest.length)setCity(rest[0]);
+      setGuide(rest);
+    },5000);
+    return ()=>clearTimeout(timer);
+  },[guide]);
+  return <>
+    <Suspense fallback={<div className="map-stage"><p className="map-notice">Загружаем глобус…</p></div>}>
+      <Globe bands={catalog} genre={genre} stations={radio.stations} focus={cityId} region={region}
+        route={route} onInteract={()=>{if(guide.length)setGuide([]);}} onRegion={selectRegion} onCity={selectCity} onStation={radio.play} />
+    </Suspense>
+    <header>
+      <div className="masthead"><h1>Музыкальная карта</h1>
+        <button className="guide" disabled={!guide.length && !byCity(search.results,genre).length} aria-pressed={!!guide.length} onClick={excursion}>{guide.length ? '■ Остановить' : '▷ Экскурсия'}</button>
+      </div>
+      <nav aria-label="Фильтр по жанру"><button aria-pressed={!genre} onClick={()=>chooseGenre('')}>Все жанры</button>
+        {Object.entries(GENRES).map(([id,[name,color]])=><button key={id} aria-pressed={genre===id} style={{'--c':color} as React.CSSProperties} onClick={()=>chooseGenre(id)}>{name}</button>)}
+      </nav>
+    </header>
+    <aside className={expanded?'expanded':''}>
+      <button className="sheet-toggle" aria-label={expanded?'Свернуть панель':'Развернуть панель'} aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}><i /></button>
+      <div className="modes" aria-label="Режим каталога">
+        <button aria-pressed={!tourMode} onClick={()=>changeMode(false)}>Каталог</button>
+        <button aria-pressed={tourMode} onClick={()=>changeMode(true)}>План тура</button>
+      </div>
+      {tourMode ? <TourPanel ids={cityIds} genre={genre} route={route} toggle={id=>setCityIds(ids=>ids.includes(id)?ids.filter(k=>k!==id):[...ids,id])} /> : <>
+        {!cityId && !region && <SearchBox active={search.query} status={search.status} submit={q=>{selectCity('');search.submit(q);}} />}
+        <Catalog catalog={catalog} genre={genre} cityId={cityId} region={region} selectCity={selectCity} selectRegion={selectRegion} clear={()=>selectCity('')} />
+      </>}
+    </aside>
+    <RadioBar radio={radio}/>
+  </>;
 }

@@ -5,7 +5,10 @@ import { cities, byCity, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
 import { collection, point } from './mapFeatures';
 
+import type { Tour } from './lib/tour';
+
 interface Props {
+  route: Tour; onInteract():void;
   bands: Band[]; genre: string; stations: Station[]; focus: string; region: string;
   onRegion(name:string):void; onCity(id:string):void; onStation(s:Station):void;
 }
@@ -35,7 +38,7 @@ export default function Globe(p: Props) {
       });
     } catch { setFailed(true); return; }
     map.current=m;
-    const stop = () => setSpin(false);
+    const stop = () => {setSpin(false);callbacks.current.onInteract();};
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const motionChanged = () => { if(media.matches) { stop(); m.stop(); } };
     media.addEventListener('change',motionChanged);
@@ -125,6 +128,19 @@ export default function Globe(p: Props) {
       m.flyTo({center:[c.lon,c.lat],zoom:4.7,duration:reduced()?0:1200});
     }
   },[ready,p.focus,p.region]);
+  useEffect(()=>{
+    if(!ready) return;
+    const m=map.current!;
+    const lines=p.route.legs.map(leg=>({type:'Feature' as const,properties:{},geometry:{type:'LineString' as const,coordinates:leg.coordinates}}));
+    (m.getSource('route') as GeoJSONSource).setData(collection(lines));
+    if(!p.route.stops.length) return;
+    setSpin(false);
+    const first=p.route.stops[0];
+    if(!lines.length){m.flyTo({center:[first.lon,first.lat],zoom:3.3,duration:reduced()?0:850});return;}
+    const bounds=new maplibregl.LngLatBounds();
+    for(const leg of p.route.legs) for(const [lon,lat] of leg.coordinates) bounds.extend([lon,lat]);
+    m.fitBounds(bounds,{padding:Math.max(12,Math.min(50,m.getContainer().clientHeight/5)),maxZoom:5,duration:reduced()?0:950});
+  },[ready,p.route]);
   function reset(){
     setSpin(false);p.onCity('');
     map.current?.flyTo({center:home,zoom:homeZoom(el.current!),bearing:0,pitch:0,duration:reduced()?0:850});
@@ -136,9 +152,9 @@ export default function Globe(p: Props) {
       <div className="legend"><span>Группы</span><span>Радио</span></div>
       <div className="map-controls">
         <button onClick={reset} title="Обзор России" aria-label="Обзор России">⌂</button>
-        <button onClick={()=>{setSpin(false);map.current?.zoomIn({duration:reduced()?0:250});}} aria-label="Приблизить">+</button>
-        <button onClick={()=>{setSpin(false);map.current?.zoomOut({duration:reduced()?0:250});}} aria-label="Отдалить">−</button>
-        <button onClick={()=>setSpin(v=>!v)} aria-label={spin?'Остановить вращение':'Вращать глобус'} title={spin?'Остановить вращение':'Вращать глобус'}>{spin?'Ⅱ':'↻'}</button>
+        <button onClick={()=>{p.onInteract();setSpin(false);map.current?.zoomIn({duration:reduced()?0:250});}} aria-label="Приблизить">+</button>
+        <button onClick={()=>{p.onInteract();setSpin(false);map.current?.zoomOut({duration:reduced()?0:250});}} aria-label="Отдалить">−</button>
+        <button onClick={()=>{p.onInteract();setSpin(v=>!v);}} aria-label={spin?'Остановить вращение':'Вращать глобус'} title={spin?'Остановить вращение':'Вращать глобус'}>{spin?'Ⅱ':'↻'}</button>
       </div>
     </>}
   </section>;

@@ -50,7 +50,8 @@ export function addLayers(m:LibreMap) {
   }});
   m.addLayer({id:'region-lines',type:'line',source:'regions',paint:{'line-color':'#b8ced8','line-opacity':0.50,'line-width':0.65}});
   m.addLayer({id:'selection',type:'line',source:'regions',filter:['==','name',''],paint:{'line-color':'#def5da','line-width':2}});
-  for(const id of ['cities','radio']) m.addSource(id,{type:'geojson',data:collection([])});
+  for(const id of ['cities','radio','route']) m.addSource(id,{type:'geojson',data:collection([])});
+  m.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#ffd39a','line-width':2.5,'line-opacity':0.95}});
   m.addLayer({id:'radio',type:'circle',source:'radio',paint:{'circle-color':'#a2edb5','circle-radius':['interpolate',['linear'],['zoom'],0,1.4,6,5],'circle-opacity':0.9}});
   m.addLayer({id:'glow',type:'circle',source:'cities',paint:{'circle-color':['get','color'],'circle-radius':['*',9,['sqrt',['get','n']]],'circle-blur':1,'circle-opacity':0.6}});
   m.addLayer({id:'cities',type:'circle',source:'cities',paint:{'circle-color':['get','color'],'circle-radius':['*',3.3,['sqrt',['get','n']]],'circle-stroke-color':'#f2f7f5','circle-stroke-width':1.2}});
