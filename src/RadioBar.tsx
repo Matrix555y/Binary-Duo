@@ -8,7 +8,12 @@ export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio>
   return (
     <footer>
       <strong className="radio-title">
-        <span className={radio.active?'equalizer playing':'equalizer'} aria-hidden="true"><i/><i/><i/><i/></span>
+        <span className={radio.active ? 'equalizer playing' : 'equalizer'} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
         Мировое радио
       </strong>
       <div className="radio-info" aria-live="polite">
@@ -29,7 +34,8 @@ export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio>
       </button>
       {station && (
         <button className="action" onClick={radio.next}>
-          <Icon name="next"/><span>Следующая</span>
+          <Icon name="next" />
+          <span>Следующая</span>
         </button>
       )}
     </footer>

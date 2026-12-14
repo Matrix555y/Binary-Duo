@@ -1,3 +1,5 @@
+import { useRef, type PointerEvent } from 'react';
+import Icon from './Icon';
 import { contactHref } from './lib/contact';
 import { GENRES, type Band } from './lib/data';
 
@@ -15,8 +17,35 @@ const linkNames = {
 } as const;
 
 export default function BandCard({ band }: { band: Band }) {
+  const glow = useRef<HTMLSpanElement>(null);
+  function follow(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.transform =
+      'perspective(760px) rotateX(' + -y * 4 + 'deg) rotateY(' + x * 5 + 'deg)';
+    if (glow.current)
+      glow.current.style.transform =
+        'translate3d(' +
+        (event.clientX - rect.left - 95) +
+        'px, ' +
+        (event.clientY - rect.top - 95) +
+        'px, 0)';
+  }
   return (
-    <article>
+    <article
+      className="band-card"
+      onPointerMove={follow}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.transform = '';
+      }}
+    >
+      <span className="card-glow" ref={glow} aria-hidden="true" />
+      <span className="card-mark">
+        <Icon name="record" />
+      </span>
       <p className="genre">
         <i style={{ background: GENRES[band.genre][1] }} />
         {GENRES[band.genre][0]}
@@ -29,7 +58,7 @@ export default function BandCard({ band }: { band: Band }) {
           const url = band.links[key as keyof typeof linkNames];
           return (
             url && (
-              <a key={key} href={url} target="_blank" rel="noreferrer">
+              <a className="band-link" key={key} href={url} target="_blank" rel="noreferrer">
                 {title}
               </a>
             )
@@ -38,7 +67,7 @@ export default function BandCard({ band }: { band: Band }) {
       </div>
       {contactHref(band.bookingContact) && (
         <a
-          className="contact"
+          className="contact band-link"
           href={contactHref(band.bookingContact)}
           target="_blank"
           rel="noreferrer"

@@ -24,11 +24,20 @@
   --display: Unbounded, 'Inter Variable', sans-serif;
   --body: 'Inter Variable', system-ui, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-  --ease: cubic-bezier(.22,1,.36,1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 :root[data-theme='light'] {
   color-scheme: light;
-  --ink:#f2effa; --panel:#fbf9ff; --surface:#eee9f8; --surface-hover:#e7dff7;
-  --glass:#fdfaffec; --line:#d5cbe7; --text:#1e1630; --muted:#575064;
-  --accent:#4b2c9a; --violet:#593bb3; --peach:#934737; --shadow:0 20px 70px #39265a24;
+  --ink: #f2effa;
+  --panel: #fbf9ff;
+  --surface: #eee9f8;
+  --surface-hover: #e7dff7;
+  --glass: #fdfaffec;
+  --line: #d5cbe7;
+  --text: #1e1630;
+  --muted: #575064;
+  --accent: #4b2c9a;
+  --violet: #593bb3;
+  --peach: #934737;
+  --shadow: 0 20px 70px #39265a24;
 }

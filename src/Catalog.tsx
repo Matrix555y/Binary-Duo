@@ -65,7 +65,13 @@ export default function Catalog({
           <p className="summary">
             Городов · {ranking.length} <span>Групп · {count}</span>
           </p>
-          {!ranking.length && <p className="empty"><Icon name="search"/><br/>Совпадений пока нет. Измените жанр или запрос.</p>}
+          {!ranking.length && (
+            <p className="empty">
+              <Icon name="search" />
+              <br />
+              Совпадений пока нет. Измените жанр или запрос.
+            </p>
+          )}
           {ranking.map((x) => (
             <button className="row" key={x.city.id} onClick={() => selectCity(x.city.id)}>
               {x.city.name}

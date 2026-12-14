@@ -1,12 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Catalog from './Catalog';
-import { bands, byCity, GENRES } from './lib/data';
+import { bands, byCity, cities, GENRES } from './lib/data';
 import { planTour } from './lib/tour';
 import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
 import RadioBar from './RadioBar';
 import Icon from './Icon';
+import ControlsDialog, { type DialogMode } from './ControlsDialog';
+import { useStudioPreferences } from './useStudioPreferences';
 import MapHero from './MapHero';
 import logo from './assets/favicon.svg?inline';
 import TourPanel from './TourPanel';
@@ -32,6 +34,10 @@ export default function App() {
   const [tourMode, setTourMode] = useState(false);
   const [cityIds, setCityIds] = useState<string[]>([]);
   const [guide, setGuide] = useState<string[]>([]);
+  const [dialog, setDialog] = useState<DialogMode | null>(null);
+  const [secret, setSecret] = useState(false);
+  const [guideTotal, setGuideTotal] = useState(0);
+  const studio = useStudioPreferences();
   const [expanded, setExpanded] = useState(false);
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -43,18 +49,21 @@ export default function App() {
   const catalog = tourMode ? bands : search.results;
 
   function selectCity(id: string) {
+    if (id) studio.tone();
     setGuide([]);
     setCity(id);
     setRegion('');
     setTourMode(false);
   }
   function selectRegion(name: string) {
+    studio.tone();
     setGuide([]);
     setRegion(name);
     setCity('');
     setTourMode(false);
   }
   function chooseGenre(id: string) {
+    studio.tone();
     setGuide([]);
     setGenre(id);
   }
@@ -78,6 +87,7 @@ export default function App() {
     setTourMode(false);
     setRegion('');
     setCity(order[0]);
+    setGuideTotal(order.length);
     setGuide(order);
   }
   useEffect(() => {
@@ -89,46 +99,139 @@ export default function App() {
     }, 5000);
     return () => clearTimeout(timer);
   }, [guide]);
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (!event.repeat) setDialog((current) => (current === 'commands' ? null : 'commands'));
+      }
+      if (
+        event.key === '?' &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        event.target instanceof Element &&
+        !event.target.closest('input, textarea, select, [contenteditable], dialog')
+      )
+        setDialog('help');
+    }
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
+  useEffect(() => {
+    if (!secret) return;
+    const timer = setTimeout(() => setSecret(false), 3500);
+    return () => clearTimeout(timer);
+  }, [secret]);
+  const commands = [
+    ...cities.map((city) => ({
+      label: city.name,
+      hint: 'Город',
+      action: () => {
+        setGenre('');
+        search.submit('');
+        selectCity(city.id);
+      },
+    })),
+    { label: 'Запустить экскурсию', action: excursion },
+    { label: 'Открыть план тура', action: () => changeMode(true) },
+    {
+      label: radio.active ? 'Остановить радио' : 'Включить радио',
+      action: radio.active ? radio.stop : radio.next,
+    },
+    {
+      label: studio.light ? 'Включить тёмную тему' : 'Включить светлую тему',
+      action: studio.toggleTheme,
+    },
+    { label: 'Помощь по карте', action: () => setDialog('help') },
+  ];
   return (
     <>
-      <MapHero focused={!!(cityId || region || route.stops.length)} onGuide={excursion} guiding={!!guide.length} canGuide={!!guide.length || !!byCity(search.results, genre).length}>
-      <Suspense
-        fallback={
-          <div className="map-stage">
-            <p className="map-notice">Загружаем глобус…</p>
-          </div>
+      <MapHero
+        focused={!!(cityId || region || route.stops.length)}
+        onGuide={excursion}
+        guiding={!!guide.length}
+        canGuide={!!guide.length || !!byCity(search.results, genre).length}
+        guideProgress={
+          guide.length ? { current: guideTotal - guide.length + 1, total: guideTotal } : undefined
         }
+        secret={secret}
       >
-        <Globe
-          bands={catalog}
-          genre={genre}
-          stations={radio.stations}
-          focus={cityId}
-          region={region}
-          route={route}
-          onInteract={() => {
-            if (guide.length) setGuide([]);
-          }}
-          onRegion={selectRegion}
-          onCity={selectCity}
-          onStation={radio.play}
-        />
-      </Suspense>
+        <Suspense
+          fallback={
+            <div className="map-stage">
+              <p className="map-notice loading" role="status">Загружаем глобус…</p>
+            </div>
+          }
+        >
+          <Globe
+            bands={catalog}
+            genre={genre}
+            stations={radio.stations}
+            focus={cityId}
+            region={region}
+            route={route}
+            onInteract={() => {
+              if (guide.length) setGuide([]);
+            }}
+            onRegion={selectRegion}
+            onCity={selectCity}
+            onStation={radio.play}
+          />
+        </Suspense>
       </MapHero>
       <header>
         <div className="masthead">
-          <a className="brand" href="#" onClick={(event) => {
-            event.preventDefault();
-            chooseGenre('');
-            selectCity('');
-            search.submit('');
-          }} aria-label="Звукорбита — обзор">
+          <a
+            className="brand"
+            href="#"
+            onClick={(event) => {
+              event.preventDefault();
+              chooseGenre('');
+              selectCity('');
+              search.submit('');
+            }}
+            aria-label="Звукорбита — обзор"
+          >
             <img src={logo} width="36" height="36" alt="" />
-            <strong>Звукорбита<span>.</span></strong>
+            <strong>
+              Звукорбита<span>.</span>
+            </strong>
           </a>
           <div className="toolbar">
-            <button type="button" className="action" onClick={()=>{changeMode(false);requestAnimationFrame(()=>panel.current?.querySelector('input')?.focus());}}>
-              <Icon name="search"/><span>Поиск</span>
+            <button
+              className="action"
+              onClick={() => setDialog('commands')}
+              aria-label="Быстрые команды"
+              title="Быстрые команды (Ctrl или Cmd + K)"
+            >
+              <Icon name="search" />
+              <span>Команды</span>
+              <kbd>⌘ K</kbd>
+            </button>
+            <button
+              className="action icon-button"
+              aria-label={studio.light ? 'Тёмная тема' : 'Светлая тема'}
+              title="Цветовая тема"
+              onClick={studio.toggleTheme}
+            >
+              <Icon name={studio.light ? 'moon' : 'sun'} />
+            </button>
+            <button
+              className="action icon-button"
+              aria-label="Звуки интерфейса"
+              title="Звуки интерфейса"
+              aria-pressed={studio.sound}
+              onClick={studio.toggleSound}
+            >
+              <Icon name={studio.sound ? 'sound' : 'mute'} />
+            </button>
+            <button
+              className="action icon-button help-button"
+              aria-label="Помощь"
+              title="Помощь (?)"
+              onClick={() => setDialog('help')}
+            >
+              ?
             </button>
           </div>
         </div>
@@ -159,10 +262,10 @@ export default function App() {
         </button>
         <div className="modes" aria-label="Режим каталога">
           <button aria-pressed={!tourMode} onClick={() => changeMode(false)}>
-            <Icon name="record"/> Каталог
+            <Icon name="record" /> Каталог
           </button>
           <button aria-pressed={tourMode} onClick={() => changeMode(true)}>
-            <Icon name="route"/> План тура
+            <Icon name="route" /> План тура
           </button>
         </div>
         {tourMode ? (
@@ -199,6 +302,18 @@ export default function App() {
         )}
       </aside>
       <RadioBar radio={radio} />
+      {dialog && (
+        <ControlsDialog
+          key={dialog}
+          mode={dialog}
+          close={() => setDialog(null)}
+          commands={commands}
+          egg={() => {
+            setSecret(true);
+            studio.tone(studio.sound, true);
+          }}
+        />
+      )}
     </>
   );
 }

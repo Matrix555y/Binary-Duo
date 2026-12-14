@@ -4,11 +4,18 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import searchHandler from './api/ai-search.mjs';
 
 export default defineConfig(({ mode }) => ({
+  publicDir: mode === 'single' ? false : 'public',
   plugins: [
     react(),
     mode === 'single' && viteSingleFile(),
     {
-      name: 'local-search-api',
+      name: 'app-hosting',
+      transformIndexHtml(html) {
+        const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+        if (!host) return html;
+        const url = new URL('/orbit-og.jpg', 'https://' + host);
+        return html.replace('content="/orbit-og.jpg"', 'content="' + url.href + '"');
+      },
       configureServer(server) {
         const env = loadEnv(mode, process.cwd(), 'GEMINI_');
         for (const field of ['GEMINI_MODEL', 'GEMINI_API_KEY']) {

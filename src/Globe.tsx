@@ -33,6 +33,7 @@ export default function Globe(p: Props) {
   const callbacks = useRef(p);
   callbacks.current = p;
   const [ready, setReady] = useState(false);
+  const [painted, setPainted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [spin, setSpin] = useState(() => !reduced());
   const pulse = useRef<maplibregl.Marker>();
@@ -136,9 +137,21 @@ export default function Globe(p: Props) {
             : hit.properties.name + ' · групп: ' + count;
         tip.hidden = false;
         tip.style.left =
-          Math.max(4, Math.min(e.point.x + container.offsetLeft + 12, container.clientWidth - tip.offsetWidth - 5)) + 'px';
+          Math.max(
+            4,
+            Math.min(
+              e.point.x + container.offsetLeft + 12,
+              container.offsetLeft + container.clientWidth - tip.offsetWidth - 5
+            )
+          ) + 'px';
         tip.style.top = Math.max(4, e.point.y + container.offsetTop - tip.offsetHeight - 9) + 'px';
       });
+      function showMap() {
+        if (!['land', 'regions', 'cities'].every((id) => m.isSourceLoaded(id))) return;
+        m.off('render', showMap);
+        setPainted(true);
+      }
+      m.on('render', showMap);
       setReady(true);
     });
     const resize = new ResizeObserver(() => m.resize());
@@ -154,7 +167,7 @@ export default function Globe(p: Props) {
     };
   }, []);
   useEffect(() => {
-    if (!ready || !spin) return;
+    if (!painted || !spin) return;
     const m = map.current!;
     let frame = 0,
       last = 0;
@@ -177,7 +190,7 @@ export default function Globe(p: Props) {
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [ready, spin]);
+  }, [painted, spin]);
   useEffect(() => {
     if (!ready) return;
     const m = map.current!,
@@ -267,14 +280,23 @@ export default function Globe(p: Props) {
     });
   }
   return (
-    <section className="map-stage" aria-label="Музыкальный глобус">
+    <section
+      className={painted ? 'map-stage visible-map' : 'map-stage'}
+      aria-label="Музыкальный глобус"
+    >
       <div ref={el} className="globe" />
       <div ref={tooltip} className="map-tooltip" hidden />
-      {!ready && !failed && <div className="map-notice loading" role="status">Загружаем географию…</div>}
+      {!painted && !failed && (
+        <div className="map-notice loading" role="status">
+          Загружаем географию…
+        </div>
+      )}
       {failed ? (
-        <p className="map-notice">
-          3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.
-        </p>
+        <>
+          <p className="map-notice">
+            3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.
+          </p>
+        </>
       ) : (
         <>
           <div className="legend">
@@ -283,7 +305,7 @@ export default function Globe(p: Props) {
           </div>
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">
-              <Icon name="home"/>
+              <Icon name="home" />
             </button>
             <button
               onClick={() => {
@@ -293,7 +315,7 @@ export default function Globe(p: Props) {
               }}
               aria-label="Приблизить"
             >
-              <Icon name="plus"/>
+              <Icon name="plus" />
             </button>
             <button
               onClick={() => {
@@ -303,7 +325,7 @@ export default function Globe(p: Props) {
               }}
               aria-label="Отдалить"
             >
-              <Icon name="minus"/>
+              <Icon name="minus" />
             </button>
             <button
               onClick={() => {

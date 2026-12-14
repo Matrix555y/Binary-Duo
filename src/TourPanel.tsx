@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { contactHref } from './lib/contact';
 import { bands, cities } from './lib/data';
 import type { Tour } from './lib/tour';
@@ -22,7 +23,10 @@ export default function TourPanel({ ids, toggle, genre, route }: Props) {
         ))}
       </fieldset>
       {route.stops.length > 0 && (
-        <div className="itinerary">
+        <div className="itinerary" key={route.stops.map((city) => city.id).join('/')}>
+          <span className="route-signal" aria-hidden="true">
+            <Icon name="route" />
+          </span>
           <h3>
             {route.legs.length
               ? route.km.toLocaleString('ru') + ' км по прямой'
