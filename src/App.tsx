@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import BandCard from './BandCard';
 import Globe from './Globe';
-import { bands, cities, byCity, GENRES, type Genre } from './lib/data';
+import { bands, cities, byCity, GENRES } from './lib/data';
 import { loadStations, type Station } from './lib/radio';
 
 export default function App() {
@@ -15,14 +16,6 @@ export default function App() {
   useEffect(() => {
     loadStations().then((s) => { setStations(s); setRadioState(''); })
       .catch(() => setRadioState('Радио сейчас недоступно, карта групп работает'));
-  }, []);
-  useEffect(() => {
-    const move = (e: PointerEvent) => {
-      document.body.style.setProperty('--x', e.clientX + 'px');
-      document.body.style.setProperty('--y', e.clientY + 'px');
-    };
-    addEventListener('pointermove', move);
-    return () => removeEventListener('pointermove', move);
   }, []);
 
   const play = (s: Station) => {
@@ -54,15 +47,7 @@ export default function App() {
             <h2>{city.name}</h2>
             <p>{city.region}</p>
             {!list.length && <p>В этом городе пока нет групп выбранного жанра</p>}
-            {list.map((b) => (
-              <article key={b.id}>
-                <h3>{b.name}</h3>
-                <p style={{ color: GENRES[b.genre as Genre][1] }}>{GENRES[b.genre as Genre][0]}</p>
-                {([['Слушать', b.yandexMusic], ['ВКонтакте', b.vk], ['Telegram', b.telegram]] as const).map(([t, url]) =>
-                  url && <a key={t} href={url} target="_blank" rel="noreferrer">{t}</a>)}
-                {b.bookingContact && <p>Для связи: {b.bookingContact}</p>}
-              </article>
-            ))}
+            {list.map(b => <BandCard key={b.id} band={b} />)}
           </>
         ) : (
           <>
