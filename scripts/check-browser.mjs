@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+
+const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+let browser;
+try {
+  await server.listen();
+  const url = server.resolvedUrls.local[0];
+  browser = await chromium.launch({
+    ...(process.env.BROWSER_PATH
+      ? { executablePath: process.env.BROWSER_PATH }
+      : { channel: 'msedge' }),
+    args: ['--enable-unsafe-swiftshader'],
+  });
+  for (const width of [1440, 375]) {
+    const mobile = width === 375;
+    const context = await browser.newContext({
+      viewport: { width, height: mobile ? 812 : 900 },
+      hasTouch: mobile,
+      isMobile: mobile,
+      deviceScaleFactor: mobile ? 2 : 1,
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text());
+      });
+      // Keep these checks reproducible without third-party services or an AI key.
+      await page.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
+      await page.route('**/api/ai-search', (r) => r.fulfill({ json: { mode: 'local' } }));
+      await page.goto(url);
+      await page.getByRole('textbox', { name: 'Поиск групп' }).fill('постпанк из Калининграда');
+      await page.getByRole('button', { name: 'Найти группы' }).click();
+      await page.getByRole('button', { name: /^Калининград/ }).click();
+      await page.getByRole('heading', { name: 'Gibel Sada' }).waitFor();
+      await page.getByRole('button', { name: 'Все города', exact: true }).click();
+      await page.getByRole('button', { name: 'Сбросить' }).click();
+      await page.getByRole('button', { name: /^Якутск/ }).click();
+      await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
+      // The centre marker is Yakutsk. A click just east of it hits the polygon.
+      const canvas = page.locator('.maplibregl-canvas');
+      await page.locator('.selected-dot').waitFor();
+      await page.waitForFunction(() => !document.querySelector('.map-notice'));
+      const rect = await canvas.boundingBox();
+      const clickRegion = () =>
+        page.mouse.click(rect.x + rect.width / 2 + 39, rect.y + rect.height / 2 + 5);
+      await clickRegion();
+      await page.getByRole('heading', { name: 'Якутия', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Джаз', exact: true }).click();
+      await page.getByText('Здесь пока нет групп выбранного жанра.').waitFor();
+      await page.getByRole('button', { name: 'План тура', exact: true }).click();
+      if (mobile) await page.getByRole('button', { name: 'Развернуть панель' }).click();
+      await page.getByRole('checkbox', { name: 'Калининград', exact: true }).check();
+      await page.getByRole('checkbox', { name: 'Якутск', exact: true }).check();
+      assert.match(await page.locator('.itinerary h3').innerText(), /5\s?652 км/);
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false
+      );
+      assert.deepEqual(errors, []);
+      console.log(`${width} px: поиск, город, полигон, пустой жанр, маршрут — пройдены`);
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser?.close();
+  await server.close();
+}
