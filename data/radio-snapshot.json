@@ -1,0 +1,164 @@
+[
+  {
+    "stationuuid": "d1a54d2e-623e-4970-ab11-35f7b56c5ec3",
+    "name": "Classic Vinyl HD",
+    "url_resolved": "https://icecast.walmradio.com:8443/classic",
+    "countrycode": "US",
+    "geo_lat": 40.75166,
+    "geo_long": -73.97538,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b1201e74-2979-44d8-866e-02f74347a8d0",
+    "name": "Radio Armisa",
+    "url_resolved": "https://onair.armisa.it/listen/armisa/radio.mp3",
+    "countrycode": "IT",
+    "geo_lat": 46.332278,
+    "geo_long": 10.235862,
+    "hls": 0
+  },
+  {
+    "stationuuid": "12e68964-5928-4623-b82e-4bf9a4963780",
+    "name": "RMC Info Talk Sport ",
+    "url_resolved": "https://audio.bfmtv.com/rmcradio_128.mp3?aw_0_1st.playerId=RMC_audio_web&aggregator=RMC_audio_web",
+    "countrycode": "FR",
+    "geo_lat": 47.27922900257085,
+    "geo_long": 3.1640625000000004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1c3e8be2-5b14-4933-bad3-87cbc227cba4",
+    "name": "Deutschlandfunk | DLF | MP3 128k",
+    "url_resolved": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3?aggregator=web",
+    "countrycode": "DE",
+    "geo_lat": 52.4802578,
+    "geo_long": 13.3347639,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7afae7e3-8d06-42f5-b59e-a52d6e09e60e",
+    "name": " # RdMix Classic Rock 70s 80s 90s",
+    "url_resolved": "https://cast1.torontocast.com:4610/stream",
+    "countrycode": "CA",
+    "geo_lat": 43.63789777781491,
+    "geo_long": -79.38755268995014,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e723f7f8-0db1-4bc5-a64c-64d8377f9f9a",
+    "name": "ORF Hitradio Ö3 | HQ",
+    "url_resolved": "https://orf-live.ors-shoutcast.at/oe3-q2a",
+    "countrycode": "AT",
+    "geo_lat": 48.1776994,
+    "geo_long": 16.2877707,
+    "hls": 0
+  },
+  {
+    "stationuuid": "af6f51b1-0ca9-11ea-a87e-52543be04c81",
+    "name": "Intense Radio - We love Dance 256K",
+    "url_resolved": "https://secure.live-streams.nl/main",
+    "countrycode": "NL",
+    "geo_lat": 52.00352,
+    "geo_long": 4.16072,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c1792128-4c6a-4fd6-8f16-4115607c0f1b",
+    "name": "Retro-Ko Radio",
+    "url_resolved": "https://radio.retroko.com/listen/retroko/radio.mp3",
+    "countrycode": "JP",
+    "geo_lat": 35.70754338092083,
+    "geo_long": 139.66593861579898,
+    "hls": 0
+  },
+  {
+    "stationuuid": "98b22cd2-0ec8-4bb1-a5f6-f168de7548b5",
+    "name": "Retro Rádió",
+    "url_resolved": "https://icast.connectmedia.hu/5001/live.mp3",
+    "countrycode": "HU",
+    "geo_lat": 47.4888558,
+    "geo_long": 19.0335664,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d792c407-26af-4bd4-9ad5-6a9c23c704f7",
+    "name": "OM Kalthom",
+    "url_resolved": "https://stream.zeno.fm/zsgrfxg71s8uv",
+    "countrycode": "EG",
+    "geo_lat": 30.0444,
+    "geo_long": 31.2357,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6f865173-8dc8-48e7-bbb8-c30a0261c074",
+    "name": "Kiss FM España",
+    "url_resolved": "https://adhandler.kissfmradio.cires21.com/get_link?url=https://bbkissfm.kissfmradio.cires21.com/bbkissfm.mp3",
+    "countrycode": "ES",
+    "geo_lat": 40.43450940700059,
+    "geo_long": -3.815431594848633,
+    "hls": 0
+  },
+  {
+    "stationuuid": "00bc4f1d-050c-49ae-bc42-a8aaa5d0ff5b",
+    "name": "Sertaneja 106.7",
+    "url_resolved": "https://sc4s.cdn.upx.com:8067/stream",
+    "countrycode": "BR",
+    "geo_lat": -21.18133855976679,
+    "geo_long": -47.80872344970704,
+    "hls": 0
+  },
+  {
+    "stationuuid": "de7b0868-91ab-4b25-a8dc-9d5f82314212",
+    "name": "Radio Udaan",
+    "url_resolved": "https://stream.radioudaan.com/listen/radio_udaan/radio.mp3",
+    "countrycode": "IN",
+    "geo_lat": 28.6776442,
+    "geo_long": 77.1802111,
+    "hls": 0
+  },
+  {
+    "stationuuid": "df56ca27-8782-439f-bc91-806800aae834",
+    "name": "Chili Radio Thailand",
+    "url_resolved": "https://stream.chiliradio.app/chiliclassics",
+    "countrycode": "TH",
+    "geo_lat": 18.74279420049168,
+    "geo_long": 98.9402961730957,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7b03996e-6ea0-4db5-8168-ddd1463faec2",
+    "name": "La 100 - 99.9 FM - Grupo Clarín - Buenos Aires, Argentina",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/FM999_56.mp3",
+    "countrycode": "AR",
+    "geo_lat": -34.60169564406928,
+    "geo_long": -58.43730926513672,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e75c8795-d8e6-456e-a0b2-6f5992966969",
+    "name": "Хіт FM",
+    "url_resolved": "https://online.hitfm.ua/HitFM_HD",
+    "countrycode": "UA",
+    "geo_lat": 50.45583580067931,
+    "geo_long": 30.520463999273993,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bc1e8eb3-a94e-48d7-892a-e790a1599b60",
+    "name": "SumerFm Iraq",
+    "url_resolved": "https://l3.itworkscdn.net/itwaudio/9012/stream",
+    "countrycode": "IQ",
+    "geo_lat": 33.305273314646655,
+    "geo_long": 44.38600074200708,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a754b1cb-4a13-47ab-9215-10473d5a13c8",
+    "name": "Hum FM 106.2",
+    "url_resolved": "https://server.mediacast4u.stream/8002/stream",
+    "countrycode": "PK",
+    "geo_lat": 24.795206860749147,
+    "geo_long": 67.0706943424193,
+    "hls": 0
+  }
+]
