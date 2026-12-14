@@ -1,161 +1,322 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { cities, byCity, GENRES, type Band } from './lib/data';
+import { cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
 import { collection, point } from './mapFeatures';
 
 import type { Tour } from './lib/tour';
 
 interface Props {
-  route: Tour; onInteract():void;
-  bands: Band[]; genre: string; stations: Station[]; focus: string; region: string;
-  onRegion(name:string):void; onCity(id:string):void; onStation(s:Station):void;
+  route: Tour;
+  onInteract(): void;
+  bands: Band[];
+  genre: string;
+  stations: Station[];
+  focus: string;
+  region: string;
+  onRegion(name: string): void;
+  onCity(id: string): void;
+  onStation(s: Station): void;
 }
-const home: [number,number] = [77,53];
-const homeZoom = (el:HTMLElement) => Math.log2(Math.max(160,Math.min(el.clientWidth,el.clientHeight)*0.82)/210);
+const home: [number, number] = [77, 53];
+const homeZoom = (el: HTMLElement) =>
+  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.82) / 210);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
+  const tooltip = useRef<HTMLDivElement>(null);
+  const previousSelection = useRef(false);
   const map = useRef<LibreMap>();
   const regionIds = useRef<string[]>([]);
   const callbacks = useRef(p);
   callbacks.current = p;
-  const [ready,setReady] = useState(false);
-  const [failed,setFailed] = useState(false);
-  const [spin,setSpin] = useState(() => !reduced());
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [spin, setSpin] = useState(() => !reduced());
   const pulse = useRef<maplibregl.Marker>();
   useEffect(() => {
     const container = el.current!;
-    let m:LibreMap;
+    let m: LibreMap;
     try {
-      m = new maplibregl.Map({container, center:home, zoom:homeZoom(container), maxZoom:8,
-        pixelRatio:Math.min(devicePixelRatio,1.75), attributionControl:false,
-        canvasContextAttributes:{antialias:true},
-        style:{version:8,projection:{type:'globe'}, sky:{'sky-color':'#101d2e','horizon-color':'#56839b',
-          'atmosphere-blend':['interpolate',['linear'],['zoom'],0,0.5,4,0]},
-          sources:{},layers:[{id:'sea',type:'background',paint:{'background-color':'#162b40'}}]}
+      m = new maplibregl.Map({
+        container,
+        center: home,
+        zoom: homeZoom(container),
+        maxZoom: 8,
+        pixelRatio: Math.min(devicePixelRatio, 1.75),
+        attributionControl: false,
+        canvasContextAttributes: { antialias: true },
+        style: {
+          version: 8,
+          projection: { type: 'globe' },
+          sky: {
+            'sky-color': '#101d2e',
+            'horizon-color': '#56839b',
+            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 4, 0],
+          },
+          sources: {},
+          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#162b40' } }],
+        },
       });
-    } catch { setFailed(true); return; }
-    map.current=m;
-    const stop = () => {setSpin(false);callbacks.current.onInteract();};
+    } catch {
+      setFailed(true);
+      return;
+    }
+    map.current = m;
+    const stop = () => {
+      setSpin(false);
+      callbacks.current.onInteract();
+    };
     const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const motionChanged = () => { if(media.matches) { stop(); m.stop(); } };
-    media.addEventListener('change',motionChanged);
-    const events = ['pointerdown','wheel','keydown'];
-    events.forEach(e=>container.addEventListener(e,stop,{passive:true}));
+    const motionChanged = () => {
+      if (media.matches) {
+        stop();
+        m.stop();
+      }
+    };
+    media.addEventListener('change', motionChanged);
+    const events = ['pointerdown', 'wheel', 'keydown'];
+    events.forEach((e) => container.addEventListener(e, stop, { passive: true }));
     let disposed = false;
     const layers = import('./globeLayers').catch(() => null);
-    m.on('load',async ()=>{
+    m.on('load', async () => {
       const module = await layers;
       if (disposed) return;
-      if (!module) { setFailed(true); return; }
+      if (!module) {
+        setFailed(true);
+        return;
+      }
       module.addLayers(m);
-      regionIds.current = module.regions.features.map(f => f.properties!.name);
-      const interactive=['cities','radio','regions'];
-      m.on('click',e=>{
-        const hit=m.queryRenderedFeatures(e.point,{layers:interactive})[0];
+      regionIds.current = module.regions.features.map((f) => f.properties!.name);
+      const interactive = ['cities', 'radio', 'regions'];
+      m.on('click', (e) => {
+        const hit = m.queryRenderedFeatures(e.point, { layers: interactive })[0];
         if (!hit) return;
-        if(hit.layer.id==='cities') callbacks.current.onCity(hit.properties.id);
-        else if(hit.layer.id==='regions') callbacks.current.onRegion(hit.properties.name);
+        if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
+        else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
         else {
-          const s=callbacks.current.stations.find(s=>s.stationuuid===hit.properties.uuid);
-          if(s) callbacks.current.onStation(s);
+          const s = callbacks.current.stations.find((s) => s.stationuuid === hit.properties.uuid);
+          if (s) callbacks.current.onStation(s);
         }
       });
-      let hover='';
-      function highlight(name:string) {
-        if(hover===name) return;
-        if(hover) m.setFeatureState({source:'regions',id:hover},{hover:false});
-        hover=name;
-        if(hover) m.setFeatureState({source:'regions',id:hover},{hover:true});
+      let hover = '';
+      function highlight(name: string) {
+        if (hover === name) return;
+        if (hover) m.setFeatureState({ source: 'regions', id: hover }, { hover: false });
+        hover = name;
+        if (hover) m.setFeatureState({ source: 'regions', id: hover }, { hover: true });
       }
-      m.on('mousemove','regions',e=>highlight(e.features?.[0]?.properties.name || ''));
-      m.on('mouseleave','regions',()=>highlight(''));
-      for(const id of interactive){
-        m.on('mouseenter',id,()=>{m.getCanvas().style.cursor='pointer';});
-        m.on('mouseleave',id,()=>{m.getCanvas().style.cursor='';});
+      function hideTip() {
+        if (tooltip.current) tooltip.current.hidden = true;
+        m.getCanvas().style.cursor = '';
+        highlight('');
       }
+      m.on('mouseout', hideTip);
+      m.on('movestart', hideTip);
+      m.on('mousemove', (e) => {
+        if (e.originalEvent.buttons || !matchMedia('(hover: hover)').matches) return;
+        const hit = m.queryRenderedFeatures(e.point, { layers: interactive })[0];
+        if (!hit) {
+          hideTip();
+          return;
+        }
+        const region = hit.layer.id === 'regions';
+        highlight(region ? hit.properties.name : '');
+        m.getCanvas().style.cursor = 'pointer';
+        const tip = tooltip.current;
+        if (!tip) return;
+        const count = region
+          ? m.getFeatureState({ source: 'regions', id: hit.id }).count || 0
+          : hit.properties.n;
+        tip.textContent =
+          hit.layer.id === 'radio'
+            ? hit.properties.name
+            : hit.properties.name + ' · групп: ' + count;
+        tip.hidden = false;
+        tip.style.left =
+          Math.max(4, Math.min(e.point.x + 12, container.clientWidth - tip.offsetWidth - 5)) + 'px';
+        tip.style.top = Math.max(4, e.point.y - tip.offsetHeight - 9) + 'px';
+      });
       setReady(true);
     });
-    const resize=new ResizeObserver(()=>m.resize());
+    const resize = new ResizeObserver(() => m.resize());
     resize.observe(container);
-    return ()=>{
+    return () => {
       disposed = true;
-      events.forEach(e=>container.removeEventListener(e,stop));
-      media.removeEventListener('change',motionChanged);
-      resize.disconnect();pulse.current?.remove();m.remove();map.current=undefined;
+      events.forEach((e) => container.removeEventListener(e, stop));
+      media.removeEventListener('change', motionChanged);
+      resize.disconnect();
+      pulse.current?.remove();
+      m.remove();
+      map.current = undefined;
     };
-  },[]);
-  useEffect(()=>{
-    if(!ready || !spin) return;
-    const m=map.current!;
-    let frame=0,last=0;
-    const tick=(t:number)=>{
-      if(last) {const c=m.getCenter();m.setCenter([c.lng+Math.min(t-last,70)*0.0015,c.lat]);}
-      last=t;frame=requestAnimationFrame(tick);
+  }, []);
+  useEffect(() => {
+    if (!ready || !spin) return;
+    const m = map.current!;
+    let frame = 0,
+      last = 0;
+    const tick = (t: number) => {
+      if (last) {
+        const c = m.getCenter();
+        m.setCenter([c.lng + Math.min(t - last, 70) * 0.0015, c.lat]);
+      }
+      last = t;
+      frame = requestAnimationFrame(tick);
     };
-    const sync=()=>{
-      cancelAnimationFrame(frame);last=0;
-      if(!document.hidden) frame=requestAnimationFrame(tick);
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (!document.hidden) frame = requestAnimationFrame(tick);
     };
-    sync();document.addEventListener('visibilitychange',sync);
-    return ()=>{cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',sync);};
-  },[ready,spin]);
-  useEffect(()=>{
-    if(!ready) return;
-    const m=map.current!, top=byCity(p.bands,p.genre);
-    const counts=new Map<string,number>();
-    for(const x of top) counts.set(x.city.region,(counts.get(x.city.region)||0)+x.bands.length);
-    for(const id of regionIds.current){m.setFeatureState({source:'regions',id},{count:counts.get(id)||0});}
-    (m.getSource('cities') as GeoJSONSource).setData(collection(top.map(x=>point([x.city.lon,x.city.lat],{
-      id:x.city.id,name:x.city.name,n:x.bands.length,color:p.genre ? GENRES[x.bands[0].genre][1] : '#f6bc83'
-    }))));
-  },[ready,p.bands,p.genre]);
-  useEffect(()=>{
-    if(ready) (map.current!.getSource('radio') as GeoJSONSource).setData(collection(p.stations.map(s=>point([s.geo_long,s.geo_lat],{uuid:s.stationuuid}))));
-  },[ready,p.stations]);
-  useEffect(()=>{
-    if(!ready) return;
-    const m=map.current!;
-    m.setFilter('selection',['==','name',p.region]);
-    pulse.current?.remove();
-    const c=cities.find(c=>c.id===p.focus);
-    if(p.region || c) setSpin(false);
-    if(c){
-      const node=document.createElement('div');node.className='selected-dot';
-      pulse.current=new maplibregl.Marker({element:node,opacityWhenCovered:'0'}).setLngLat([c.lon,c.lat]).addTo(m);
-      m.flyTo({center:[c.lon,c.lat],zoom:4.7,duration:reduced()?0:1200});
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [ready, spin]);
+  useEffect(() => {
+    if (!ready) return;
+    const m = map.current!,
+      top = byCity(p.bands, p.genre);
+    const counts = new Map<string, number>();
+    for (const x of top)
+      counts.set(x.city.region, (counts.get(x.city.region) || 0) + x.bands.length);
+    for (const id of regionIds.current) {
+      m.setFeatureState({ source: 'regions', id }, { count: counts.get(id) || 0 });
     }
-  },[ready,p.focus,p.region]);
-  useEffect(()=>{
-    if(!ready) return;
-    const m=map.current!;
-    const lines=p.route.legs.map(leg=>({type:'Feature' as const,properties:{},geometry:{type:'LineString' as const,coordinates:leg.coordinates}}));
+    (m.getSource('cities') as GeoJSONSource).setData(
+      collection(
+        top.map((x) =>
+          point([x.city.lon, x.city.lat], {
+            id: x.city.id,
+            name: x.city.name,
+            n: x.bands.length,
+            color: GENRES[mainGenre(x.bands)][1],
+          })
+        )
+      )
+    );
+  }, [ready, p.bands, p.genre]);
+  useEffect(() => {
+    if (ready)
+      (map.current!.getSource('radio') as GeoJSONSource).setData(
+        collection(
+          p.stations.map((s) =>
+            point([s.geo_long, s.geo_lat], { uuid: s.stationuuid, name: s.name.trim() })
+          )
+        )
+      );
+  }, [ready, p.stations]);
+  useEffect(() => {
+    if (!ready) return;
+    const m = map.current!;
+    m.setFilter('selection', ['==', 'name', p.region]);
+    pulse.current?.remove();
+    const c = cities.find((c) => c.id === p.focus);
+    if (!p.region && !c && previousSelection.current)
+      m.flyTo({ center: home, zoom: homeZoom(el.current!), duration: reduced() ? 0 : 850 });
+    previousSelection.current = Boolean(p.region || c);
+    if (p.region || c) setSpin(false);
+    if (c) {
+      const node = document.createElement('div');
+      node.className = 'selected-dot';
+      pulse.current = new maplibregl.Marker({ element: node, opacityWhenCovered: '0' })
+        .setLngLat([c.lon, c.lat])
+        .addTo(m);
+      m.flyTo({ center: [c.lon, c.lat], zoom: 4.7, duration: reduced() ? 0 : 1200 });
+    }
+  }, [ready, p.focus, p.region]);
+  useEffect(() => {
+    if (!ready) return;
+    const m = map.current!;
+    const lines = p.route.legs.map((leg) => ({
+      type: 'Feature' as const,
+      properties: {},
+      geometry: { type: 'LineString' as const, coordinates: leg.coordinates },
+    }));
     (m.getSource('route') as GeoJSONSource).setData(collection(lines));
-    if(!p.route.stops.length) return;
+    if (!p.route.stops.length) return;
     setSpin(false);
-    const first=p.route.stops[0];
-    if(!lines.length){m.flyTo({center:[first.lon,first.lat],zoom:3.3,duration:reduced()?0:850});return;}
-    const bounds=new maplibregl.LngLatBounds();
-    for(const leg of p.route.legs) for(const [lon,lat] of leg.coordinates) bounds.extend([lon,lat]);
-    m.fitBounds(bounds,{padding:Math.max(12,Math.min(50,m.getContainer().clientHeight/5)),maxZoom:5,duration:reduced()?0:950});
-  },[ready,p.route]);
-  function reset(){
-    setSpin(false);p.onCity('');
-    map.current?.flyTo({center:home,zoom:homeZoom(el.current!),bearing:0,pitch:0,duration:reduced()?0:850});
+    const first = p.route.stops[0];
+    if (!lines.length) {
+      m.flyTo({ center: [first.lon, first.lat], zoom: 3.3, duration: reduced() ? 0 : 850 });
+      return;
+    }
+    const bounds = new maplibregl.LngLatBounds();
+    for (const leg of p.route.legs)
+      for (const [lon, lat] of leg.coordinates) bounds.extend([lon, lat]);
+    m.fitBounds(bounds, {
+      padding: Math.max(12, Math.min(50, m.getContainer().clientHeight / 5)),
+      maxZoom: 5,
+      duration: reduced() ? 0 : 950,
+    });
+  }, [ready, p.route]);
+  function reset() {
+    setSpin(false);
+    p.onCity('');
+    map.current?.flyTo({
+      center: home,
+      zoom: homeZoom(el.current!),
+      bearing: 0,
+      pitch: 0,
+      duration: reduced() ? 0 : 850,
+    });
   }
-  return <section className="map-stage" aria-label="Музыкальный глобус">
-    <div ref={el} className="globe" />
-    {!ready && !failed && <span className="map-notice">Загружаем географию…</span>}
-    {failed ? <p className="map-notice">3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.</p> : <>
-      <div className="legend"><span>Группы</span><span>Радио</span></div>
-      <div className="map-controls">
-        <button onClick={reset} title="Обзор России" aria-label="Обзор России">⌂</button>
-        <button onClick={()=>{p.onInteract();setSpin(false);map.current?.zoomIn({duration:reduced()?0:250});}} aria-label="Приблизить">+</button>
-        <button onClick={()=>{p.onInteract();setSpin(false);map.current?.zoomOut({duration:reduced()?0:250});}} aria-label="Отдалить">−</button>
-        <button onClick={()=>{p.onInteract();setSpin(v=>!v);}} aria-label={spin?'Остановить вращение':'Вращать глобус'} title={spin?'Остановить вращение':'Вращать глобус'}>{spin?'Ⅱ':'↻'}</button>
-      </div>
-    </>}
-  </section>;
+  return (
+    <section className="map-stage" aria-label="Музыкальный глобус">
+      <div ref={el} className="globe" />
+      <div ref={tooltip} className="map-tooltip" hidden />
+      {!ready && !failed && <span className="map-notice">Загружаем географию…</span>}
+      {failed ? (
+        <p className="map-notice">
+          3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.
+        </p>
+      ) : (
+        <>
+          <div className="legend">
+            <span>Группы</span>
+            <span>Радио</span>
+          </div>
+          <div className="map-controls">
+            <button onClick={reset} title="Обзор России" aria-label="Обзор России">
+              ⌂
+            </button>
+            <button
+              onClick={() => {
+                p.onInteract();
+                setSpin(false);
+                map.current?.zoomIn({ duration: reduced() ? 0 : 250 });
+              }}
+              aria-label="Приблизить"
+            >
+              +
+            </button>
+            <button
+              onClick={() => {
+                p.onInteract();
+                setSpin(false);
+                map.current?.zoomOut({ duration: reduced() ? 0 : 250 });
+              }}
+              aria-label="Отдалить"
+            >
+              −
+            </button>
+            <button
+              onClick={() => {
+                p.onInteract();
+                setSpin((v) => !v);
+              }}
+              aria-label={spin ? 'Остановить вращение' : 'Вращать глобус'}
+              title={spin ? 'Остановить вращение' : 'Вращать глобус'}
+            >
+              {spin ? 'Ⅱ' : '↻'}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
 }

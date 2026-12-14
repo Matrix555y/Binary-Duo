@@ -1,9 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'csv-parse/sync';
 
-const read = (file) => parse(readFileSync(`data/${file}.csv`), { columns: true, trim: true, skip_empty_lines: true });
+const read = (file) =>
+  parse(readFileSync(`data/${file}.csv`), { columns: true, trim: true, skip_empty_lines: true });
 const genres = new Set('rock punk metal indie postpunk hiphop electronic folk jazz pop'.split(' '));
-const fields = 'yandexMusic vkMusic bandcamp youtube spotify vk telegram website instagram'.split(' ');
+const fields =
+  'yandexMusic vkMusic bandcamp youtube spotify vk telegram website instagram community'.split(' ');
 function check(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -13,24 +15,49 @@ function url(value) {
   return value;
 }
 function unique(rows) {
-  check(rows.every(r => r.id && r.name) && new Set(rows.map(r => r.id)).size === rows.length, 'Проверьте id и название');
+  check(
+    rows.every((r) => r.id && r.name) && new Set(rows.map((r) => r.id)).size === rows.length,
+    'Проверьте id и название'
+  );
 }
-const cities = read('cities').map(c => {
-  check(c.lat && c.lon && Math.abs(+c.lat) <= 90 && Math.abs(+c.lon) <= 180 && c.region, 'Координаты или регион: ' + c.id);
+const cities = read('cities').map((c) => {
+  check(
+    c.lat && c.lon && Math.abs(+c.lat) <= 90 && Math.abs(+c.lon) <= 180 && c.region,
+    'Координаты или регион: ' + c.id
+  );
   return { ...c, lat: Number(c.lat), lon: Number(c.lon) };
 });
 unique(cities);
-const bands = read('bands').map(b => {
-  check(genres.has(b.genre) && cities.some(c => c.id === b.cityId), 'Жанр или город: ' + b.id);
-  check(b.description && (b.sourceUrl || /^TEST BAND \d+$/.test(b.name)), 'Нет источника или описания: ' + b.id);
-  check(['true','false'].includes(b.verified), 'Проверка записи: ' + b.id);
+const bands = read('bands').map((b) => {
+  check(genres.has(b.genre) && cities.some((c) => c.id === b.cityId), 'Жанр или город: ' + b.id);
+  check(
+    b.description && (b.sourceUrl || /^TEST BAND \d+$/.test(b.name)),
+    'Нет источника или описания: ' + b.id
+  );
+  check(['true', 'false'].includes(b.verified), 'Проверка записи: ' + b.id);
   check(!b.formedYear || /^\d{4}$/.test(b.formedYear), 'Год основания: ' + b.id);
-  const links = Object.fromEntries(fields.map(key => [key, url(b[key])]));
-  return { id:b.id, name:b.name, cityId:b.cityId, genre:b.genre, description:b.description,
-    subgenres:b.subgenres.split('|').filter(Boolean), formedYear:b.formedYear ? Number(b.formedYear) : null,
-    links, bookingContact:url(b.bookingContact), sourceUrl:url(b.sourceUrl), releaseSource:url(b.releaseSource), verified:b.verified === 'true' };
+  const links = Object.fromEntries(fields.map((key) => [key, url(b[key])]));
+  return {
+    id: b.id,
+    name: b.name,
+    cityId: b.cityId,
+    genre: b.genre,
+    description: b.description,
+    subgenres: (b.subgenres || '').split('|').filter(Boolean),
+    formedYear: b.formedYear ? Number(b.formedYear) : null,
+    links,
+    bookingContact: b.bookingContact || null,
+    sourceUrl: url(b.sourceUrl),
+    releaseSource: url(b.releaseSource),
+    verified: b.verified === 'true',
+  };
 });
 unique(bands);
-if (process.argv.includes('--production')) check(bands.every(b => b.verified && b.sourceUrl && !/^TEST BAND \d+$/.test(b.name)), 'Остались непроверенные записи');
-for (const [name, rows] of Object.entries({ cities, bands })) writeFileSync(`src/data/${name}.json`, JSON.stringify(rows));
+if (process.argv.includes('--production'))
+  check(
+    bands.every((b) => b.verified && b.sourceUrl && !/^TEST BAND \d+$/.test(b.name)),
+    'Остались непроверенные записи'
+  );
+for (const [name, rows] of Object.entries({ cities, bands }))
+  writeFileSync(`src/data/${name}.json`, JSON.stringify(rows));
 console.log(`Городов ${cities.length}, групп ${bands.length}`);

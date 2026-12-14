@@ -7,63 +7,175 @@ import ru from 'i18n-iso-countries/langs/ru.json';
 import regionText from './geo/russia-regions.geojson?raw';
 
 countries.registerLocale(ru);
-const land = feature(world as never, world.objects.countries as never) as unknown as GeoJSON.FeatureCollection;
-for(const f of land.features){
-  const g=f.geometry;
-  if(g.type==='MultiPolygon') g.coordinates=g.coordinates.map(p=>p.map(unwrapRing));
-  if(g.type==='Polygon') g.coordinates=g.coordinates.map(unwrapRing);
+const land = feature(
+  world as never,
+  world.objects.countries as never
+) as unknown as GeoJSON.FeatureCollection;
+for (const f of land.features) {
+  const g = f.geometry;
+  if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map((p) => p.map(unwrapRing));
+  if (g.type === 'Polygon') g.coordinates = g.coordinates.map(unwrapRing);
 }
 export const regions: GeoJSON.FeatureCollection = JSON.parse(regionText);
 import { collection, point } from './mapFeatures';
-const major: Record<string,[string,number,number]> = {
-  '643':['Россия',94,65], '840':['США',-99,39], '076':['Бразилия',-53,-12],
-  '124':['Канада',-105,58], '036':['Австралия',134,-25], '156':['Китай',102,36], '356':['Индия',79,23]
+const major: Record<string, [string, number, number]> = {
+  '643': ['Россия', 94, 65],
+  '840': ['США', -99, 39],
+  '076': ['Бразилия', -53, -12],
+  '124': ['Канада', -105, 58],
+  '036': ['Австралия', 134, -25],
+  '156': ['Китай', 102, 36],
+  '356': ['Индия', 79, 23],
 };
 function countryLabels() {
   const labels: GeoJSON.Feature[] = [];
   for (const f of land.features) {
-    const id = String(f.id).padStart(3,'0');
+    const id = String(f.id).padStart(3, '0');
     if (major[id]) {
-      const [name,lon,lat] = major[id];
-      labels.push(point([lon,lat],{name,major:true}));
+      const [name, lon, lat] = major[id];
+      labels.push(point([lon, lat], { name, major: true }));
       continue;
     }
-    const name = countries.getName(id,'ru',{select:'alias'});
+    const name = countries.getName(id, 'ru', { select: 'alias' });
     const g = f.geometry;
-    const rings = g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map(p=>p[0]) : [];
-    const ring = rings.sort((a,b)=>b.length-a.length)[0];
+    const rings =
+      g.type === 'Polygon'
+        ? [g.coordinates[0]]
+        : g.type === 'MultiPolygon'
+          ? g.coordinates.map((p) => p[0])
+          : [];
+    const ring = rings.sort((a, b) => b.length - a.length)[0];
     if (!name || !ring) continue;
-    const xs=ring.map(p=>p[0]), ys=ring.map(p=>p[1]);
-    labels.push(point([(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2],{name,major:false}));
+    const xs = ring.map((p) => p[0]),
+      ys = ring.map((p) => p[1]);
+    labels.push(
+      point([(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2], {
+        name,
+        major: false,
+      })
+    );
   }
   return collection(labels);
 }
-function labelLayer(id:string,source:string,minzoom:number,city=false): SymbolLayerSpecification {
-  return { id,type:'symbol',source,minzoom,
-    layout:{ 'text-field':['get','name'],'text-font':['Arial'],'text-size':city ? 13 : 11,
-      'text-anchor':city ? 'top' : 'center','text-offset':city ? [0,1.1] : [0,0],'text-padding':4 },
-    paint:{'text-color':city ? '#ffffff' : '#bdcddb','text-halo-color':'#172739','text-halo-width':1}
+function labelLayer(
+  id: string,
+  source: string,
+  minzoom: number,
+  city = false
+): SymbolLayerSpecification {
+  return {
+    id,
+    type: 'symbol',
+    source,
+    minzoom,
+    layout: {
+      'text-field': ['get', 'name'],
+      'text-font': ['Arial'],
+      'text-size': city ? 13 : 11,
+      'text-anchor': city ? 'top' : 'center',
+      'text-offset': city ? [0, 1.1] : [0, 0],
+      'text-padding': 4,
+    },
+    paint: {
+      'text-color': city ? '#ffffff' : '#bdcddb',
+      'text-halo-color': '#172739',
+      'text-halo-width': 1,
+    },
   };
 }
-export function addLayers(m:LibreMap) {
-  m.addSource('land',{type:'geojson',data:land});
-  m.addLayer({id:'land',type:'fill',source:'land',paint:{'fill-color':'#2f4559'}});
-  m.addLayer({id:'borders',type:'line',source:'land',paint:{'line-color':'#8298ab','line-opacity':0.55,'line-width':0.6}});
-  m.addSource('regions',{type:'geojson',data:regions,promoteId:'name'});
-  m.addLayer({id:'regions',type:'fill',source:'regions',paint:{
-    'fill-color':['case',['boolean',['feature-state','hover'],false],'#78969e',['interpolate',['linear'],['coalesce',['feature-state','count'],0],0,'#354d60',1,'#426d77',8,'#75a5a0']],
-    'fill-opacity':0.94
-  }});
-  m.addLayer({id:'region-lines',type:'line',source:'regions',paint:{'line-color':'#b8ced8','line-opacity':0.50,'line-width':0.65}});
-  m.addLayer({id:'selection',type:'line',source:'regions',filter:['==','name',''],paint:{'line-color':'#def5da','line-width':2}});
-  for(const id of ['cities','radio','route']) m.addSource(id,{type:'geojson',data:collection([])});
-  m.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#ffd39a','line-width':2.5,'line-opacity':0.95}});
-  m.addLayer({id:'radio',type:'circle',source:'radio',paint:{'circle-color':'#a2edb5','circle-radius':['interpolate',['linear'],['zoom'],0,1.4,6,5],'circle-opacity':0.9}});
-  m.addLayer({id:'glow',type:'circle',source:'cities',paint:{'circle-color':['get','color'],'circle-radius':['*',9,['sqrt',['get','n']]],'circle-blur':1,'circle-opacity':0.6}});
-  m.addLayer({id:'cities',type:'circle',source:'cities',paint:{'circle-color':['get','color'],'circle-radius':['*',3.3,['sqrt',['get','n']]],'circle-stroke-color':'#f2f7f5','circle-stroke-width':1.2}});
-  m.addSource('names',{type:'geojson',data:countryLabels()});
-  for (const [id,min,large] of [['major',0,true],['minor',2.6,false]] as const) {
-    m.addLayer({...labelLayer(id,'names',min),filter:['==','major',large]});
+export function addLayers(m: LibreMap) {
+  m.addSource('land', { type: 'geojson', data: land });
+  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#2f4559' } });
+  m.addLayer({
+    id: 'borders',
+    type: 'line',
+    source: 'land',
+    paint: { 'line-color': '#8298ab', 'line-opacity': 0.55, 'line-width': 0.6 },
+  });
+  m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
+  m.addLayer({
+    id: 'regions',
+    type: 'fill',
+    source: 'regions',
+    paint: {
+      'fill-color': [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        '#78969e',
+        [
+          'interpolate',
+          ['linear'],
+          ['coalesce', ['feature-state', 'count'], 0],
+          0,
+          '#354d60',
+          1,
+          '#426d77',
+          8,
+          '#75a5a0',
+        ],
+      ],
+      'fill-opacity': 0.94,
+    },
+  });
+  m.addLayer({
+    id: 'region-lines',
+    type: 'line',
+    source: 'regions',
+    paint: { 'line-color': '#b8ced8', 'line-opacity': 0.5, 'line-width': 0.65 },
+  });
+  m.addLayer({
+    id: 'selection',
+    type: 'line',
+    source: 'regions',
+    filter: ['==', 'name', ''],
+    paint: { 'line-color': '#def5da', 'line-width': 2 },
+  });
+  for (const id of ['cities', 'radio', 'route'])
+    m.addSource(id, { type: 'geojson', data: collection([]) });
+  m.addLayer({
+    id: 'route',
+    type: 'line',
+    source: 'route',
+    paint: { 'line-color': '#ffd39a', 'line-width': 2.5, 'line-opacity': 0.95 },
+  });
+  m.addLayer({
+    id: 'radio',
+    type: 'circle',
+    source: 'radio',
+    paint: {
+      'circle-color': '#a2edb5',
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 1.4, 6, 5],
+      'circle-opacity': 0.9,
+    },
+  });
+  m.addLayer({
+    id: 'glow',
+    type: 'circle',
+    source: 'cities',
+    paint: {
+      'circle-color': ['get', 'color'],
+      'circle-radius': ['*', 9, ['sqrt', ['get', 'n']]],
+      'circle-blur': 1,
+      'circle-opacity': 0.6,
+    },
+  });
+  m.addLayer({
+    id: 'cities',
+    type: 'circle',
+    source: 'cities',
+    paint: {
+      'circle-color': ['get', 'color'],
+      'circle-radius': ['*', 3.3, ['sqrt', ['get', 'n']]],
+      'circle-stroke-color': '#f2f7f5',
+      'circle-stroke-width': 1.2,
+    },
+  });
+  m.addSource('names', { type: 'geojson', data: countryLabels() });
+  for (const [id, min, large] of [
+    ['major', 0, true],
+    ['minor', 2.6, false],
+  ] as const) {
+    m.addLayer({ ...labelLayer(id, 'names', min), filter: ['==', 'major', large] });
   }
-  m.addLayer(labelLayer('city-names','cities',3.2,true));
+  m.addLayer(labelLayer('city-names', 'cities', 3.2, true));
 }

@@ -6,5 +6,8 @@ export default ts.config(
   { ignores: ['dist/**', 'preview/**', 'node_modules/**', '.vercel/**'] },
   js.configs.recommended,
   ...ts.configs.recommended,
-  { files: ['**/*.{js,mjs,ts,tsx}'], languageOptions: { globals: { ...globals.browser, ...globals.node } } }
+  {
+    files: ['**/*.{js,mjs,ts,tsx}'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  }
 );
