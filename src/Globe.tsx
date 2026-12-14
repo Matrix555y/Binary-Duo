@@ -9,7 +9,7 @@ import { cities, byCity, GENRES, type Band, type Genre } from './lib/data';
 import type { Station } from './lib/radio';
 
 countries.registerLocale(ru);
-const geo = feature(world as never, (world as any).objects.countries) as unknown as GeoJSON.FeatureCollection;
+const geo = feature(world as never, world.objects.countries as never) as unknown as GeoJSON.FeatureCollection;
 const MAJOR = ['643', '840', '124', '076', '036', '156', '356'];
 const collection = (f: GeoJSON.Feature[]): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: f });
 const point = (lon: number, lat: number, properties: object): GeoJSON.Feature => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: [lon, lat] } });
