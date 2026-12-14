@@ -4,4 +4,6 @@ import '@fontsource/unbounded/latin-600.css';
 import '@fontsource-variable/inter';
 import App from './App';
 import './style.css';
+import icon from './assets/favicon.svg?inline';
+document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
 createRoot(document.getElementById('root')!).render(<App />);

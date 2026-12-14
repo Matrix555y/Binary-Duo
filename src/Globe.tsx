@@ -3,7 +3,7 @@ import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-g
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { cities, byCity, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
-import { addLayers, collection, point, regions } from './globeLayers';
+import { collection, point } from './mapFeatures';
 
 interface Props {
   bands: Band[]; genre: string; stations: Station[]; focus: string; region: string;
@@ -15,6 +15,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<LibreMap>();
+  const regionIds = useRef<string[]>([]);
   const callbacks = useRef(p);
   callbacks.current = p;
   const [ready,setReady] = useState(false);
@@ -40,8 +41,14 @@ export default function Globe(p: Props) {
     media.addEventListener('change',motionChanged);
     const events = ['pointerdown','wheel','keydown'];
     events.forEach(e=>container.addEventListener(e,stop,{passive:true}));
-    m.on('load',()=>{
-      addLayers(m);
+    let disposed = false;
+    const layers = import('./globeLayers').catch(() => null);
+    m.on('load',async ()=>{
+      const module = await layers;
+      if (disposed) return;
+      if (!module) { setFailed(true); return; }
+      module.addLayers(m);
+      regionIds.current = module.regions.features.map(f => f.properties!.name);
       const interactive=['cities','radio','regions'];
       m.on('click',e=>{
         const hit=m.queryRenderedFeatures(e.point,{layers:interactive})[0];
@@ -71,6 +78,7 @@ export default function Globe(p: Props) {
     const resize=new ResizeObserver(()=>m.resize());
     resize.observe(container);
     return ()=>{
+      disposed = true;
       events.forEach(e=>container.removeEventListener(e,stop));
       media.removeEventListener('change',motionChanged);
       resize.disconnect();pulse.current?.remove();m.remove();map.current=undefined;
@@ -96,7 +104,7 @@ export default function Globe(p: Props) {
     const m=map.current!, top=byCity(p.bands,p.genre);
     const counts=new Map<string,number>();
     for(const x of top) counts.set(x.city.region,(counts.get(x.city.region)||0)+x.bands.length);
-    for(const f of regions.features){const id=f.properties!.name;m.setFeatureState({source:'regions',id},{count:counts.get(id)||0});}
+    for(const id of regionIds.current){m.setFeatureState({source:'regions',id},{count:counts.get(id)||0});}
     (m.getSource('cities') as GeoJSONSource).setData(collection(top.map(x=>point([x.city.lon,x.city.lat],{
       id:x.city.id,name:x.city.name,n:x.bands.length,color:p.genre ? GENRES[x.bands[0].genre][1] : '#f6bc83'
     }))));
@@ -123,6 +131,7 @@ export default function Globe(p: Props) {
   }
   return <section className="map-stage" aria-label="Музыкальный глобус">
     <div ref={el} className="globe" />
+    {!ready && !failed && <span className="map-notice">Загружаем географию…</span>}
     {failed ? <p className="map-notice">3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.</p> : <>
       <div className="legend"><span>Группы</span><span>Радио</span></div>
       <div className="map-controls">

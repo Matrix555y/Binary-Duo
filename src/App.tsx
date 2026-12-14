@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import Catalog from './Catalog';
-import Globe from './Globe';
+const Globe = lazy(() => import('./Globe').catch(() => ({ default: () => <div className="map-stage"><p className="map-notice">Карта не загрузилась. Каталог доступен справа или ниже. <button className="action" onClick={() => location.reload()}>Повторить</button></p></div> })));
 import { bands, GENRES } from './lib/data';
 import { useRadio } from './useRadio';
 import RadioBar from './RadioBar';
@@ -14,7 +14,7 @@ export default function App() {
   const radio = useRadio();
   return (
     <>
-      <Globe bands={bands} genre={genre} stations={radio.stations} focus={cityId} region={region} onRegion={selectRegion} onCity={selectCity} onStation={radio.play} />
+      <Suspense fallback={<div className="map-stage"><p className="map-notice">Загружаем глобус…</p></div>}><Globe bands={bands} genre={genre} stations={radio.stations} focus={cityId} region={region} onRegion={selectRegion} onCity={selectCity} onStation={radio.play} /></Suspense>
 
       <header>
         <h1>Музыкальная карта</h1>
