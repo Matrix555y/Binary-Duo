@@ -1,41 +1,95 @@
 import { useEffect, useRef, useState } from 'react';
-import { loadStations, normalizeStations, reserve, type Station } from './lib/radio';
+import {
+  backupStation,
+  loadStations,
+  normalizeStations,
+  loadReserve,
+  stationCountryCount,
+  type Station,
+} from './lib/radio';
 
 const stationStatus = {
   idle: '',
   connecting: 'Подключение…',
+  switching: 'Подключаем запасную станцию…',
   playing: 'В эфире',
   buffering: 'Буферизация…',
   blocked: 'Браузер заблокировал звук · нажмите «Слушать»',
   failed: 'Нет сигнала · попробуйте следующую станцию',
   stopped: 'Эфир остановлен',
 } as const;
+const refreshInterval = 180_000;
 
 export function useRadio() {
-  const [stations, setStations] = useState(reserve);
-  const [catalogStatus, setCatalogStatus] = useState('Обновляем список станций…');
+  const [stations, setStations] = useState<Station[]>([]);
+  const [catalog, setCatalog] = useState<'cached' | 'loading' | 'online'>('loading');
+  const [updated, setUpdated] = useState<Date>();
   const [station, setStation] = useState<Station>();
   const [state, setState] = useState<keyof typeof stationStatus>('idle');
   const release = useRef<() => void>(() => {});
+  const refreshList = useRef<() => void>(() => {});
+  const latestStations = useRef(stations);
+  latestStations.current = stations;
+
   useEffect(() => {
     const controller = new AbortController();
-    loadStations(controller.signal).then((result) => {
-      if (controller.signal.aborted) return;
-      if (result.length) setStations(normalizeStations([...result, ...reserve]));
-      setCatalogStatus(
-        result.length ? 'Выберите станцию или точку на карте' : 'Доступны сохранённые станции'
-      );
+    let reserve: Station[] = [];
+    const fallback = loadReserve().then((list) => {
+      reserve = list;
+      if (!controller.signal.aborted)
+        setStations((current) => normalizeStations([...current, ...reserve]));
     });
+    let loading = false;
+    let lastAttempt = 0;
+    async function refresh() {
+      if (loading || document.hidden || controller.signal.aborted) return;
+      if (!navigator.onLine) {
+        setCatalog('cached');
+        return;
+      }
+      loading = true;
+      lastAttempt = Date.now();
+      setCatalog('loading');
+      try {
+        const result = await loadStations(controller.signal);
+        await fallback;
+        if (controller.signal.aborted) return;
+        if (result.length) {
+          setStations(normalizeStations([...result, ...reserve]));
+          setUpdated(new Date());
+        }
+        setCatalog(result.length && navigator.onLine ? 'online' : 'cached');
+      } finally {
+        loading = false;
+      }
+    }
+    const resume = () => {
+      if (Date.now() - lastAttempt >= refreshInterval) void refresh();
+    };
+    const online = () => {
+      void refresh();
+    };
+    const offline = () => setCatalog('cached');
+    refreshList.current = online;
+    const interval = setInterval(resume, refreshInterval);
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('online', online);
+    window.addEventListener('offline', offline);
+    void refresh();
     return () => {
       controller.abort();
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('online', online);
+      window.removeEventListener('offline', offline);
       release.current();
     };
   }, []);
 
-  function play(chosen: Station) {
+  function connect(chosen: Station, allowBackup: boolean) {
     release.current();
     setStation(chosen);
-    setState('connecting');
+    setState(allowBackup ? 'connecting' : 'switching');
     const audio = new Audio();
     let closed = false;
     let last = 0;
@@ -52,7 +106,10 @@ export function useRadio() {
     function failed(reason: 'failed' | 'blocked') {
       if (closed) return;
       cleanup();
-      setState(reason);
+      const spare =
+        reason === 'failed' && allowBackup && backupStation(chosen, latestStations.current);
+      if (spare) connect(spare, false);
+      else setState(reason);
     }
     function watchdog() {
       clearTimeout(timer);
@@ -77,18 +134,19 @@ export function useRadio() {
     audio.play().catch((error) => failed(error?.name === 'NotAllowedError' ? 'blocked' : 'failed'));
   }
 
+  function play(chosen: Station) {
+    connect(chosen, true);
+  }
   function stop() {
     release.current();
     setState('stopped');
   }
-
   function next() {
     if (!stations.length) return;
     const index = stations.findIndex((s) => s.stationuuid === station?.stationuuid);
     play(stations[(index + 1) % stations.length]);
   }
-
-  const active = state === 'connecting' || state === 'playing' || state === 'buffering';
+  const active = ['connecting', 'switching', 'playing', 'buffering'].includes(state);
   return {
     stations,
     station,
@@ -98,6 +156,9 @@ export function useRadio() {
     play,
     stop,
     next,
-    catalogStatus,
+    catalog,
+    updated,
+    countryCount: stationCountryCount(stations),
+    refresh: () => refreshList.current(),
   };
 }

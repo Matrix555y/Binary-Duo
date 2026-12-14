@@ -6,7 +6,7 @@ import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
 import RadioBar from './RadioBar';
-import { stationCountry } from './lib/radio';
+import { stationCountry, type Station } from './lib/radio';
 import Icon from './Icon';
 import ControlsDialog, { type DialogMode } from './ControlsDialog';
 import { useStudioPreferences } from './useStudioPreferences';
@@ -45,6 +45,8 @@ export default function App() {
     }
   });
   const [dialog, setDialog] = useState<DialogMode | null>(null);
+  const [stationGroup, setStationGroup] = useState<Set<string>>();
+  const [revealStation, setRevealStation] = useState<Station>();
   const [secret, setSecret] = useState(false);
   const [guideTotal, setGuideTotal] = useState(0);
   const studio = useStudioPreferences();
@@ -58,6 +60,15 @@ export default function App() {
   const route = useMemo(() => planTour(tourMode ? cityIds : []), [tourMode, cityIds]);
   const catalog = tourMode ? bands : search.results;
 
+  function openStations(ids?: string[]) {
+    setStationGroup(ids ? new Set(ids) : undefined);
+    setDialog('stations');
+  }
+  function playFromList(station: Station) {
+    setGuide([]);
+    radio.play(station);
+    if (!tourMode) setRevealStation({ ...station });
+  }
   function toggleTourCity(id: string) {
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
@@ -159,7 +170,7 @@ export default function App() {
     })),
     { label: 'Запустить экскурсию', action: startExcursion },
     { label: 'Открыть план тура', action: () => changeMode(true) },
-    { label: 'Выбрать радиостанцию', action: () => setDialog('stations') },
+    { label: 'Выбрать радиостанцию', action: () => openStations() },
     {
       label: radio.active ? 'Остановить радио' : 'Включить радио',
       action: radio.active ? radio.stop : radio.next,
@@ -207,6 +218,10 @@ export default function App() {
             onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
             planning={tourMode}
             onStation={radio.play}
+            onStationGroup={openStations}
+            onOpenStations={() => openStations()}
+            playingStation={radio.playing ? radio.station : undefined}
+            revealStation={revealStation}
           />
         </Suspense>
       </MapHero>
@@ -333,20 +348,35 @@ export default function App() {
           </>
         )}
       </aside>
-      <RadioBar radio={radio} openStations={() => setDialog('stations')} />
+      <RadioBar radio={radio} openStations={() => openStations()} />
       {dialog && (
         <ControlsDialog
           key={dialog}
           mode={dialog}
+          stationCatalog={
+            dialog === 'stations'
+              ? {
+                  grouped: !!stationGroup,
+                  showAll: () => setStationGroup(undefined),
+                  count: radio.stations.length,
+                  countries: radio.countryCount,
+                  source: radio.catalog,
+                  updated: radio.updated,
+                  refresh: radio.refresh,
+                }
+              : undefined
+          }
           close={() => setDialog(null)}
           commands={
             dialog === 'stations'
-              ? radio.stations.map((s) => ({
-                  key: s.stationuuid,
-                  label: s.name.trim(),
-                  hint: stationCountry(s.countrycode),
-                  action: () => radio.play(s),
-                }))
+              ? radio.stations
+                  .filter((s) => !stationGroup || stationGroup.has(s.stationuuid))
+                  .map((s) => ({
+                    key: s.stationuuid,
+                    label: s.name.trim(),
+                    hint: stationCountry(s.countrycode),
+                    action: () => playFromList(s),
+                  }))
               : commands
           }
           egg={() => {

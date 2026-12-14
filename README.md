@@ -51,7 +51,7 @@ npm run test:browser
 
 География стран взята из world-atlas. Слой `src/geo/russia-regions.geojson` содержит 83 именованных объекта Natural Earth Admin 1 с кодами RU. Общие границы соседних областей сохранены при упрощении геометрии. [Геоданные Natural Earth](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson) · [Условия использования](https://www.naturalearthdata.com/about/terms-of-use/)
 
-Список станций обновляется с зеркал открытого Radio Browser. Запасной список из 18 HTTPS MP3-потоков сохранён 14.12.2026 в `data/radio-snapshot.json`. [Каталог Radio Browser](https://www.radio-browser.info/)
+Каталог загружается с зеркал Radio Browser. Он обновляется каждые три минуты в видимой вкладке, при возвращении сети или по кнопке «Обновить». Запасной список в `data/radio-snapshot.json` содержит 362 HTTPS-потока из 122 стран и территорий на 14.12.2026. Числа на приближённой карте показывают скопления станций. Нажмите скопление для списка станций рядом. При обрыве плеер пробует один запасной поток и показывает статус. [Каталог Radio Browser](https://www.radio-browser.info/)
 
 ## Поиск и публикация
 

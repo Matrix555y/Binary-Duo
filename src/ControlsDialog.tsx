@@ -9,11 +9,21 @@ export default function ControlsDialog({
   close,
   commands,
   egg,
+  stationCatalog,
 }: {
   mode: DialogMode;
   close(): void;
   commands: Command[];
   egg(): void;
+  stationCatalog?: {
+    grouped: boolean;
+    showAll(): void;
+    count: number;
+    countries: number;
+    source: 'cached' | 'loading' | 'online';
+    updated?: Date;
+    refresh(): void;
+  };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -24,11 +34,18 @@ export default function ControlsDialog({
   const special = mode === 'commands' && /^винил$|^vinyl$/i.test(query.trim());
   const matches = special
     ? [{ label: 'Проиграть секретную дорожку', action: egg }]
-    : commands.filter((command) =>
-        (command.label + (stationMode ? ' ' + (command.hint || '') : ''))
+    : commands.filter((command) => {
+        const text = (
+          command.label + (stationMode ? ' ' + (command.hint || '') : '')
+        ).toLowerCase();
+        return query
+          .trim()
           .toLowerCase()
-          .includes(query.trim().toLowerCase())
-      );
+          .split(/\s+/)
+          .every((word) => text.includes(word));
+      });
+  const [limit, setLimit] = useState(60);
+  const visible = stationMode ? matches.slice(0, limit) : matches;
   useEffect(() => {
     const node = dialog.current!;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -64,7 +81,9 @@ export default function ControlsDialog({
         <div className="dialog-title">
           <h2 id="dialog-title">
             {stationMode
-              ? 'Радиостанции'
+              ? stationCatalog?.grouped
+                ? 'Станции рядом'
+                : 'Радиостанции'
               : mode === 'commands'
                 ? 'Быстрые команды'
                 : 'Как поймать волну'}
@@ -73,6 +92,45 @@ export default function ControlsDialog({
             <Icon name="close" />
           </button>
         </div>
+        {stationCatalog && (
+          <div className="catalog-pulse">
+            <div className="catalog-pulse-status" role="status">
+              {stationCatalog.grouped
+                ? `В этом районе: ${commands.length}`
+                : `Станций ${stationCatalog.count} · Стран ${stationCatalog.countries}`}
+              {!stationCatalog.grouped && (
+                <small>
+                  {stationCatalog.source === 'loading'
+                    ? 'Обновляем каталог…'
+                    : stationCatalog.source === 'cached'
+                      ? 'Сохранённый каталог'
+                      : `Обновлено в ${stationCatalog.updated?.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' })}`}
+                </small>
+              )}
+            </div>
+            {stationCatalog.grouped ? (
+              <button
+                className="action"
+                onClick={() => {
+                  stationCatalog.showAll();
+                  setQuery('');
+                  setIndex(0);
+                  setLimit(60);
+                }}
+              >
+                Все станции
+              </button>
+            ) : (
+              <button
+                className="action"
+                disabled={stationCatalog.source === 'loading'}
+                onClick={stationCatalog.refresh}
+              >
+                <Icon name="spin" /> Обновить
+              </button>
+            )}
+          </div>
+        )}
         {mode !== 'help' ? (
           <>
             <label className="command-search">
@@ -85,6 +143,7 @@ export default function ControlsDialog({
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setIndex(0);
+                  setLimit(60);
                 }}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -92,18 +151,18 @@ export default function ControlsDialog({
                     setIndex((i) =>
                       Math.max(
                         0,
-                        Math.min(matches.length - 1, i + (event.key === 'ArrowDown' ? 1 : -1))
+                        Math.min(visible.length - 1, i + (event.key === 'ArrowDown' ? 1 : -1))
                       )
                     );
                   } else if (event.key === 'Enter') {
                     event.preventDefault();
-                    execute(matches[index]);
+                    execute(visible[index]);
                   }
                 }}
               />
             </label>
             <ul className="command-list" ref={list}>
-              {matches.map((command, i) => (
+              {visible.map((command, i) => (
                 <li key={command.key ?? command.label}>
                   <button data-highlight={i === index} onClick={() => execute(command)}>
                     {command.label}
@@ -112,6 +171,11 @@ export default function ControlsDialog({
                 </li>
               ))}
             </ul>
+            {stationMode && visible.length < matches.length && (
+              <button className="action" onClick={() => setLimit((n) => n + 60)}>
+                Показать ещё · {matches.length - visible.length}
+              </button>
+            )}
             {!matches.length && (
               <p className="empty" role="status">
                 {stationMode

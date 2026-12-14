@@ -30,19 +30,25 @@ try {
         if (m.type() === 'error') errors.push(m.text());
       });
       // Keep these checks reproducible without third-party services or an AI key.
-      await page.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
+      let radioRequests = 0;
+      let radioDirectory = [];
+      await page.route('**/*.api.radio-browser.info/**', (r) => {
+        radioRequests++;
+        return r.fulfill({ json: radioDirectory });
+      });
       await page.route('**/api/ai-search', (r) => r.fulfill({ json: { mode: 'local' } }));
       await page.addInitScript(() => {
-        let blockPlayback = true;
+        let attempts = 0;
         window.Audio = class {
           pause() {}
           removeAttribute() {}
           load() {}
           play() {
-            if (blockPlayback) {
-              blockPlayback = false;
+            attempts++;
+            if (attempts === 1) {
               return Promise.reject(new DOMException('Playback was blocked', 'NotAllowedError'));
             }
+            if (attempts === 3) return Promise.reject(new Error('Fixture stream unavailable'));
             this.onplaying?.();
             return Promise.resolve();
           }
@@ -81,6 +87,32 @@ try {
       await page.getByText('В эфире', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Стоп', exact: true }).click();
       await page.getByText('Эфир остановлен', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Слушать', exact: true }).click();
+      await page.getByText('В эфире', { exact: true }).waitFor();
+      const fallbackName = await page.locator('.radio-info b').textContent();
+      assert.doesNotMatch(fallbackName, /Radio Armisa/);
+      assert.match(fallbackName, /Италия/);
+      await page.getByRole('button', { name: 'Выбрать радиостанцию' }).click();
+      await page.getByText('Сохранённый каталог', { exact: true }).waitFor();
+      radioDirectory = [
+        {
+          stationuuid: 'test-fresh',
+          name: 'TEST RADIO FRESH',
+          url_resolved: 'https://example.test/stream',
+          countrycode: 'IT',
+          geo_lat: 45,
+          geo_long: 10,
+          hls: 0,
+        },
+      ];
+      const callsBefore = radioRequests;
+      await page.getByRole('button', { name: 'Обновить', exact: true }).click();
+      await page.getByRole('button', { name: /TEST RADIO FRESH/ }).waitFor();
+      assert.equal(radioRequests - callsBefore, 3);
+      await page.getByRole('button', { name: 'Закрыть', exact: true }).click();
+      await page.getByText('В эфире', { exact: true }).waitFor();
+      assert.equal(await page.locator('.radio-info b').textContent(), fallbackName);
+      await page.getByRole('button', { name: 'Стоп', exact: true }).click();
       await page.getByRole('button', { name: 'Быстрые команды' }).waitFor();
       await page.keyboard.press('Control+k');
       await page.getByRole('textbox', { name: 'Поиск команды' }).fill('якутск');

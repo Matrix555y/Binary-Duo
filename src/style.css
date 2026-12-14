@@ -188,6 +188,7 @@ nav button[aria-pressed='true'] {
   min-width: 0;
   border: 1px solid #453667;
   border-radius: var(--radius-lg);
+  --orbit-x: 61.5%;
   background: var(--field);
   color: #f9f6ff;
 }
@@ -202,16 +203,19 @@ nav button[aria-pressed='true'] {
   mask-image: radial-gradient(ellipse at 63% 55%, black 45%, transparent 100%);
   transition: transform 0.5s var(--ease);
 }
-.hero-dust::after {
+.hero::before {
   content: '';
   position: absolute;
   aspect-ratio: 1;
-  width: min(80%, 710px);
+  height: 94%;
+  max-width: 100%;
   top: 50%;
-  left: 60%;
+  left: var(--orbit-x);
+  pointer-events: none;
+  z-index: -1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  opacity: 0.52;
+  opacity: 0.37;
   background: repeating-radial-gradient(
     circle,
     transparent 0 24px,
@@ -344,6 +348,10 @@ nav button[aria-pressed='true'] {
   position: absolute !important;
   inset: 0 0 0 23%;
   cursor: grab;
+}
+.hero-focused {
+  --orbit-x: 50%;
+  --field: radial-gradient(ellipse at 50% 49%, #282046 0%, #17132d 47%, #100e20 78%);
 }
 .hero-focused .globe {
   left: 0;
@@ -1321,4 +1329,52 @@ footer .radio-title {
   border: 1px solid var(--line);
   padding: 7px;
   border-radius: var(--radius-sm);
+}
+.map-radio {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0 2px 7px;
+  border-left: 1px solid #49385f;
+  color: #f0ff9a;
+  white-space: nowrap;
+}
+.map-radio i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5ff65;
+}
+.map-radio b {
+  font-weight: 650;
+}
+.catalog-pulse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 9px 0 13px;
+}
+.catalog-pulse-status {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.catalog-pulse-status small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+@media (max-width: 710px) {
+  .hero {
+    --orbit-x: 50%;
+  }
+  .hero::before {
+    width: min(102%, 610px);
+    height: auto;
+  }
+  .map-radio {
+    padding-left: 5px;
+  }
 }

@@ -130,8 +130,15 @@ export function addLayers(m: LibreMap) {
     filter: ['==', 'name', ''],
     paint: { 'line-color': '#e5ff65', 'line-width': 2 },
   });
-  for (const id of ['cities', 'radio', 'route'])
+  for (const id of ['cities', 'route', 'on-air'])
     m.addSource(id, { type: 'geojson', data: collection([]) });
+  m.addSource('radio', {
+    type: 'geojson',
+    data: collection([]),
+    cluster: true,
+    clusterRadius: 41,
+    clusterMaxZoom: 7,
+  });
   m.addLayer({
     id: 'route',
     type: 'line',
@@ -142,10 +149,51 @@ export function addLayers(m: LibreMap) {
     id: 'radio',
     type: 'circle',
     source: 'radio',
+    filter: ['!', ['has', 'point_count']],
     paint: {
       'circle-color': '#e5ff65',
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 1.4, 6, 5],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2, 6, 5],
       'circle-opacity': 0.9,
+    },
+  });
+  m.addLayer({
+    id: 'radio-clusters',
+    type: 'circle',
+    source: 'radio',
+    filter: ['has', 'point_count'],
+    paint: {
+      'circle-color': '#282438',
+      'circle-radius': ['step', ['get', 'point_count'], 6, 15, 8, 50, 10],
+      'circle-opacity': 0.88,
+      'circle-stroke-width': 1,
+      'circle-stroke-color': '#d7e47e',
+    },
+  });
+  m.addLayer({
+    id: 'radio-cluster-count',
+    type: 'symbol',
+    minzoom: 2.6,
+    source: 'radio',
+    filter: ['has', 'point_count'],
+    layout: {
+      'text-field': ['get', 'point_count_abbreviated'],
+      'text-font': ['Arial'],
+      'text-size': 9,
+      'text-allow-overlap': false,
+      'text-ignore-placement': true,
+    },
+    paint: { 'text-color': '#f0ff9a' },
+  });
+  m.addLayer({
+    id: 'on-air',
+    type: 'circle',
+    source: 'on-air',
+    paint: {
+      'circle-radius': 8,
+      'circle-color': '#e5ff65',
+      'circle-stroke-color': '#fff',
+      'circle-stroke-width': 2,
+      'circle-opacity': 0.95,
     },
   });
   m.addLayer({

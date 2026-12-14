@@ -160,5 +160,3101 @@
     "geo_lat": 24.795206860749147,
     "geo_long": 67.0706943424193,
     "hls": 0
+  },
+  {
+    "stationuuid": "595687e1-9fa0-49d7-8cb7-d6ed63f6d8b3",
+    "name": "Christmas FM Non-stop!",
+    "url_resolved": "https://xmas-node1.zip.wf/live.aac",
+    "countrycode": "FI",
+    "geo_lat": 66.5039,
+    "geo_long": 25.7294,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d39ab442-6c34-4097-afd0-e298ac21e50c",
+    "name": "Nostalgie HQ",
+    "url_resolved": "https://streaming.nrjaudio.fm/oua8a3w2dqao?origine=playernostalgie&aw_0_req.userConsentV2=&aw_0_1st.station=",
+    "countrycode": "FR",
+    "geo_lat": 48.84586945997229,
+    "geo_long": 2.2645542025566106,
+    "hls": 0
+  },
+  {
+    "stationuuid": "64bb1467-2585-4454-a96f-34cfbc864d41",
+    "name": "WALM 2 HD",
+    "url_resolved": "https://icecast.walmradio.com:8443/walm2",
+    "countrycode": "US",
+    "geo_lat": 40.75166,
+    "geo_long": -73.97538,
+    "hls": 0
+  },
+  {
+    "stationuuid": "36eba167-5c51-4421-98f0-d2cda24be928",
+    "name": "Nrj Hits",
+    "url_resolved": "https://streaming.nrjaudio.fm/ou7xugf3s5gi?origine=playernrj&aw_0_req.userConsentV2=&aw_0_1st.station=NRJ-Hits",
+    "countrycode": "FR",
+    "geo_lat": 47.94283990095758,
+    "geo_long": 2.9882812500000004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "960cf833-0601-11e8-ae97-52543be04c81",
+    "name": "SomaFM Groove Salad (128k MP3)",
+    "url_resolved": "https://ice4.somafm.com/groovesalad-128-mp3",
+    "countrycode": "US",
+    "geo_lat": 37.809784,
+    "geo_long": -121.286316,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4ad5bdc7-01e5-47c9-a1f9-751671b4707e",
+    "name": " CAPITAL - The UK's No.1 Hit Music Station",
+    "url_resolved": "https://media-ssl.musicradio.com/CapitalUK",
+    "countrycode": "GB",
+    "geo_lat": 51.50890605912723,
+    "geo_long": -0.12720108032226565,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b2cbd1fd-275d-432a-8b20-37dcb3572315",
+    "name": "1LIVE",
+    "url_resolved": "https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3",
+    "countrycode": "DE",
+    "geo_lat": 50.94043090224256,
+    "geo_long": 6.957092285156251,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5bc44bcd-7481-40e1-b503-bb92b936f4cf",
+    "name": "# TOP 100 DJ CHARTS - DJ REMIX & CHARTS RADIO @ TikTok Charts, Electronic Music, EDM, House, Deep House, Dance Music, Techno & Hypertechno, Top40, Latin Charts, Reggaeton, Urban, HipHop, Club & Party Radio - & LIVE DJ SETS ",
+    "url_resolved": "https://breakz-high.rautemusik.fm/?ref=radiobrowser-top100-djcharts",
+    "countrycode": "DE",
+    "geo_lat": 50.8987747227523,
+    "geo_long": 6.9770839527419435,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6ce8da92-859f-4f96-a5e4-503c1ddfbfbf",
+    "name": "Classic Vinyl HD Opus",
+    "url_resolved": "https://icecast.walmradio.com:8443/classic_opus",
+    "countrycode": "US",
+    "geo_lat": 40.75166,
+    "geo_long": -73.97538,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f1d7a979-b94d-4929-a4ca-758901029ecb",
+    "name": "Free FM Top 100 India",
+    "url_resolved": "https://stream.zeno.fm/a5h7vfret68uv",
+    "countrycode": "IN",
+    "geo_lat": 28.63274679922588,
+    "geo_long": 77.36572265625001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "717e3749-b9e8-4497-bd6a-61ccec935922",
+    "name": "Deutschlandfunk | DLF | AAC 192k",
+    "url_resolved": "https://st01.sslstream.dlf.de/dlf/01/high/aac/stream.aac?aggregator=web",
+    "countrycode": "DE",
+    "geo_lat": 52.4802578,
+    "geo_long": 13.3347639,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1e13ed4e-daa9-4728-8550-e08d89c1c8e7",
+    "name": "FM4 | ORF | HQ",
+    "url_resolved": "https://orf-live.ors-shoutcast.at/fm4-q2a",
+    "countrycode": "AT",
+    "geo_lat": 48.1776994,
+    "geo_long": 16.2877707,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a781a6da-a41f-498d-92f5-aede46952d54",
+    "name": "RFI-Chinese",
+    "url_resolved": "https://rfienchinois64k.ice.infomaniak.ch/rfienchinois-64.mp3",
+    "countrycode": "FR",
+    "geo_lat": 48.695889852818134,
+    "geo_long": 2.5933421008698736,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4c66701a-2486-421e-87c7-a53879b069c1",
+    "name": "80 Hits Brasil",
+    "url_resolved": "https://stm5.painelcast.com:7662/stream",
+    "countrycode": "BR",
+    "geo_lat": -15.75491900492763,
+    "geo_long": -47.801513671875,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f4aea998-df4a-437b-ad2d-d160c821f91b",
+    "name": "Radio 10",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3?dist=radio10_web&amp;ttag=talpa_consent:0&amp;gdpr=1&amp;gdpr_consent=CPR8CQMPR8CRCADABCNLB7CgAAAAAEJAAAAAAAAMEgKgAVAAuACAAGQARAAmgBPADEAH4AQAAjABXADvAIQARYAjgBOwCsgIpAXmAwQAsJAJAAqACAAGQARAAmABPAHeARwBeY6AWABUAEAAMgAiABMACeAGIAd4BFgCOALzHAAwALgCuAIQUgFgAVABAADIAIgATAAngBiAHeARYAjgC8ygAIAC4BOyQAEAC5KAMAEQAJgAYgB3gEcAXmQgCABMADEAO8AjgYACAK4VADACYARwBeYyAGAEwAjgC8w.YAAAAAAAA4AA",
+    "countrycode": "NL",
+    "geo_lat": 52.22406608366762,
+    "geo_long": 5.162195563316345,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d0df2a51-9cd3-4f3e-977d-aab92ddef7a3",
+    "name": "# 100 GREATEST HEAVY METAL",
+    "url_resolved": "https://cast1.torontocast.com:4660/stream",
+    "countrycode": "CA",
+    "geo_lat": 43.63271325620439,
+    "geo_long": -79.38144930752816,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cf14b5ee-f03e-4468-8ce1-379f171fd8c4",
+    "name": " # 70s 80s 90s RdMix Network",
+    "url_resolved": "https://cast1.torontocast.com:1830/stream",
+    "countrycode": "CA",
+    "geo_lat": 43.62887189047809,
+    "geo_long": -79.40116589602019,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4a3bd909-1245-43bd-b77d-58053ad16f50",
+    "name": "__80 EXITOS",
+    "url_resolved": "https://80sexitos.stream.laut.fm/80sexitos",
+    "countrycode": "ES",
+    "geo_lat": 40.414903107605824,
+    "geo_long": -3.704710006713867,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6cb69b95-72d9-4ea6-859f-52546a85c1fe",
+    "name": " # RdMix DJSET 70s 80s 90s",
+    "url_resolved": "https://cast1.torontocast.com:4560/stream",
+    "countrycode": "CA",
+    "geo_lat": 43.639442304264115,
+    "geo_long": -79.37886240880593,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1bbb4664-d187-49f1-b328-b2f3888fef36",
+    "name": "New Hits Of Bollywood",
+    "url_resolved": "https://stream-146.zeno.fm/rqqps6cbe3quv?zs=loHp_DNyRPiAxC52AL95hg",
+    "countrycode": "IN",
+    "geo_lat": 19.07429620176593,
+    "geo_long": 72.8767776489258,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6e36299b-6a91-4022-9db4-f72a2c8e9fef",
+    "name": "RAC1 +1",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RAC_MES_1.mp3",
+    "countrycode": "ES",
+    "geo_lat": 41.392553003933905,
+    "geo_long": 2.145788669586182,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0f1a8621-d35a-4073-83d3-7ee14207a9a9",
+    "name": " KISS - The Best Vibes & Energy",
+    "url_resolved": "https://live-bauerkiss.sharp-stream.com/kissnational.aac?direct=true&aw_0_1st.skey=1602676850&rp_source=1&=&&___cb=60456375243858",
+    "countrycode": "GB",
+    "geo_lat": 51.50783763823964,
+    "geo_long": -0.12651443481445315,
+    "hls": 0
+  },
+  {
+    "stationuuid": "63bb901a-e09a-478b-9c5e-b7f6a1f9efc4",
+    "name": "ORF Hitradio Ö3",
+    "url_resolved": "https://ors-sn03.ors-shoutcast.at/oe3-q1a",
+    "countrycode": "AT",
+    "geo_lat": 48.1776994,
+    "geo_long": 16.2877707,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dec031e0-4419-45d2-9f3e-76e91d876c40",
+    "name": " PLANET ROCK: Where Rock Lives",
+    "url_resolved": "https://stream-mz.hellorayo.co.uk/planetrock.aac?direct=true&aw_0_1st.playerid=BMUK_Airable&aw_0_1st.skey=6778249992",
+    "countrycode": "GB",
+    "geo_lat": 51.50854213107604,
+    "geo_long": -0.12840270996093753,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c064c241-a2c2-4dd9-b889-b292535397fe",
+    "name": "Rádio Studio Flashback",
+    "url_resolved": "https://stream-163.zeno.fm/6gv76f1xruquv?zs=SvdWy-tsTtCXPZ9IZC0ASA",
+    "countrycode": "BR",
+    "geo_lat": -16.37329010814244,
+    "geo_long": -46.90634823958624,
+    "hls": 0
+  },
+  {
+    "stationuuid": "69e0eaa8-a386-4cd6-872e-8a4c8b13be66",
+    "name": "News Radio (India)",
+    "url_resolved": "https://a2.asurahosting.com:8160/radio.mp3",
+    "countrycode": "IN",
+    "geo_lat": 12.938674020124166,
+    "geo_long": 77.62162417173387,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1bca74bf-82e7-4631-87b6-1e96be3bae43",
+    "name": "SOUND UP STATION NFRS",
+    "url_resolved": "https://stream2.rcast.net/70945",
+    "countrycode": "JP",
+    "geo_lat": 34.6391674026098,
+    "geo_long": 135.50172060728076,
+    "hls": 0
+  },
+  {
+    "stationuuid": "29a68b7f-f573-4b19-b3ba-cdbb0979e348",
+    "name": "Вести FM (AAC)",
+    "url_resolved": "https://icecast-vgtrk.cdnvideo.ru/vestifm_aac_32kbps",
+    "countrycode": "RU",
+    "geo_lat": 55.78740639294666,
+    "geo_long": 37.578799724578865,
+    "hls": 0
+  },
+  {
+    "stationuuid": "854b217a-2d13-466e-bbee-dcd24304c274",
+    "name": "TRT FM ",
+    "url_resolved": "https://trt.radyotvonline.net/trtfm",
+    "countrycode": "TR",
+    "geo_lat": 39.88521855516845,
+    "geo_long": 32.85551419806426,
+    "hls": 0
+  },
+  {
+    "stationuuid": "195f2990-e0d3-4b34-8aab-5b173ddb6c6e",
+    "name": "BR - The Classic Rock",
+    "url_resolved": "https://stream.zeno.fm/nbq1aq62gd0uv",
+    "countrycode": "BR",
+    "geo_lat": -16.371878573305015,
+    "geo_long": -46.90248144877856,
+    "hls": 0
+  },
+  {
+    "stationuuid": "05fb8b90-3826-4719-b309-0ea5112a4921",
+    "name": "El Bahdja - الجزائر العاصمة",
+    "url_resolved": "https://webradio3.tda.dz:8001/ElBahdja_64K.mp3",
+    "countrycode": "DZ",
+    "geo_lat": 36.7480711471143,
+    "geo_long": 3.0678485570492553,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ed186ea7-ac3e-47f5-bf33-99fbb15ffc86",
+    "name": "Jil FM",
+    "url_resolved": "https://webradio1.tda.dz:8001/Jeunesse_64K.mp3",
+    "countrycode": "DZ",
+    "geo_lat": 36.74050737217589,
+    "geo_long": 3.0002058864127084,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1653b791-7005-4e95-be20-4e7b626a4a20",
+    "name": " Sky News Australia Radio",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVA_SKYNEWSAAC.aac",
+    "countrycode": "AU",
+    "geo_lat": -33.94153531741429,
+    "geo_long": 151.0341758204815,
+    "hls": 0
+  },
+  {
+    "stationuuid": "85e0f258-1f07-4dcb-a776-20287579d460",
+    "name": "  90S DANCE by Mix: Dance de los 90",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR11_s01AAC.aac",
+    "countrycode": "MX",
+    "geo_lat": 19.433857594870233,
+    "geo_long": -99.13212776184083,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3a386176-7b44-46eb-9461-75fc96121c99",
+    "name": "Комсомольская правда",
+    "url_resolved": "https://kpradio.hostingradio.ru:8000/64",
+    "countrycode": "RU",
+    "geo_lat": 55.80587217238998,
+    "geo_long": 37.58911550045014,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ee83c0ba-99cf-430f-80a3-c0f7a1957d81",
+    "name": "93.5 Top Radio FM",
+    "url_resolved": "https://a10.asurahosting.com:8250/radio.mp3",
+    "countrycode": "TH",
+    "geo_lat": 13.726410185220876,
+    "geo_long": 100.50750017166138,
+    "hls": 0
+  },
+  {
+    "stationuuid": "701b70e7-2126-4b4b-b1db-ea5295b43bfe",
+    "name": "Radio Plus Agadir FM 92.4",
+    "url_resolved": "https://stream-158.zeno.fm/bqdbb6hd0neuv",
+    "countrycode": "MA",
+    "geo_lat": 30.42307791561479,
+    "geo_long": -9.584541320800785,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6a436cad-5aa9-4a8d-a879-7f8328749b3e",
+    "name": "Caracol Radio (Bogotá) - 100.9 FM / 810 AM - HJGL / HJCY - PRISA Radio - Bogotá, Colombia",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/CARACOL_RADIOAAC.aac",
+    "countrycode": "CO",
+    "geo_lat": 4.6544085813455025,
+    "geo_long": -74.08432960510255,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6a11c952-ea0c-4887-99a3-96b0139ee3fc",
+    "name": "Rap Lbeldi Maroc - Hip Hop Music from Morocco FR AR",
+    "url_resolved": "https://stream.zeno.fm/ivdufrl7q0quv",
+    "countrycode": "MA",
+    "geo_lat": 33.79312909288509,
+    "geo_long": -7.415771484375001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "723e042f-3c2f-4562-b8fa-3f9a8d31cf3e",
+    "name": " VIRGIN RADIO UK: Rock‘n’Roll Radio From The Top Of The Tower",
+    "url_resolved": "https://virgin.live.stream.broadcasting.news/stream",
+    "countrycode": "GB",
+    "geo_lat": 51.50719657368086,
+    "geo_long": -0.1268577575683594,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6b77cd64-68ef-4984-91ec-9b7e77a26eda",
+    "name": "Radio Liban Libre",
+    "url_resolved": "https://edge.mixlr.com/channel/qtqeb",
+    "countrycode": "LB",
+    "geo_lat": 33.95504910606795,
+    "geo_long": 35.6132259964943,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0f5f1741-70a5-4075-8995-836d059fff8e",
+    "name": "  ROCK EN ESPAÑOL: Rock de México, España y Argentina",
+    "url_resolved": "https://19273.live.streamtheworld.com:443/ACIR20_S01AAC.aac",
+    "countrycode": "MX",
+    "geo_lat": 19.433533832191916,
+    "geo_long": -99.13212776184083,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d9fefee-774a-469c-9610-af4cf2615a38",
+    "name": "80s 90s Super Pop Hits",
+    "url_resolved": "https://s4.myradiostream.com:7344/listen.mp3?",
+    "countrycode": "AU",
+    "geo_lat": -32.97549066584426,
+    "geo_long": 146.42578125000003,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0772676d-9fe4-4945-b63f-3e88e5aeb374",
+    "name": "Mix Megapol 104,3",
+    "url_resolved": "https://live-bauerse-fm.sharp-stream.com/mixmegapol_instream_se_mp3",
+    "countrycode": "SE",
+    "geo_lat": 59.32715197400692,
+    "geo_long": 18.015351891517643,
+    "hls": 0
+  },
+  {
+    "stationuuid": "14b795df-4210-49e2-b491-189523b49f4d",
+    "name": " Radio ZET Chilli ",
+    "url_resolved": "https://ch.cdn.eurozet.pl/chi-net.mp3",
+    "countrycode": "PL",
+    "geo_lat": 50.28933925329178,
+    "geo_long": 18.61785862486835,
+    "hls": 0
+  },
+  {
+    "stationuuid": "206f93c5-5f3c-4ba1-82c2-19a42582fcc2",
+    "name": "FM4 | ORF",
+    "url_resolved": "https://orf-live.ors-shoutcast.at/fm4-q1a",
+    "countrycode": "AT",
+    "geo_lat": 48.1776994,
+    "geo_long": 16.2877707,
+    "hls": 0
+  },
+  {
+    "stationuuid": "98688060-6cbe-4f73-be94-da8d8efc2ead",
+    "name": "Al araby",
+    "url_resolved": "https://l3.itworkscdn.net/alarabyradiolive/alarabyradio_audio/icecast.audio",
+    "countrycode": "QA",
+    "geo_lat": 25.387707746417775,
+    "geo_long": 51.52176439762116,
+    "hls": 0
+  },
+  {
+    "stationuuid": "22f064ab-be27-4e6e-8f34-8d6509c97007",
+    "name": "Chaine 1 القناة الأولى",
+    "url_resolved": "https://webradio1.tda.dz:8001/Chaine1_64K.mp3",
+    "countrycode": "DZ",
+    "geo_lat": 36.76947233753456,
+    "geo_long": 3.0437216877803275,
+    "hls": 0
+  },
+  {
+    "stationuuid": "17e85b1e-1eaf-465e-8753-4178e605f7b9",
+    "name": "Arab Mix 256",
+    "url_resolved": "https://stream.zeno.fm/wvqgc9kb1d0uv",
+    "countrycode": "EG",
+    "geo_lat": 17.214264312027566,
+    "geo_long": 29.531250000000004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dc3592d3-3ada-4aae-ae41-0e4a1f5096ef",
+    "name": "101.RU - Дискотека СССР",
+    "url_resolved": "https://pub0201.101.ru/stream/pro/aac/64/144",
+    "countrycode": "RU",
+    "geo_lat": 55.654037503529246,
+    "geo_long": 37.534144577087,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f758776d-230e-4237-a426-93005a478ca0",
+    "name": "Radio Red Phuket",
+    "url_resolved": "https://stream.chiliradio.app/radiored",
+    "countrycode": "TH",
+    "geo_lat": 7.543435254790085,
+    "geo_long": 99.06166076660158,
+    "hls": 0
+  },
+  {
+    "stationuuid": "238b318c-0d7d-4f3b-98e6-b9f29bac7888",
+    "name": "Radyo Karadeniz",
+    "url_resolved": "https://radyomar.80.yayin.com.tr/;",
+    "countrycode": "TR",
+    "geo_lat": 41.191881591881526,
+    "geo_long": 40.99049985408784,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cc461784-3150-4a34-81c5-2116fe024740",
+    "name": "TSF Rádio Notícias",
+    "url_resolved": "https://directo.tsf.pt/tsfdirecto.mp3",
+    "countrycode": "PT",
+    "geo_lat": 38.73940977968836,
+    "geo_long": -9.065093994140629,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9e077bed-f46f-4506-8237-c26be0538fdc",
+    "name": "Klubrádió 95,3",
+    "url_resolved": "https://a7.asurahosting.com:8160/radio.mp3",
+    "countrycode": "HU",
+    "geo_lat": 47.486028093177474,
+    "geo_long": 19.055786132812504,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da7c8174-3e94-4fa7-966a-cf9907a4b0d1",
+    "name": "Dance FM",
+    "url_resolved": "https://edge126.rcs-rds.ro/profm/dancefm.mp3",
+    "countrycode": "RO",
+    "geo_lat": 44.40160686488045,
+    "geo_long": 26.114501953125004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d468016-910f-497f-b75e-26aed21086e9",
+    "name": "Quran Radio راديو القرآن - Abdulbasit Abdulsamad - عبدالباسط عبدالصمد",
+    "url_resolved": "https://radio.mp3islam.com/listen/abdulbasit/radio.mp3",
+    "countrycode": "KW",
+    "geo_lat": 29.35036940428836,
+    "geo_long": 47.9657506942749,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7a2f5726-23ff-4cce-a3ab-14e64bbce8ce",
+    "name": "VOX FM Polska",
+    "url_resolved": "https://ic2.smcdn.pl/3990-1.mp3",
+    "countrycode": "PL",
+    "geo_lat": 52.240660499558146,
+    "geo_long": 21.029603344314747,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d074385f-1061-486d-95ab-aeaa51b7778d",
+    "name": "Best Pro Electronic",
+    "url_resolved": "https://az1.sednastream.com/radio/8150/Live?1582297952",
+    "countrycode": "AL",
+    "geo_lat": 41.31853896909704,
+    "geo_long": 19.807110428810123,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da5d71d1-d8cc-4301-9f86-b6abaa1201bd",
+    "name": "BNR Nieuwsradio",
+    "url_resolved": "https://stream.bnr.nl/bnr_mp3_128_20",
+    "countrycode": "NL",
+    "geo_lat": 52.348556083081114,
+    "geo_long": 4.917610287666321,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9536cb64-9345-4ddb-b84c-cc34f511a965",
+    "name": "Lattemiele",
+    "url_resolved": "https://sr15.inmystream.it:8000/stream",
+    "countrycode": "IT",
+    "geo_lat": 45.473999403745474,
+    "geo_long": 9.173583984375002,
+    "hls": 0
+  },
+  {
+    "stationuuid": "30ba9673-6034-40ff-966d-b8a8b3da2536",
+    "name": "Mettaswara Koplo",
+    "url_resolved": "https://mettaswara.com:8700//koplo",
+    "countrycode": "ID",
+    "geo_lat": -6.202298736337668,
+    "geo_long": 106.82148523628712,
+    "hls": 0
+  },
+  {
+    "stationuuid": "29e75334-77df-4a21-bce3-258197bfbb18",
+    "name": "Chaine 3 القناة الثالثة",
+    "url_resolved": "https://webradio1.tda.dz:8001/Chaine3_64K.mp3",
+    "countrycode": "DZ",
+    "geo_lat": 36.78146219768309,
+    "geo_long": 3.0573844103186607,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8fae0da6-d485-4e98-8860-d71720a49dcc",
+    "name": "Kiss FM Ukrainian",
+    "url_resolved": "https://online.kissfm.ua/KissFM_Ukr",
+    "countrycode": "UA",
+    "geo_lat": 50.482840660446655,
+    "geo_long": 30.485866806375277,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f837704e-40df-4302-b546-c8401348e51c",
+    "name": "Radio Republika",
+    "url_resolved": "https://ssl-1.radiotvrepublika.pl:12698/stream",
+    "countrycode": "PL",
+    "geo_lat": 52.229819389893976,
+    "geo_long": 21.011725366115577,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f0ab0c5c-7125-476c-97a4-2eabc14f5f05",
+    "name": "538 Radio",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3",
+    "countrycode": "NL",
+    "geo_lat": 52.224302736473845,
+    "geo_long": 5.17516728416617,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f28d16cd-4515-43ed-9cc8-c25e56190e23",
+    "name": "Pepper 96.6",
+    "url_resolved": "https://stream.radiojar.com/pepper",
+    "countrycode": "GR",
+    "geo_lat": 37.977113045155235,
+    "geo_long": 23.733215332031257,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0409886e-e429-43b0-b7a1-a969cec9323e",
+    "name": "Damar Türk FM",
+    "url_resolved": "https://live.radyositesihazir.com:10997/stream.nsv",
+    "countrycode": "TR",
+    "geo_lat": 38.9637,
+    "geo_long": 35.2433,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f11a1158-1ee0-4772-bcb0-110522be1e18",
+    "name": "Hayat FM",
+    "url_resolved": "https://dc1.serverse.com/proxy/kjxwtpdt/stream",
+    "countrycode": "JO",
+    "geo_lat": 31.998182513109327,
+    "geo_long": 35.87960958480836,
+    "hls": 0
+  },
+  {
+    "stationuuid": "39094c88-fc5d-4628-b5e7-5884b58ba8a5",
+    "name": "Звезда",
+    "url_resolved": "https://icecast-zvezda.mediacdn.ru/radio/zvezda/zvezda_128",
+    "countrycode": "RU",
+    "geo_lat": 55.74530369880979,
+    "geo_long": 37.61306762695313,
+    "hls": 0
+  },
+  {
+    "stationuuid": "088c2b87-4c3d-4fb0-ba51-f80690de89b0",
+    "name": "Azadi Fm",
+    "url_resolved": "https://amed.ozelip.com/8040/;",
+    "countrycode": "TR",
+    "geo_lat": 37.31737642114842,
+    "geo_long": 40.72880744934083,
+    "hls": 0
+  },
+  {
+    "stationuuid": "daa9dfac-9b2a-41ff-b65e-3090a2b26cee",
+    "name": "UNIVERSAL Ciudad de México - 88.1 FM - XHRED-FM - Grupo Radio Centro - Ciudad de México",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/XERED_AMAAC.aac",
+    "countrycode": "MX",
+    "geo_lat": 19.43349589121079,
+    "geo_long": -99.1318702697754,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9c62a188-6155-486c-adb9-6b1744b32cc0",
+    "name": "  SOFT JAZZ: Sax, piano, guitarra y voz: cool jazz",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/ACIR22_s01AAC.aac",
+    "countrycode": "MX",
+    "geo_lat": 19.434990759161124,
+    "geo_long": -99.13281440734865,
+    "hls": 0
+  },
+  {
+    "stationuuid": "2784dd11-fa5a-450e-93a6-6d246504c8ee",
+    "name": "Breaking Bass Air",
+    "url_resolved": "https://aircast.breaking-bass.ru:8443/air",
+    "countrycode": "RU",
+    "geo_lat": 48.495,
+    "geo_long": 135.099,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9f5946d9-301f-4cf7-a1e8-7bdf7280d924",
+    "name": "City HipHop R&B",
+    "url_resolved": "https://play.global.audio/cityrabhi.aac",
+    "countrycode": "BG",
+    "geo_lat": 42.6977,
+    "geo_long": 23.3219,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0a010e69-30ae-4b26-a3a8-b57b105d16ca",
+    "name": "106.5 Kiss FM",
+    "url_resolved": "https://online.kissfm.ua/KissFM_HD",
+    "countrycode": "UA",
+    "geo_lat": 50.4830296035931,
+    "geo_long": 30.482822656631473,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5e063320-07d6-4d99-a434-f34e7e2a7431",
+    "name": "Pescobar Radio",
+    "url_resolved": "https://listen.radioking.com/radio/701141/stream/766385",
+    "countrycode": "RO",
+    "geo_lat": 46.773496848889735,
+    "geo_long": 23.628080526503624,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ba71845c-3ceb-4278-9bb7-7b2e3cc6bc41",
+    "name": "Flaix FM",
+    "url_resolved": "https://stream.flaixfm.cat/icecast",
+    "countrycode": "ES",
+    "geo_lat": 41.39255286564529,
+    "geo_long": 2.1638613939285283,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8153ae5a-0cb6-4ed2-b54d-6e24ca5be5b6",
+    "name": "LOVE 972",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOVE972FM_PREM.aac",
+    "countrycode": "SG",
+    "geo_lat": 1.295374248016841,
+    "geo_long": 103.79224330186848,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9850c239-fce3-4c0d-aa7e-b58592dd0d13",
+    "name": "Club Hits 2000s",
+    "url_resolved": "https://radio.retrolan.party:8000/radio.mp3",
+    "countrycode": "RU",
+    "geo_lat": 56.302887365716,
+    "geo_long": 44.06443297863006,
+    "hls": 0
+  },
+  {
+    "stationuuid": "68c4dc06-824c-4a00-9f76-a13e181c6f2d",
+    "name": "Radio Party - Kanał Główny",
+    "url_resolved": "https://s2.radioparty.pl:8015/stream?nocache=4171",
+    "countrycode": "PL",
+    "geo_lat": 52.11683649275654,
+    "geo_long": 20.676269531250004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a6c8c797-e8b5-4a82-b5eb-756062a17c90",
+    "name": "Zitouna Zitouna FM",
+    "url_resolved": "https://radio.radiotunisienne.tn/radiozaitouna",
+    "countrycode": "TN",
+    "geo_lat": 35.01312680454406,
+    "geo_long": 9.711914062500002,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6ee52ee9-95c0-4e19-95fd-d9a9c345b7b3",
+    "name": "988 FM",
+    "url_resolved": "https://28103.live.streamtheworld.com/988_FMAAC.aac",
+    "countrycode": "MY",
+    "geo_lat": 3.1333457105560716,
+    "geo_long": 101.64083617757768,
+    "hls": 0
+  },
+  {
+    "stationuuid": "24163c48-89c6-4d34-99b7-a3c2e9d4cadd",
+    "name": "yojosuknam Radio",
+    "url_resolved": "https://stream.yojosuknam.com/live.mp3",
+    "countrycode": "KR",
+    "geo_lat": 37.738,
+    "geo_long": 127.034,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cb031493-2f67-4dd7-ba4a-1e9d413b22a0",
+    "name": "Radio Sholawat",
+    "url_resolved": "https://stream.zeno.fm/us5bsznu3rptv",
+    "countrycode": "ID",
+    "geo_lat": -7.432475023114795,
+    "geo_long": 112.70269067958,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bc36c5f0-7b45-479f-aa41-3caf3a912377",
+    "name": "Radioacktiva (Bogotá) - 97.9 FM - HJJK - PRISA Radio - Bogotá, Colombia",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ACTIVAAAC.aac",
+    "countrycode": "CO",
+    "geo_lat": 4.657106000267011,
+    "geo_long": -74.08510208129884,
+    "hls": 0
+  },
+  {
+    "stationuuid": "961a681b-0601-11e8-ae97-52543be04c81",
+    "name": "Radio Plus Mauritius",
+    "url_resolved": "https://stream.radioplus.mu:8000/radio.mp3",
+    "countrycode": "MU",
+    "geo_lat": -20.172583203502946,
+    "geo_long": 57.500985174432216,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d3a2fd0-4c71-46ee-8700-2686fb699307",
+    "name": "RIX FM 106,7",
+    "url_resolved": "https://fm01-ice.stream.khz.se/fm01_mp3",
+    "countrycode": "SE",
+    "geo_lat": 59.309904959381754,
+    "geo_long": 18.059187233448032,
+    "hls": 0
+  },
+  {
+    "stationuuid": "62fbaf9d-c5ef-4b18-9e6a-cf9239ace46b",
+    "name": "راديو الشيخ محمد المقرمي إذاعة (هندسة القلوب)",
+    "url_resolved": "https://s1.reliastream.com/proxy/almaqrami?mp=/stream",
+    "countrycode": "YE",
+    "geo_lat": 13.144093946514309,
+    "geo_long": 44.00230407714844,
+    "hls": 0
+  },
+  {
+    "stationuuid": "578e6499-4519-4015-9dbc-0584e98c457f",
+    "name": "Moon Mission",
+    "url_resolved": "https://uk5.internet-radio.com/proxy/mmr?mp=/stream",
+    "countrycode": "JP",
+    "geo_lat": 36.2048,
+    "geo_long": 138.2529,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4cc6b1aa-5bf4-4fa6-87d2-9c687a854f8a",
+    "name": "Ethio FM 107.8",
+    "url_resolved": "https://stream.zeno.fm/72y045deqeruv",
+    "countrycode": "ET",
+    "geo_lat": 9.016616271939526,
+    "geo_long": 38.7762451171875,
+    "hls": 0
+  },
+  {
+    "stationuuid": "395c7b09-6311-44d2-9593-61185e2c6b7a",
+    "name": "Newstalk Ireland",
+    "url_resolved": "https://edge.audioxi.com/NT",
+    "countrycode": "IE",
+    "geo_lat": 52.98213663041763,
+    "geo_long": -7.492675781250001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "448ba0a5-0c40-4f53-adc6-9d7f8b6e5f6a",
+    "name": "Darusalam Radio",
+    "url_resolved": "https://streams.radio.co/s0975ec186/listen",
+    "countrycode": "IQ",
+    "geo_lat": 33.276047737429806,
+    "geo_long": 44.36561258856347,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1f066f01-284d-41fd-8073-d19449ecf2c5",
+    "name": "Citi FM",
+    "url_resolved": "https://citi973fm.radioca.st/index.html:80/;stream.mp3",
+    "countrycode": "GH",
+    "geo_lat": 6.594760977509223,
+    "geo_long": -1.40625,
+    "hls": 0
+  },
+  {
+    "stationuuid": "77eaf32d-241f-4f25-b7d6-347783cd4471",
+    "name": "NATURE RADIO SLEEP",
+    "url_resolved": "https://az1.mediacp.eu/listen/natureradiosleep/radio.mp3",
+    "countrycode": "IT",
+    "geo_lat": 41.81837822191691,
+    "geo_long": 12.932367324829103,
+    "hls": 0
+  },
+  {
+    "stationuuid": "894f73d0-647d-461b-845c-95d8e14a1e32",
+    "name": "Alseraj Radio Islam",
+    "url_resolved": "https://eu4.fastcast4u.com/proxy/aabdul00?mp=/1",
+    "countrycode": "IQ",
+    "geo_lat": 32.604926105203255,
+    "geo_long": 44.01991023965726,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d50affa9-3feb-4d4e-8b8c-68edd727ad40",
+    "name": "Новое Радио",
+    "url_resolved": "https://stream.newradio.md/stream",
+    "countrycode": "MD",
+    "geo_lat": 47.4116,
+    "geo_long": 28.3699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "17be0284-0ab4-453f-9e98-f674df46a919",
+    "name": "NRK P3",
+    "url_resolved": "https://cdn0-47115-liveicecast0.dna.contentdelivery.net/p3_mp3_h",
+    "countrycode": "NO",
+    "geo_lat": 59.91327938264513,
+    "geo_long": 10.740079879760744,
+    "hls": 0
+  },
+  {
+    "stationuuid": "58940095-dc8b-477f-a7e1-cbac01932f5c",
+    "name": "Mellow Bangla",
+    "url_resolved": "https://radio.mellowbangla.com/stream",
+    "countrycode": "BD",
+    "geo_lat": 23.753532023215765,
+    "geo_long": 90.384521484375,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8ee0a50f-7043-477a-b859-7c10fbb2da7d",
+    "name": "Radio Manele Vechi",
+    "url_resolved": "https://mars.streamerr.co/radiomanelevechi",
+    "countrycode": "RO",
+    "geo_lat": 43.962673383661915,
+    "geo_long": 26.5969827586207,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d2f8ffd6-48ff-48da-a1c2-bd3fabd5f61d",
+    "name": "70 80",
+    "url_resolved": "https://onair18.xdevel.com/proxy/7080it?mp=/stream",
+    "countrycode": "IT",
+    "geo_lat": 45.60296255811368,
+    "geo_long": 8.91085576947814,
+    "hls": 0
+  },
+  {
+    "stationuuid": "2e54641f-9bab-4dcd-b56c-a66c71fbc3ff",
+    "name": "Deep FM",
+    "url_resolved": "https://dirxiph.amgradio.ru/DeepFM?dirxiph",
+    "countrycode": "RU",
+    "geo_lat": 60.50880816826635,
+    "geo_long": 88.03344726562501,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3bdf2126-b792-46f6-b0bd-9c991411e373",
+    "name": "ThobelaFM",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/THOBELAAAC.aac",
+    "countrycode": "ZA",
+    "geo_lat": -23.8704547763316,
+    "geo_long": 29.432373046875004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "eef37dac-e2b2-4f37-bb86-81ac3fe65135",
+    "name": "CAPITAL 958",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/CAPITAL958FM_PREM.aac",
+    "countrycode": "SG",
+    "geo_lat": 1.295374248016841,
+    "geo_long": 103.79223793745042,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bb03737b-2116-42c3-ae23-81de72bbf729",
+    "name": "LOS40 Colombia",
+    "url_resolved": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_COLOMBIAAAC.aac",
+    "countrycode": "CO",
+    "geo_lat": 4.657448189440479,
+    "geo_long": -74.08338546752931,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ebdd105b-6d6d-41df-b783-20d32d6dc281",
+    "name": "Radio Campursari Yogyakarta",
+    "url_resolved": "https://a8.siar.us/listen/campursari/stream",
+    "countrycode": "ID",
+    "geo_lat": -7.921905808955437,
+    "geo_long": 110.32784622162582,
+    "hls": 0
+  },
+  {
+    "stationuuid": "78525119-ac0d-48ad-bd5d-bae5ed512dba",
+    "name": "Irie FM",
+    "url_resolved": "https://stream.iriefm.net:8008/stream",
+    "countrycode": "JM",
+    "geo_lat": 16.88796169044702,
+    "geo_long": -76.89290004833386,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0e309df5-eebb-4fed-a5eb-61d0ac70012c",
+    "name": "Sooriyan Fm Sri Lanka",
+    "url_resolved": "https://radio.lotustechnologieslk.net:8006/",
+    "countrycode": "LK",
+    "geo_lat": 6.931974619929592,
+    "geo_long": 79.84370559453966,
+    "hls": 0
+  },
+  {
+    "stationuuid": "374d77e9-db83-4d60-98cd-191405c6d810",
+    "name": "101.ru Michael Jackson",
+    "url_resolved": "https://srv01.gpmradio.ru/stream/pro/aac/64/52",
+    "countrycode": "RU",
+    "geo_lat": 55.68920353168824,
+    "geo_long": 37.35351562500001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "66d55788-6e57-4755-ac58-aa85bfb7cf94",
+    "name": "Suara Soneta",
+    "url_resolved": "https://a2.siar.us//listen//suarasoneta//radio.mp3",
+    "countrycode": "ID",
+    "geo_lat": -8.215047618823062,
+    "geo_long": 114.3735122680664,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0a97035a-bd76-46da-acbb-894f0876da1f",
+    "name": "Quran Radio راديو القرآن - Muhammad Al-Minshawi محمد صديق المنشاوي",
+    "url_resolved": "https://radio.mp3islam.com/listen/minshawi/radio.mp3",
+    "countrycode": "KW",
+    "geo_lat": 29.347047640104552,
+    "geo_long": 47.970428466796875,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b45a16d3-4fa9-4ebe-8b91-cd9260c63a8f",
+    "name": "Nogoum Cairo FM",
+    "url_resolved": "https://stream.zeno.fm/z803g250uchvv",
+    "countrycode": "EG",
+    "geo_lat": 26.8206,
+    "geo_long": 30.8025,
+    "hls": 0
+  },
+  {
+    "stationuuid": "20164ed9-c400-4aa1-8e73-ebb8dd5d8401",
+    "name": "Radio Jamaica 94 FM",
+    "url_resolved": "https://stream.zeno.fm/ebqnzkvyv9duv",
+    "countrycode": "JM",
+    "geo_lat": 18.002034581843397,
+    "geo_long": -76.80078506469728,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ccf9fb9f-e1e9-4093-9f7e-f8a484de1c26",
+    "name": "Mareb Radio",
+    "url_resolved": "https://radio.al7eah.net/8034/stream",
+    "countrycode": "YE",
+    "geo_lat": 15.5527,
+    "geo_long": 48.5164,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ae02c913-009a-4260-9a37-177e0a70cb66",
+    "name": "Soloviev FM",
+    "url_resolved": "https://solovievfm.hostingradio.ru/solovievfm32.aacp",
+    "countrycode": "RU",
+    "geo_lat": 55.752,
+    "geo_long": 37.618,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1e9d4d45-2239-4052-ab6f-e428845329e0",
+    "name": "Shakthi Fm",
+    "url_resolved": "https://mbc.thestreamtech.com:8086/stream",
+    "countrycode": "LK",
+    "geo_lat": 6.882217070841797,
+    "geo_long": 79.91987228393556,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3702ba9c-e1fa-446e-9afe-dfdd1d16b42e",
+    "name": "Clubmix",
+    "url_resolved": "https://stream.zeno.fm/vztn8ux96zhvv",
+    "countrycode": "PH",
+    "geo_lat": 13.878365168137464,
+    "geo_long": 121.10383722375624,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a29da81b-602e-4d1f-b27a-44823d94e1ed",
+    "name": "Radio Exitosa",
+    "url_resolved": "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561",
+    "countrycode": "PE",
+    "geo_lat": -6.772278120397479,
+    "geo_long": -79.83970773972351,
+    "hls": 0
+  },
+  {
+    "stationuuid": "64457ff3-73b7-473f-a79a-1985219fa221",
+    "name": "Armin van Buuren (Record)",
+    "url_resolved": "https://radiorecord.hostingradio.ru/armin96.aacp",
+    "countrycode": "RU",
+    "geo_lat": 55.72216003954069,
+    "geo_long": 37.55126953125001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "57edf0e2-6f3b-4103-981a-2e9d1e4294a2",
+    "name": "Super Manele",
+    "url_resolved": "https://stream.zeno.fm/w8461rwck5zuv",
+    "countrycode": "RO",
+    "geo_lat": 44.568189432692904,
+    "geo_long": 27.3851251016944,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e7fa0b65-8f5e-41dc-ad7e-b0697166475d",
+    "name": "Вести ФМ",
+    "url_resolved": "https://icecast-vgtrk.cdnvideo.ru/vestifm_mp3_64kbps",
+    "countrycode": "RU",
+    "geo_lat": 54.11416300731598,
+    "geo_long": 38.14453125000001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f0d6b0a0-a6b7-4574-8921-f581357ea998",
+    "name": "Fairuz فيروز",
+    "url_resolved": "https://stream.zeno.fm/xkhnk4vee18uv",
+    "countrycode": "LB",
+    "geo_lat": 33.8938,
+    "geo_long": 35.5018,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bd9f56b0-1bb3-4f93-b681-a93ba7035f66",
+    "name": "Радио МИР",
+    "url_resolved": "https://icecast-mirtv.cdnvideo.ru/radio_mir_256",
+    "countrycode": "RU",
+    "geo_lat": 55.73875690759414,
+    "geo_long": 37.59246826171876,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ebbd977c-e0a9-4650-8c3b-9d97b37988a8",
+    "name": "A f R o 505 / By _MX2",
+    "url_resolved": "https://stream.zeno.fm/7wozjkc8x0vvv",
+    "countrycode": "SA",
+    "geo_lat": 24.49891830109451,
+    "geo_long": 46.69189453125001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a0357a8d-b426-4e35-8d34-3fdd1f17115b",
+    "name": "radio yan plus",
+    "url_resolved": "https://stream.zeno.fm/7nqu31p6xg0uv",
+    "countrycode": "MA",
+    "geo_lat": 30.55782643859176,
+    "geo_long": -9.481201171875002,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b9f1682b-2d8a-414f-93b0-ef6e58e78ae3",
+    "name": "Relax FM Smooth Jazz",
+    "url_resolved": "https://pub0201.101.ru/stream/trust/mp3/128/31?",
+    "countrycode": "RU",
+    "geo_lat": 55.700217910188606,
+    "geo_long": 37.623748183250434,
+    "hls": 0
+  },
+  {
+    "stationuuid": "faffcf97-8f7b-439e-9922-5f8213305b0e",
+    "name": "Russian Lounge",
+    "url_resolved": "https://muzdolet.com/radio.mp3",
+    "countrycode": "RU",
+    "geo_lat": 55.78510151401968,
+    "geo_long": 37.60590076446534,
+    "hls": 0
+  },
+  {
+    "stationuuid": "53f8aadb-cb61-4132-9240-dac5b76e0095",
+    "name": "СИБИРСКАЯ СТАНЦИЯ 2.0",
+    "url_resolved": "https://sibstation2.ru/listen/%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_2.0/radio.mp3",
+    "countrycode": "RU",
+    "geo_lat": 53.75714147102629,
+    "geo_long": 87.14046478271486,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5bc3eec7-dd48-4b4b-831a-795f9179b14a",
+    "name": "101.ru Modern Talking",
+    "url_resolved": "https://srv01.gpmradio.ru/stream/pro/aac/64/115",
+    "countrycode": "RU",
+    "geo_lat": 55.75049686624561,
+    "geo_long": 37.62817382812501,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7c1ac933-86fa-45f9-a48f-3f5b9de19944",
+    "name": "Radiorecord.RU /techno",
+    "url_resolved": "https://radiorecord.hostingradio.ru/techno96.aacp",
+    "countrycode": "RU",
+    "geo_lat": 59.855960128432145,
+    "geo_long": 30.2393573944292,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8a9768fa-c4f6-4be3-b449-b87dd9856606",
+    "name": "Eurodance 90's",
+    "url_resolved": "https://listen1.myradio24.com/5967",
+    "countrycode": "RU",
+    "geo_lat": 38.83685582290299,
+    "geo_long": 54.5861298684415,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4e711ede-606d-43ea-859e-80ed5f7755e3",
+    "name": "Radio Feroz",
+    "url_resolved": "https://live.nexostreaming.com/8148/stream",
+    "countrycode": "PE",
+    "geo_lat": -9.19,
+    "geo_long": -75.0152,
+    "hls": 0
+  },
+  {
+    "stationuuid": "92c6e10a-7844-4153-8c21-e05f6d57df71",
+    "name": "Radio Ixchel",
+    "url_resolved": "https://stream-153.zeno.fm/p5fpudbtguquv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJwNWZwdWRidGd1cXV2IiwiaG9zdCI6InN0cmVhbS0xNTMuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkhQQ0hFUkhUUUcyYVg1aXAyZ2R2M2ciLCJpYXQiOjE3Mjg1NzAzNTIsImV4cCI6MTcyODU3MDQxMn0.VvFIl3Nw_mS-gU9NqWTn58XakUv8FxUjIGavl6lfqcA",
+    "countrycode": "GT",
+    "geo_lat": 14.651939755839036,
+    "geo_long": -90.73956012725831,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f8b786b4-6b77-46dc-99db-f32614f1e46e",
+    "name": "Radio Frecuencia Celestial",
+    "url_resolved": "https://stream.zeno.fm/y9nugnk8nzzuv",
+    "countrycode": "PE",
+    "geo_lat": -9.19,
+    "geo_long": -75.0152,
+    "hls": 0
+  },
+  {
+    "stationuuid": "390a353d-68ec-4611-831c-7692b748d556",
+    "name": "Emisora nueva época ",
+    "url_resolved": "https://stream-156.zeno.fm/c1knbfegny8uv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjMWtuYmZlZ255OHV2IiwiaG9zdCI6InN0cmVhbS0xNTYuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ikx4b3RrbWszVGNLeVVsaWZVaFhUYWciLCJpYXQiOjE3MTg5NDY0NTcsImV4cCI6MTcxODk0NjUxN30.nYHJlP_XBqv_MAdINMhqgdWukUxGoKRsqlTTqCgAuUU",
+    "countrycode": "CO",
+    "geo_lat": 4.347412605399798,
+    "geo_long": -74.36111211776735,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4e7789e4-9d26-48b7-afe3-d016027a3af0",
+    "name": "Charisma Fm",
+    "url_resolved": "https://stream.zeno.fm/izjrq7cssrtuv",
+    "countrycode": "TZ",
+    "geo_lat": -6.369,
+    "geo_long": 34.8888,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b993d28b-32f2-4eb3-9748-005f4fe5d82a",
+    "name": "LFM Radio",
+    "url_resolved": "https://stream.lfmradio.be/lfm",
+    "countrycode": "BE",
+    "geo_lat": 50.5039,
+    "geo_long": 4.4699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "2fe423fd-39cd-49ff-a07c-6f757c89c3c4",
+    "name": "La 100 Clásicos - Disco Retro Clásicos",
+    "url_resolved": "https://27323.live.streamtheworld.com/FCLASICOS_56AAC.aac?",
+    "countrycode": "AR",
+    "geo_lat": -34.65309282127709,
+    "geo_long": -58.42529296875001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "24dfaba5-695e-4d0c-b054-0827c5568923",
+    "name": "Radio Joven Alvear",
+    "url_resolved": "https://sc.host-live.com/8222/stream",
+    "countrycode": "AR",
+    "geo_lat": -38.4161,
+    "geo_long": -63.6167,
+    "hls": 0
+  },
+  {
+    "stationuuid": "fb8f6c9c-25d8-4dbb-8e75-763bff6f6e81",
+    "name": "102.3 Heart Fm",
+    "url_resolved": "https://stream.zeno.fm/c7wmzug90rhvv",
+    "countrycode": "UG",
+    "geo_lat": 1.3733,
+    "geo_long": 32.2903,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7ddf070e-7828-486e-81d3-1cba68ba3ef3",
+    "name": "L Fm",
+    "url_resolved": "https://listen.radioking.com/radio/168556/stream/209845",
+    "countrycode": "GP",
+    "geo_lat": 16.265,
+    "geo_long": -61.551,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8f2b2fe8-ba3d-4d0c-a758-aa729bc230d0",
+    "name": "KYS FM",
+    "url_resolved": "https://server6.globalhostla.com:9068/stream",
+    "countrycode": "VE",
+    "geo_lat": 10.482752402640465,
+    "geo_long": -66.84213459491731,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e87442e4-7768-45e2-9222-2bc799b937a2",
+    "name": "Egerszeg Rádió",
+    "url_resolved": "https://egerszeg.str.42net.hu/stream?type=http&nocache=40",
+    "countrycode": "HU",
+    "geo_lat": 47.1625,
+    "geo_long": 19.5033,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7194c06c-da6e-4710-8332-77fa16534fc1",
+    "name": "Kumerica Radio",
+    "url_resolved": "https://stream.zeno.fm/ywcmn7hpha0uv",
+    "countrycode": "GH",
+    "geo_lat": 7.9465,
+    "geo_long": -1.0232,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9da2ee3d-647e-4bd5-b8f7-3de3265bb1cd",
+    "name": "HBC News",
+    "url_resolved": "https://stream.zeno.fm/m94d336hh5zuv",
+    "countrycode": "HU",
+    "geo_lat": 47.1625,
+    "geo_long": 19.5033,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d5aeb737-345f-4392-a63d-6164c5753ecc",
+    "name": "Baba FM 87.7",
+    "url_resolved": "https://stream.zeno.fm/ns28rp24dkhvv",
+    "countrycode": "UG",
+    "geo_lat": 1.3733,
+    "geo_long": 32.2903,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f3e630ca-5a72-40c0-9f4c-5e36dfa0677e",
+    "name": "Island Buzz Radio",
+    "url_resolved": "https://stream.zeno.fm/f6v9m47nxpltv",
+    "countrycode": "JM",
+    "geo_lat": 18.1096,
+    "geo_long": -77.2975,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3caf5b8e-86a4-4ac7-8e4c-f1617304a6c1",
+    "name": "Radio Fantástica",
+    "url_resolved": "https://frontend.radiohdvivo.com/fantastica/live",
+    "countrycode": "AR",
+    "geo_lat": -38.4161,
+    "geo_long": -63.6167,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7614fcf2-9167-456a-bfd6-cf49e4fa0866",
+    "name": "WeradionLineStudio",
+    "url_resolved": "https://stream.zeno.fm/d2r3s47k1wzuv",
+    "countrycode": "NG",
+    "geo_lat": 9.082,
+    "geo_long": 8.6753,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d8ee1147-f6b0-4ba4-8afa-f1e2d38151c2",
+    "name": "San Miguel de Coina",
+    "url_resolved": "https://server01.heplayer.com/8184/stream",
+    "countrycode": "PE",
+    "geo_lat": -9.19,
+    "geo_long": -75.0152,
+    "hls": 0
+  },
+  {
+    "stationuuid": "10e27347-546c-4d40-8c23-3794fce7c354",
+    "name": "Rock The Bones Radio - Extreme Edition",
+    "url_resolved": "https://radio.plandos.com/8052/stream",
+    "countrycode": "CL",
+    "geo_lat": -35.6751,
+    "geo_long": -71.543,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e63482bc-f704-41ec-8890-67ece72578d2",
+    "name": "Sveriges Radio P4 Gävleborg",
+    "url_resolved": "https://live1.sr.se/p4gavl-mp3-96",
+    "countrycode": "SE",
+    "geo_lat": 60.66842500859742,
+    "geo_long": 17.0838930237189,
+    "hls": 0
+  },
+  {
+    "stationuuid": "657e0945-109c-4cd2-8f27-fc2e7345a764",
+    "name": "Radio Kayros",
+    "url_resolved": "https://audio1.tustreaming.cl/7020/stream",
+    "countrycode": "CL",
+    "geo_lat": -35.6751,
+    "geo_long": -71.543,
+    "hls": 0
+  },
+  {
+    "stationuuid": "714a06e6-5ae3-4bc2-8f0f-00946c0aafa3",
+    "name": "FunCafe",
+    "url_resolved": "https://radio.fun.cafe/radio/8800/radio.mp3?FunCafe=",
+    "countrycode": "PK",
+    "geo_lat": 30.3753,
+    "geo_long": 69.3451,
+    "hls": 0
+  },
+  {
+    "stationuuid": "66c2f244-76b6-40d4-b679-f8b46c33e53f",
+    "name": "Radio Diversa",
+    "url_resolved": "https://streaming.viphosting.cl/8024/stream",
+    "countrycode": "CL",
+    "geo_lat": -35.6751,
+    "geo_long": -71.543,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f06cc08f-ce2c-4e7e-9024-6ee0d04d85e6",
+    "name": "NoEsFm",
+    "url_resolved": "https://noesfm.radioca.st//;?type=http",
+    "countrycode": "VE",
+    "geo_lat": 10.04331725516796,
+    "geo_long": -69.30999755859376,
+    "hls": 0
+  },
+  {
+    "stationuuid": "eadf30cf-583e-4060-a8c9-0efe17bed0c2",
+    "name": "Webradio Atlantis - Zandvliet, BE",
+    "url_resolved": "https://zyrmuuzd.beheerstream.nl:8048/stream",
+    "countrycode": "BE",
+    "geo_lat": 51.357802223741736,
+    "geo_long": 4.307123182684852,
+    "hls": 0
+  },
+  {
+    "stationuuid": "143259f6-7bfb-4a3c-ada0-7e5864ee49f6",
+    "name": "Интернет радио Леле Мале",
+    "url_resolved": "https://radio.jump.bg:7332/stream",
+    "countrycode": "BG",
+    "geo_lat": 42.7339,
+    "geo_long": 25.4858,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0026ee6f-f7b9-406a-8a3b-652c6404e4e0",
+    "name": "Platinum 98.7 Fm",
+    "url_resolved": "https://server6.globalhostla.com:9224/stream",
+    "countrycode": "VE",
+    "geo_lat": 10.470085580264112,
+    "geo_long": -66.54758512973787,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d53fe71a-30a9-49bd-99bb-688bce2dd16d",
+    "name": "Rooster 101",
+    "url_resolved": "https://rooster101-hurleysmedia.radioca.st/stream",
+    "countrycode": "KY",
+    "geo_lat": 19.29344355510806,
+    "geo_long": -81.37232065200806,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c799252e-6427-4649-b1a6-4f12e4098022",
+    "name": "Radio Bendición Carelmapu",
+    "url_resolved": "https://sonic.comunikados.stream/8112/stream",
+    "countrycode": "CL",
+    "geo_lat": -35.6751,
+    "geo_long": -71.543,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3a3931dd-ccd2-43cd-a167-08275fe9e142",
+    "name": "RTVS R Junior",
+    "url_resolved": "https://icecast.stv.livebox.sk/junior_128.mp3",
+    "countrycode": "SK",
+    "geo_lat": 48.669,
+    "geo_long": 19.699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4630bc19-e408-460f-bf76-aa4113e3483b",
+    "name": "Punto 105",
+    "url_resolved": "https://punto105-stream2muchgroup.radioca.st/stream",
+    "countrycode": "SV",
+    "geo_lat": 13.7942,
+    "geo_long": -88.8965,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6ddb4d29-6f18-4a60-a659-6b9e5b981590",
+    "name": "Ofoforo Radio 96.7 MHz",
+    "url_resolved": "https://stream.zeno.fm/ozztgqgqeuotv",
+    "countrycode": "GH",
+    "geo_lat": 5.117146967520472,
+    "geo_long": -1.4007568359375002,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8c8cadf5-d19b-4000-9549-77589db25f9e",
+    "name": "The Breeze 93.9 FM",
+    "url_resolved": "https://www.ophanim.net:8444/s/8370",
+    "countrycode": "GU",
+    "geo_lat": 13.4443,
+    "geo_long": 144.7937,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c8b5a4ba-0fa1-4b58-845f-f7038dfae82a",
+    "name": "RadioRed Ambana",
+    "url_resolved": "https://s02.transmissaodigital.com:7354/stream/1/",
+    "countrycode": "BO",
+    "geo_lat": -16.2902,
+    "geo_long": -63.5887,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f0cc7925-c005-465b-bfb8-20c17ccca2a6",
+    "name": "Free Cover Radio",
+    "url_resolved": "https://stream.zeno.fm/4xzz479z5hhvv",
+    "countrycode": "VE",
+    "geo_lat": 6.4238,
+    "geo_long": -66.5897,
+    "hls": 0
+  },
+  {
+    "stationuuid": "14ab8562-dad7-47eb-8c29-00fcc8e11f7e",
+    "name": "Loutraki FM",
+    "url_resolved": "https://sp3.streams.ovh:8044/",
+    "countrycode": "GR",
+    "geo_lat": 39.0742,
+    "geo_long": 21.8243,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ce27f2dc-7da9-4048-b0d0-013a115552f2",
+    "name": "P12 Hitmix (AAC HQ)",
+    "url_resolved": "https://nrj.p4groupaudio.com/NRJ_AH",
+    "countrycode": "NO",
+    "geo_lat": 61.120930879735546,
+    "geo_long": 10.462401226998631,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0f878f8b-3554-4a9b-a912-a0b78e135345",
+    "name": "En Lefko Dinner Jazz",
+    "url_resolved": "https://stream.rcs.revma.com/9u8nek30ubuvv",
+    "countrycode": "GR",
+    "geo_lat": 38.0390332960034,
+    "geo_long": 23.80333095788956,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1c4580fd-2784-46a4-aa76-dc66346d9919",
+    "name": "Babel FM 97.1",
+    "url_resolved": "https://radios.iwstreaming.uy/8030/stream",
+    "countrycode": "UY",
+    "geo_lat": -34.906834538894415,
+    "geo_long": -56.20450973510743,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c7e4019b-f3ac-4167-a1e7-f7e5438ae218",
+    "name": "AAAudio",
+    "url_resolved": "https://rocket.streamradio.fr:8008/",
+    "countrycode": "LU",
+    "geo_lat": 49.60973107490682,
+    "geo_long": 6.130371093750001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d392171e-9688-4cc0-a38c-8fb7e3f88a6d",
+    "name": "Iftiin FM",
+    "url_resolved": "https://stream.zeno.fm/1v7yr8499yzuv",
+    "countrycode": "KE",
+    "geo_lat": -0.0236,
+    "geo_long": 37.9062,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1eaa7a2e-8fbe-4936-b71c-18190cfb25e8",
+    "name": "Bachata Nation Radio",
+    "url_resolved": "https://stream.zeno.fm/vwcq5n2rruhvv",
+    "countrycode": "CH",
+    "geo_lat": 47.37487215764654,
+    "geo_long": 8.542213439941408,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c5df1376-b2e8-44d0-bca7-9cc4637c39fc",
+    "name": "1st Greek Jazz FLAC Radio",
+    "url_resolved": "https://stream.newageradio.gr/listen/jazz/radio.mp3",
+    "countrycode": "GR",
+    "geo_lat": 38.02267239225365,
+    "geo_long": 23.840332031250004,
+    "hls": 0
+  },
+  {
+    "stationuuid": "34302034-8a2e-401b-a2fb-92e21cb19fc7",
+    "name": "BNL",
+    "url_resolved": "https://stream.bnlradio.be/stream.mp3",
+    "countrycode": "BE",
+    "geo_lat": 51.049641988801255,
+    "geo_long": 5.147770643234254,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5c1f3120-a550-41be-affa-79c2d5135262",
+    "name": "Radio Costa Mar 96.7 FM",
+    "url_resolved": "https://accplus.tecnohost.ec/8056/stream",
+    "countrycode": "EC",
+    "geo_lat": -1.8312,
+    "geo_long": -78.1834,
+    "hls": 0
+  },
+  {
+    "stationuuid": "131ddca6-c93f-4d98-ae11-2d6b909eaf7e",
+    "name": "Radio Sendas FM",
+    "url_resolved": "https://s17.ssl-stream.com/proxy/radiosendasfm?mp=%2Fstream",
+    "countrycode": "NI",
+    "geo_lat": 12.8654,
+    "geo_long": -85.2072,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0c0366de-b2ed-422d-9efe-a602a1e9d2b1",
+    "name": "NXT Radio",
+    "url_resolved": "https://stream.zeno.fm/lbca7zintcnuv",
+    "countrycode": "UG",
+    "geo_lat": 1.3733,
+    "geo_long": 32.2903,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7acbb5af-da76-445e-82da-5f6b5443791d",
+    "name": "Vuma FM",
+    "url_resolved": "https://edge.iono.fm/xice/77_medium.aac",
+    "countrycode": "ZA",
+    "geo_lat": -30.5595,
+    "geo_long": 22.9375,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f83eacb7-ea9e-4be1-a896-05ce37f2b8dd",
+    "name": "Fi.Radio",
+    "url_resolved": "https://cruradio.stream.laut.fm/cruradio",
+    "countrycode": "UY",
+    "geo_lat": -32.5228,
+    "geo_long": -55.7658,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4d5e8076-26f3-4a85-ac1a-f07971598722",
+    "name": "Radio Soft",
+    "url_resolved": "https://live-bauerdk.sharp-stream.com/radiosoft_dk_mp3",
+    "countrycode": "DK",
+    "geo_lat": 56.2639,
+    "geo_long": 9.5018,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b1ac8464-f63b-41c8-be00-db7ecf37b189",
+    "name": "Radio Candela Bolivia",
+    "url_resolved": "https://stream.zeno.fm/1kamtprb51zuv",
+    "countrycode": "BO",
+    "geo_lat": -16.2902,
+    "geo_long": -63.5887,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3a2d3421-034b-46f0-9db8-879116b0cbe5",
+    "name": "Voice of Sheema 90.9 FM",
+    "url_resolved": "https://stream.zeno.fm/wt8dvrwwrf9uv",
+    "countrycode": "UG",
+    "geo_lat": 1.3733,
+    "geo_long": 32.2903,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b0ae5a04-0913-4cef-b162-a43535f567b9",
+    "name": "La Rumbera de Yantzaza",
+    "url_resolved": "https://sonicpanel.zonaradio.net/8030/stream",
+    "countrycode": "EC",
+    "geo_lat": -1.8312,
+    "geo_long": -78.1834,
+    "hls": 0
+  },
+  {
+    "stationuuid": "de3c5d03-22fc-4e81-81ea-97b422791bee",
+    "name": "Animax Radio",
+    "url_resolved": "https://sc.host-live.com:8150/stream",
+    "countrycode": "BO",
+    "geo_lat": -22.086439886312743,
+    "geo_long": -65.59845328330995,
+    "hls": 0
+  },
+  {
+    "stationuuid": "022ee200-6337-418d-b497-530fb365191e",
+    "name": "Oye Radio",
+    "url_resolved": "https://stream.oye.radio/listen/oye_radio/radio.mp3",
+    "countrycode": "AU",
+    "geo_lat": -27.47,
+    "geo_long": 153.03,
+    "hls": 0
+  },
+  {
+    "stationuuid": "093f6e5e-d871-4c78-97d6-5dfc72b59ec8",
+    "name": "Sea Fun",
+    "url_resolved": "https://seafun.radioca.st/stream",
+    "countrycode": "BE",
+    "geo_lat": 50.5039,
+    "geo_long": 4.4699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6faeb80f-8437-4145-b0fd-33704d0e4849",
+    "name": "Antenna Web Tirana",
+    "url_resolved": "https://albania.radioantennaweb.com/Tirana",
+    "countrycode": "AL",
+    "geo_lat": 41.1533,
+    "geo_long": 20.1683,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da4dcda4-f94b-4ae5-adc7-d92161c0577b",
+    "name": "HRVC Radio",
+    "url_resolved": "https://stream.playerlive.info:10978/HRVC.aac",
+    "countrycode": "HN",
+    "geo_lat": 15.2,
+    "geo_long": -86.2419,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8b4559bc-2c92-4d13-8184-8493d9dcd166",
+    "name": "Radio Urundey 103.3",
+    "url_resolved": "https://stream.hostipar.com/proxy/urundey/stream",
+    "countrycode": "PY",
+    "geo_lat": -23.4425,
+    "geo_long": -58.4438,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dab902c5-3eb9-4091-bfd1-7f8736efe8a1",
+    "name": "Radio Morabeza",
+    "url_resolved": "https://sp0.redeaudio.com:10988/9798/stream",
+    "countrycode": "CV",
+    "geo_lat": 16.87987991753247,
+    "geo_long": -24.985967005729687,
+    "hls": 0
+  },
+  {
+    "stationuuid": "450a9b4b-4901-49fb-b0ef-a6e02d3269b8",
+    "name": "Times FM",
+    "url_resolved": "https://astream.nepalipatro.com.np:8119/index.html",
+    "countrycode": "NP",
+    "geo_lat": 28.3949,
+    "geo_long": 84.124,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d1c3563-ffd0-4cb4-a89e-f1e4de7e01be",
+    "name": "Musical Venture Radio",
+    "url_resolved": "https://cast6.my-control-panel.com/proxy/musicalv/stream",
+    "countrycode": "PA",
+    "geo_lat": 8.538,
+    "geo_long": -80.7821,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d39f1673-199a-416c-9882-8e15a3ac068a",
+    "name": "Hawa Dijlah Radio",
+    "url_resolved": "https://listen.radioking.com/radio/96766/stream/136030",
+    "countrycode": "IQ",
+    "geo_lat": 33.2232,
+    "geo_long": 43.6793,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7929ddcc-1e24-4109-a03e-efb5a5c8594d",
+    "name": "XFM Kenya",
+    "url_resolved": "https://xfm-atunwadigital.streamguys1.com/xfm",
+    "countrycode": "KE",
+    "geo_lat": -0.0236,
+    "geo_long": 37.9062,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a79c1e00-b6a1-4988-b104-2179a53f40b5",
+    "name": "Sibuka Fm",
+    "url_resolved": "https://cast1.my-control-panel.com/proxy/sibukafm/sibuka",
+    "countrycode": "TZ",
+    "geo_lat": -6.369,
+    "geo_long": 34.8888,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dd8632d5-abb1-411a-8e86-8e2ab6c4c223",
+    "name": "Radio Bardufoss",
+    "url_resolved": "https://stream.bardufoss.no/radiobardufoss192",
+    "countrycode": "NO",
+    "geo_lat": 69.05516125087631,
+    "geo_long": 18.53548049926758,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c0dccbae-c3c0-4d19-b82c-d6803c4cc045",
+    "name": "Kreolkoneksyon Radio",
+    "url_resolved": "https://listen.radioking.com/radio/511600/stream/569401",
+    "countrycode": "RE",
+    "geo_lat": -21.15940013659246,
+    "geo_long": 55.54000854492188,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d6c1f593-0b37-4319-ad19-96c66c5ffed7",
+    "name": "Salzuca Radio",
+    "url_resolved": "https://cast2.my-control-panel.com/proxy/sdavquit/stream",
+    "countrycode": "EC",
+    "geo_lat": -1.8312,
+    "geo_long": -78.1834,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bf74c1bf-ad1e-4018-bc02-4c90d6f5d4e9",
+    "name": "Radio Onda Éxitos Panamá",
+    "url_resolved": "https://mediastreamm.com/8254/stream",
+    "countrycode": "PA",
+    "geo_lat": 6.664607562172573,
+    "geo_long": -79.45312500000001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "852c1ebc-1871-473e-9282-54c1071f93cf",
+    "name": "Rock Radio",
+    "url_resolved": "https://stream.nextmedia.si/proxy/rockr1_1?mp=/rock;",
+    "countrycode": "SI",
+    "geo_lat": 46.033711989724935,
+    "geo_long": 14.482727050781252,
+    "hls": 0
+  },
+  {
+    "stationuuid": "98ddb516-db19-4915-90b2-b5580344a142",
+    "name": "AURA FM 99.3",
+    "url_resolved": "https://stream.miradio.in/proxy/aura/stream",
+    "countrycode": "SV",
+    "geo_lat": 13.697698003762744,
+    "geo_long": -89.19181019067766,
+    "hls": 0
+  },
+  {
+    "stationuuid": "70889bc5-9593-458e-8f0f-c52ce58baf8e",
+    "name": "GSRN-Popular",
+    "url_resolved": "https://ams-pioneer02.dedicateware.com:1445/stream",
+    "countrycode": "PA",
+    "geo_lat": 8.474770531496883,
+    "geo_long": -82.46063232421876,
+    "hls": 0
+  },
+  {
+    "stationuuid": "31d7f6df-f7ba-4a3f-b95c-67dc330c8fbb",
+    "name": "Radio Alrushd",
+    "url_resolved": "https://stream.zeno.fm/kk4c4a1eunhvv",
+    "countrycode": "AE",
+    "geo_lat": 23.4241,
+    "geo_long": 53.8478,
+    "hls": 0
+  },
+  {
+    "stationuuid": "33f477c9-e948-4daf-af37-17495d97820c",
+    "name": "Flashback 70's",
+    "url_resolved": "https://ice-11.spilarinn.is/70flashback",
+    "countrycode": "IS",
+    "geo_lat": 64.9631,
+    "geo_long": -19.0208,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da958a95-99bb-4a47-9754-3dbaa900d522",
+    "name": "Nettvy Radio",
+    "url_resolved": "https://nettvy.no/radio/stream",
+    "countrycode": "NO",
+    "geo_lat": 59.913613657803744,
+    "geo_long": 10.735710504592223,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ffedda2a-6297-4e60-be3e-4e67bc220db6",
+    "name": "Rva Puyo Ec Tu Radio y tv online",
+    "url_resolved": "https://cloudstream2036.conectarhosting.com/8010/stream",
+    "countrycode": "EC",
+    "geo_lat": -1.8312,
+    "geo_long": -78.1834,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8207a7a8-9644-4088-9949-05a98709f159",
+    "name": "Off The Ball",
+    "url_resolved": "https://stream.audioxi.com/OTB?aw_0_1st.playerId=BMIE_GoLoudWeb&aw_0_1st.playerId=BMIE_GoLoudWeb&aw_0_1st.premium=false",
+    "countrycode": "IE",
+    "geo_lat": 53.327797422792976,
+    "geo_long": -6.251220703125001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8a4afabd-a6f3-4bae-8c1a-1ffb781b9835",
+    "name": "PlayFm Dublin",
+    "url_resolved": "https://stream.playfmdublin.com/radio192.mp3",
+    "countrycode": "IE",
+    "geo_lat": 53.33907339299762,
+    "geo_long": -6.256713867187481,
+    "hls": 0
+  },
+  {
+    "stationuuid": "82202d8c-a482-45e5-883c-62a98c8beb95",
+    "name": "MBA Radio",
+    "url_resolved": "https://stream.zeno.fm/3k686ry0xwzuv",
+    "countrycode": "KE",
+    "geo_lat": -0.0236,
+    "geo_long": 37.9062,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f87ab66a-bce4-4b55-910b-ab21f4474f8e",
+    "name": "Radio Kicheko Live",
+    "url_resolved": "https://stream.zeno.fm/hg18dkfn1v8uv",
+    "countrycode": "TZ",
+    "geo_lat": -6.369,
+    "geo_long": 34.8888,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e707cfc1-6d40-45ab-95dd-8b780de207b8",
+    "name": "Sky Radio 102.5 Skopje, Macedonia",
+    "url_resolved": "https://s1.skyradio.com.mk/;*.mp3",
+    "countrycode": "MK",
+    "geo_lat": 41.99611843423953,
+    "geo_long": 21.43178343772888,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6a329c2f-af42-4224-83b4-13358dbe5db5",
+    "name": "Maura ✨ ( AR ) ",
+    "url_resolved": "https://stream.zeno.fm/fpasc3up26ptv",
+    "countrycode": "SA",
+    "geo_lat": 24.20966866224859,
+    "geo_long": 46.57592788338662,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f80d8f29-56a7-4c5b-83c2-b9d21c0c5d99",
+    "name": "Kiss FM 100",
+    "url_resolved": "https://atunwadigital.streamguys1.com/kiss100fm",
+    "countrycode": "KE",
+    "geo_lat": -1.2874892576924624,
+    "geo_long": 36.81518554687501,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ed210695-c5ea-496a-a0a7-cc54fcd94995",
+    "name": "Radio Souffle de vie",
+    "url_resolved": "https://radio.rsv-gpe.info/radio/8000/radio.mp3",
+    "countrycode": "GP",
+    "geo_lat": 16.265,
+    "geo_long": -61.551,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b50fea42-9c22-45c3-a7d5-afc772cab87d",
+    "name": " M80 Rádio – Pop",
+    "url_resolved": "https://stream-icy.bauermedia.pt/m80pop.aac",
+    "countrycode": "PT",
+    "geo_lat": 38.70896374660365,
+    "geo_long": -9.145088195800785,
+    "hls": 0
+  },
+  {
+    "stationuuid": "63ad7d01-298c-4297-9ebd-d4924cb83000",
+    "name": "AW Oranjestad",
+    "url_resolved": "https://aruba.radioantennaweb.com/Oranjestad",
+    "countrycode": "AW",
+    "geo_lat": 12.5211,
+    "geo_long": -69.9683,
+    "hls": 0
+  },
+  {
+    "stationuuid": "74bace66-83e5-49ae-9551-d9efa56b9d81",
+    "name": "Nord FM Martinique",
+    "url_resolved": "https://nordfm.ice.infomaniak.ch/nordfm-128.mp3",
+    "countrycode": "MQ",
+    "geo_lat": 14.6415,
+    "geo_long": -61.0008,
+    "hls": 0
+  },
+  {
+    "stationuuid": "587ab7f1-5f9b-48bd-9f4b-49a27aded65d",
+    "name": "Tropicana 106",
+    "url_resolved": "https://stream.zeno.fm/3g73xmxqtg0uv",
+    "countrycode": "DO",
+    "geo_lat": 18.7357,
+    "geo_long": -70.1627,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f7ffb656-e66a-4778-bfd9-551125090a37",
+    "name": "Radio Lola",
+    "url_resolved": "https://streaming.tdiradio.com/radiololame.mp3",
+    "countrycode": "ME",
+    "geo_lat": 42.7087,
+    "geo_long": 19.3744,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8e0b9719-fef0-4eee-903f-e35cd3293514",
+    "name": "Radio Trelleborg",
+    "url_resolved": "https://stream.nsp.se/RaTbg_AAC_Hi",
+    "countrycode": "SE",
+    "geo_lat": 60.1282,
+    "geo_long": 18.6435,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a33493fc-77b0-4d92-9bf7-756e20ef98d7",
+    "name": "Bob fm",
+    "url_resolved": "https://bobfm-seanashmore.radioca.st/stream",
+    "countrycode": "IE",
+    "geo_lat": 53.34917673497719,
+    "geo_long": -6.257770657539368,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a3fa1510-b4ce-4766-9104-cc6b26a42e5a",
+    "name": "hifreaksradio",
+    "url_resolved": "https://stream.laut.fm/hifreaksradio",
+    "countrycode": "CH",
+    "geo_lat": 46.973571443675574,
+    "geo_long": 8.422851562500014,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c71f6771-1962-478c-b373-668d418fe08f",
+    "name": "Barking Cats",
+    "url_resolved": "https://stream.radiojar.com/metdnagugs8uv",
+    "countrycode": "CY",
+    "geo_lat": 35.173457523649255,
+    "geo_long": 33.36059421300889,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cc56839d-d646-4747-bc50-16f2797e922c",
+    "name": "Rock On Online Radio",
+    "url_resolved": "https://stream.zenolive.com/55vpetz081zuv.aac",
+    "countrycode": "HN",
+    "geo_lat": 15.2,
+    "geo_long": -86.2419,
+    "hls": 0
+  },
+  {
+    "stationuuid": "17b54d6e-8e12-41e5-a3f7-9fd4c5f15e88",
+    "name": "Radia.cz - Sea",
+    "url_resolved": "https://ice2.radia.cz/relax-sea64.aac",
+    "countrycode": "CZ",
+    "geo_lat": 50.08814190112151,
+    "geo_long": 14.424531161785128,
+    "hls": 0
+  },
+  {
+    "stationuuid": "851ecd9f-c3b2-4932-8572-484293fc05b7",
+    "name": "Antenna Web Suva",
+    "url_resolved": "https://tinyurl.com/Antenna-Web-Suva",
+    "countrycode": "FJ",
+    "geo_lat": -17.7134,
+    "geo_long": 178.065,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b67b9c30-7f40-46c5-8e1c-01b97dae17a5",
+    "name": "Ijwi ry Ubugorozi",
+    "url_resolved": "https://listen.radioking.com/radio/627886/stream/690256",
+    "countrycode": "RW",
+    "geo_lat": -1.9403,
+    "geo_long": 29.8739,
+    "hls": 0
+  },
+  {
+    "stationuuid": "050966be-de77-49f0-bad9-6ef200d219f3",
+    "name": "Ambiance FM",
+    "url_resolved": "https://stream.zeno.fm/0rehsamc9xxtv",
+    "countrycode": "TN",
+    "geo_lat": 35.42123787922118,
+    "geo_long": 10.995714157441713,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cd389a2f-49de-4e8d-895d-fe5122bd1414",
+    "name": "Exclusively Kenny G",
+    "url_resolved": "https://nl4.mystreaming.net/er/kennyg/icecast.audio",
+    "countrycode": "AE",
+    "geo_lat": 25.13732832126364,
+    "geo_long": 55.342500668870656,
+    "hls": 0
+  },
+  {
+    "stationuuid": "23fdb8bc-4d1d-44e3-8691-22161229d4ac",
+    "name": "Estéreo Impacto",
+    "url_resolved": "https://stream.zeno.fm/5km20ad7e2zuv",
+    "countrycode": "GT",
+    "geo_lat": 15.7835,
+    "geo_long": -90.2308,
+    "hls": 0
+  },
+  {
+    "stationuuid": "36948a23-9766-4678-8c73-01eed2fb3010",
+    "name": "Diktátor Rocker Rádió",
+    "url_resolved": "https://stream-178.surfernetwork.com/m22tsf1oehtuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJtMjJ0c2Yxb2VodHV2IiwiaG9zdCI6InN0cmVhbS0xNzguc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6ImV3TjZvTUJwUW5tNGxsTWRBSTRzUUEiLCJpYXQiOjE3OTcyMTgzNTAsImV4cCI6MTc5NzIxODQxMH0.gspKz6IafClVw3s2KXMxjN3BfdTl1hV96iivAv2aBoI",
+    "countrycode": "RS",
+    "geo_lat": 44.0165,
+    "geo_long": 21.0059,
+    "hls": 0
+  },
+  {
+    "stationuuid": "1da07b18-c858-4ac1-ac5c-97340cd194c8",
+    "name": "Azadliq Radiosu - Radio Liberty",
+    "url_resolved": "https://stream.radiojar.com/s90a46bpn3quv",
+    "countrycode": "AZ",
+    "geo_lat": 40.1431,
+    "geo_long": 47.5769,
+    "hls": 0
+  },
+  {
+    "stationuuid": "558890a6-946f-4cfd-b920-68ad80e3e846",
+    "name": "Antenna Web Il Cairo",
+    "url_resolved": "https://tinyurl.com/AntennaWebIlCairo",
+    "countrycode": "EG",
+    "geo_lat": 26.8206,
+    "geo_long": 30.8025,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a32dfa66-c8d0-47c4-a0e7-fc205c976fd3",
+    "name": "ESR - East Side Radio",
+    "url_resolved": "https://ice.ether.esr.li/esr-ch1.aac",
+    "countrycode": "PT",
+    "geo_lat": 38.731840088892895,
+    "geo_long": -9.105327129364015,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f9792c60-0675-49a7-ac4f-19cda98c0110",
+    "name": "Radio Solo Exitos",
+    "url_resolved": "https://stream.zeno.fm/r25f4dpagkeuv",
+    "countrycode": "HN",
+    "geo_lat": 15.2,
+    "geo_long": -86.2419,
+    "hls": 0
+  },
+  {
+    "stationuuid": "26db92f7-6eb5-44f1-a5a6-8e90244e54a4",
+    "name": "Radiowave NZ",
+    "url_resolved": "https://stream.radiowavenz.com/stream",
+    "countrycode": "NZ",
+    "geo_lat": -36.84843,
+    "geo_long": 174.7622,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b3a76436-fbcd-4c01-99b5-75ae38fe1917",
+    "name": "Radio Alto Ave",
+    "url_resolved": "https://centova.radio.com.pt/proxy/517?mp=/stream",
+    "countrycode": "PT",
+    "geo_lat": 39.3999,
+    "geo_long": -8.2245,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a22fc28c-a5f1-4c9a-a619-841efca71902",
+    "name": "Classic 80s Rock",
+    "url_resolved": "https://live-bauerdk.sharp-stream.com/RP32_premium_96.aac",
+    "countrycode": "DK",
+    "geo_lat": 56.2639,
+    "geo_long": 9.5018,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e8c19fc3-7409-4999-a9dd-b3d81cf934ed",
+    "name": "KAN Gimel כאן גימל",
+    "url_resolved": "https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3",
+    "countrycode": "IL",
+    "geo_lat": 32.16418177750705,
+    "geo_long": 35.02990722656251,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8a59d92f-e5ed-48fd-855a-055837a285bd",
+    "name": "AWR Afrikaans Internet Radio",
+    "url_resolved": "https://uslradio.net/8042/stream",
+    "countrycode": "ZA",
+    "geo_lat": -25.70939175005946,
+    "geo_long": 28.198851943016056,
+    "hls": 0
+  },
+  {
+    "stationuuid": "64124c98-bcd4-4a6a-a5c3-089c0b0f512d",
+    "name": "Zhejiang Music",
+    "url_resolved": "https://lhttp.qingting.fm/live/4866/64k.mp3",
+    "countrycode": "CN",
+    "geo_lat": 35.8617,
+    "geo_long": 104.1954,
+    "hls": 0
+  },
+  {
+    "stationuuid": "64a42b19-ae52-4167-b091-3e9373a507eb",
+    "name": "KICH 630 AM \"Pwipwi Soulang Radio\" Hagatna, Guam",
+    "url_resolved": "https://ice25.securenetsystems.net/PWIPWI",
+    "countrycode": "GU",
+    "geo_lat": 13.44806291063788,
+    "geo_long": 144.7562348164976,
+    "hls": 0
+  },
+  {
+    "stationuuid": "214f0330-2483-478f-91ca-3fc99df7e0d8",
+    "name": "Pop FM - Premium",
+    "url_resolved": "https://live-bauerdk.sharp-stream.com/popfm-premium_96.aac",
+    "countrycode": "DK",
+    "geo_lat": 56.2639,
+    "geo_long": 9.5018,
+    "hls": 0
+  },
+  {
+    "stationuuid": "2fe10198-a391-4413-b3d2-5fbb2c4fb8c8",
+    "name": "Радио Азамат",
+    "url_resolved": "https://listen2.myradio24.com/8162",
+    "countrycode": "KZ",
+    "geo_lat": 48.0196,
+    "geo_long": 66.9237,
+    "hls": 0
+  },
+  {
+    "stationuuid": "89804a29-d338-4d0e-8f7f-af63061b82eb",
+    "name": "Bigode Grosso",
+    "url_resolved": "https://cp-1.owh.radio.br/listen/owh_s35468/radio-mp3",
+    "countrycode": "ZA",
+    "geo_lat": -25.9692,
+    "geo_long": 32.5732,
+    "hls": 0
+  },
+  {
+    "stationuuid": "be7a7521-7e2c-4f3d-8cb8-fcb99f34d4fb",
+    "name": "Mia Panama",
+    "url_resolved": "https://sonic.globalstream.pro/8036/stream",
+    "countrycode": "PA",
+    "geo_lat": 8.538,
+    "geo_long": -80.7821,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a6b7289f-9bcc-4767-b00e-534644099c83",
+    "name": "Quechua FM",
+    "url_resolved": "https://stream-174.zeno.fm/e78z1h3drd0uv?zs=ikWueaMmSDeduBx58DWGtQ",
+    "countrycode": "BO",
+    "geo_lat": -17.393496559281857,
+    "geo_long": -66.17413043975831,
+    "hls": 0
+  },
+  {
+    "stationuuid": "79faaa2b-9edb-44c6-a265-09cd7758306f",
+    "name": "Radio Foorti",
+    "url_resolved": "https://radiofoorti.fm/api/stream",
+    "countrycode": "BD",
+    "geo_lat": 23.68312353301968,
+    "geo_long": 90.41748046875,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4bd56283-27d1-4940-a307-bf63fb9e7e41",
+    "name": "Fresh FM",
+    "url_resolved": "https://edge.iono.fm/xice/192_medium.aac",
+    "countrycode": "NA",
+    "geo_lat": -22.593840966842645,
+    "geo_long": 17.075261771678928,
+    "hls": 0
+  },
+  {
+    "stationuuid": "21b4d1bd-3119-4215-b8f7-87dc38fbf783",
+    "name": "Radio Alfa Midtjylland",
+    "url_resolved": "https://radioserver.dk/alfamidt",
+    "countrycode": "DK",
+    "geo_lat": 56.13560269465829,
+    "geo_long": 8.968963623046877,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e4df1ea1-b0c6-43b1-a0fb-fa685a42d72f",
+    "name": "Quran Radio راديو القرآن - Maher Al Mueaqly - ماهر المعيقلي",
+    "url_resolved": "https://radio.mp3islam.com/listen/maher/radio.mp3",
+    "countrycode": "KW",
+    "geo_lat": 29.350294592051576,
+    "geo_long": 47.96566486358643,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0867f945-ce8d-423f-b4b4-52030b28ad6e",
+    "name": "R212 radio",
+    "url_resolved": "https://listen.radioking.com/radio/330070/stream/390475",
+    "countrycode": "MA",
+    "geo_lat": 34.0198034242645,
+    "geo_long": -6.831055283546449,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9312ae29-0319-486a-854f-78e57493f2f9",
+    "name": "Radio X64",
+    "url_resolved": "https://stream.radiox.sk:8443/radiox_64.mp3",
+    "countrycode": "SK",
+    "geo_lat": 49.20676583610274,
+    "geo_long": 18.75824085017243,
+    "hls": 0
+  },
+  {
+    "stationuuid": "be312587-8433-4e0e-af19-b2ea09f4559e",
+    "name": "Radio Kesem",
+    "url_resolved": "https://cdn.cybercdn.live/Kessem_Radio/live/icecast.audio",
+    "countrycode": "IL",
+    "geo_lat": 31.0461,
+    "geo_long": 34.8516,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c948ef44-10f7-49a9-a188-cac6f27220e4",
+    "name": "From The Heart Radio ",
+    "url_resolved": "https://global2.citrus3.com:2020/stream/fromtheheartradio",
+    "countrycode": "VI",
+    "geo_lat": 33.880783515062205,
+    "geo_long": -83.11019514966783,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f927ac2d-6b32-42f5-b8da-82f388537ef3",
+    "name": "Basspistol Radio",
+    "url_resolved": "https://radio.basspistol.com/listen/basspistol/radio.mp3",
+    "countrycode": "CH",
+    "geo_lat": 46.207,
+    "geo_long": 6.156,
+    "hls": 0
+  },
+  {
+    "stationuuid": "568e7719-083f-4cb1-9788-0a305a22677a",
+    "name": "Bum 018 Radio",
+    "url_resolved": "https://live.bumradio018.rs:8443/live",
+    "countrycode": "RS",
+    "geo_lat": 44.0165,
+    "geo_long": 21.0059,
+    "hls": 0
+  },
+  {
+    "stationuuid": "fa7018f2-7460-4228-9514-3426bfae13ee",
+    "name": "La Explosiva",
+    "url_resolved": "https://stream.zenolive.com/5rb035sprreuv",
+    "countrycode": "DO",
+    "geo_lat": 18.7357,
+    "geo_long": -70.1627,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cfe6595d-308e-45c9-8917-5cd76b73a607",
+    "name": "Радіоточка 48 кБ/с",
+    "url_resolved": "https://radio.ukr.radio/ur5-aacplus-l",
+    "countrycode": "UA",
+    "geo_lat": 50.449811258815025,
+    "geo_long": 30.52603713145126,
+    "hls": 0
+  },
+  {
+    "stationuuid": "eec9aee1-4bd0-4ad7-8c75-add44bc92ef7",
+    "name": "Jothi FM",
+    "url_resolved": "https://radio-station.hadawatha.lk/listen/jothi-fm/radio.mp3",
+    "countrycode": "LK",
+    "geo_lat": 5.946569968017562,
+    "geo_long": 80.54875832770695,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7df509fe-a56e-4278-bf2b-1918c4b6b30b",
+    "name": "Mega 97.1 FM",
+    "url_resolved": "https://stream.zeno.fm/nsbuz2llanwuv",
+    "countrycode": "JM",
+    "geo_lat": 18.1096,
+    "geo_long": -77.2975,
+    "hls": 0
+  },
+  {
+    "stationuuid": "484be130-ca5d-4375-9c44-5866f34b6230",
+    "name": "Radio Merci Seigneur",
+    "url_resolved": "https://listen.radioking.com/radio/304243/stream/350998",
+    "countrycode": "MQ",
+    "geo_lat": 14.6415,
+    "geo_long": -61.0008,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c1304c99-ffe1-40f0-b80d-dd6b9ce94537",
+    "name": "Indie Pop",
+    "url_resolved": "https://cloudstream2032.conectarhosting.com/8156/stream",
+    "countrycode": "UY",
+    "geo_lat": -34.903981123628526,
+    "geo_long": -56.18828773498536,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a9fa4a88-50f4-4d66-a3e2-25bda2b2607a",
+    "name": "The Sound Social Radio",
+    "url_resolved": "https://listen.radioking.com/radio/223414/stream/266851",
+    "countrycode": "KW",
+    "geo_lat": 29.3117,
+    "geo_long": 47.4818,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bc0c5bfb-7efa-4e61-bd4e-a48ad34aa5eb",
+    "name": "80s 90s Dance Radio",
+    "url_resolved": "https://stream.zeno.fm/9vqrmoduiistv",
+    "countrycode": "SK",
+    "geo_lat": 48.669,
+    "geo_long": 19.699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ddc30c44-c123-4564-b25e-5f34c1101245",
+    "name": "Thai Muslim Radio",
+    "url_resolved": "https://radio12.plathong.net/7234/stream.mp3",
+    "countrycode": "TH",
+    "geo_lat": 15.87,
+    "geo_long": 100.9925,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9f2d0bd8-689a-425f-8456-7ed239d6990e",
+    "name": "عظمها وافي و غاربها طويل",
+    "url_resolved": "https://stream.zeno.fm/9i7dabxxfwsuv",
+    "countrycode": "SA",
+    "geo_lat": 24.558020641377357,
+    "geo_long": 46.71035449951887,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5381ad60-c7ec-42a6-ad41-e458fcb08c11",
+    "name": "057 radio",
+    "url_resolved": "https://audio.alter-media.hr/9052/stream",
+    "countrycode": "GH",
+    "geo_lat": 0.4050354898245666,
+    "geo_long": 9.438943917524226,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4d548e92-325f-4f5a-ab85-6dcf7b63ba79",
+    "name": "Radio Eviva",
+    "url_resolved": "https://stream.streambase.ch/reviva/mp3-192/direct/",
+    "countrycode": "CH",
+    "geo_lat": 47.144874076132865,
+    "geo_long": 8.434310853481295,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9352713e-1a08-4f4a-b49c-9c6ed81c3439",
+    "name": "Free Radio Luxembourg",
+    "url_resolved": "https://listen.radioking.com/radio/66160/stream/137599",
+    "countrycode": "LU",
+    "geo_lat": 49.8153,
+    "geo_long": 6.1296,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8e486586-7c30-4071-a000-112bec4e3387",
+    "name": "Radio 021 Rock",
+    "url_resolved": "https://centova.dukahosting.com/proxy/rock/stream",
+    "countrycode": "RS",
+    "geo_lat": 45.24121973044229,
+    "geo_long": 19.838905334472656,
+    "hls": 0
+  },
+  {
+    "stationuuid": "65fca3a8-9996-4b35-a05b-3521edb502f3",
+    "name": "4K1G 107.1FM TATSICM Indigenous Community Radio Townsville",
+    "url_resolved": "https://usa4.fastcast4u.com/proxy/4k1g?mp=/stream",
+    "countrycode": "AU",
+    "geo_lat": -19.260538578805495,
+    "geo_long": 146.81396194873952,
+    "hls": 0
+  },
+  {
+    "stationuuid": "09a2a73b-232b-46e3-8efe-64f8749816b8",
+    "name": "L'essentiel",
+    "url_resolved": "https://n08-eu1.rcs.revma.com/rfwscbz9tepwv",
+    "countrycode": "LU",
+    "geo_lat": 49.52210698423876,
+    "geo_long": 5.900401175022125,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dbbee4e3-a0ee-4405-9d70-2a558233dcc4",
+    "name": "Ahadu Radio",
+    "url_resolved": "https://stream-155.zeno.fm/txxpndf1wwzuv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJ0eHhwbmRmMXd3enV2IiwiaG9zdCI6InN0cmVhbS0xNTUuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6Ilp6VmgwOG5XUUFtWXQySm5OYk5XbXciLCJpYXQiOjE3MzAyMjY1NTksImV4cCI6MTczMDIyNjYxOX0.AnMCHL-Etgnu9fOBcU_h1hawhJJv_PcXGHBS2BOlzV0",
+    "countrycode": "ET",
+    "geo_lat": 9.367772770859636,
+    "geo_long": 38.67187500000001,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0931e7a3-a729-4bed-9cc8-e5c15c5eea11",
+    "name": "NSHKHAR",
+    "url_resolved": "https://cast5.my-control-panel.com/proxy/mher/stream",
+    "countrycode": "AM",
+    "geo_lat": 40.0691,
+    "geo_long": 45.0382,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4aab5013-b53f-4010-b6f5-54b80da1ff0d",
+    "name": "Yeshua Online",
+    "url_resolved": "https://streamsoymedios.com/8010/stream",
+    "countrycode": "PY",
+    "geo_lat": -23.4425,
+    "geo_long": -58.4438,
+    "hls": 0
+  },
+  {
+    "stationuuid": "17d8fdef-c658-4d5a-bbbe-d19ec6e82982",
+    "name": "Tampereen Kiakkoradio: Tappara",
+    "url_resolved": "https://st.downtime.fi/kiakko-tappara.aac",
+    "countrycode": "FI",
+    "geo_lat": 61.49806881772859,
+    "geo_long": 23.773958086967472,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e8c9361b-0dd0-4c08-902b-362168a549ec",
+    "name": "Radio pour le nouveau savoir",
+    "url_resolved": "https://listen.radioking.com/radio/314909/stream/362240",
+    "countrycode": "CG",
+    "geo_lat": -0.228,
+    "geo_long": 15.8277,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ebe474a2-6aea-4c92-9ea7-fac42daff4ad",
+    "name": "ZFK radio",
+    "url_resolved": "https://stream.zeno.fm/ere0xqyp5tzuv",
+    "countrycode": "CZ",
+    "geo_lat": 49.8175,
+    "geo_long": 15.473,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e7adaae3-2916-4f67-8da2-8b870db180d4",
+    "name": "Ράδιο Ναυάγιο",
+    "url_resolved": "https://cast.loiz.org/radio/8000/stream.mp3",
+    "countrycode": "CY",
+    "geo_lat": 35.1264,
+    "geo_long": 33.4299,
+    "hls": 0
+  },
+  {
+    "stationuuid": "8b99281f-5cc6-4a2e-85db-012e4ca685ce",
+    "name": "Radio One",
+    "url_resolved": "https://centova57.instainternet.com/proxy/vivavoceltd?mp=/stream",
+    "countrycode": "MU",
+    "geo_lat": -20.22338198031523,
+    "geo_long": 57.62329101562501,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da060c55-8724-41fa-b4bd-55c46b342561",
+    "name": "Star Fm 101.5",
+    "url_resolved": "https://s2.free-shoutcast.com/stream/18112",
+    "countrycode": "NG",
+    "geo_lat": 9.082,
+    "geo_long": 8.6753,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7af263a9-494e-482b-aaa9-97daaafc3245",
+    "name": "External Services",
+    "url_resolved": "https://whmsonic.radio.gov.pk:7006/stream",
+    "countrycode": "PK",
+    "geo_lat": 30.3753,
+    "geo_long": 69.3451,
+    "hls": 0
+  },
+  {
+    "stationuuid": "797cb64e-ed39-41db-ae74-c28ce3bb81a0",
+    "name": "Del Molino FM",
+    "url_resolved": "https://sp2.servidorrprivado.com:10878/",
+    "countrycode": "UY",
+    "geo_lat": -32.5228,
+    "geo_long": -55.7658,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ee8e545f-1f1f-4128-b861-b67b071fc85b",
+    "name": "Banana FM",
+    "url_resolved": "https://bananafm.radioca.st/stream",
+    "countrycode": "TZ",
+    "geo_lat": -6.369,
+    "geo_long": 34.8888,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d17a57f-3940-41d5-95e6-fefc800aa5bb",
+    "name": "Rak Radio UAE",
+    "url_resolved": "https://stream.chiliradio.app/gulfradio",
+    "countrycode": "AE",
+    "geo_lat": 25.79676391611557,
+    "geo_long": 55.96555709838868,
+    "hls": 0
+  },
+  {
+    "stationuuid": "721b72d8-4f71-469d-a965-b715a1332c50",
+    "name": "DWDM Eagle FM 95.5",
+    "url_resolved": "https://stream.radiojar.com/yus0r2bghd3vv",
+    "countrycode": "PH",
+    "geo_lat": 14.662495255417468,
+    "geo_long": 121.05999264986256,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e6503a5b-8ec7-480f-b1e4-86edeb2d9e28",
+    "name": "Ningbo Traffic",
+    "url_resolved": "https://lhttp.qingting.fm/live/1140/64k.mp3",
+    "countrycode": "CN",
+    "geo_lat": 35.8617,
+    "geo_long": 104.1954,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b3fb8f62-8364-4b02-9a37-ab38348bcbef",
+    "name": "Fresh Xmas Lebanon",
+    "url_resolved": "https://stream.zeno.fm/06q44zqegphvv",
+    "countrycode": "LB",
+    "geo_lat": 33.8547,
+    "geo_long": 35.8623,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dc813b4f-756a-4ff0-87ad-b08c58e94ffc",
+    "name": "Dzimwe Community Radio",
+    "url_resolved": "https://live.netradio.pro/listen/dzimw/radio.mp3",
+    "countrycode": "MW",
+    "geo_lat": -13.2543,
+    "geo_long": 34.3015,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ce8d5af4-8bbc-4571-994c-86edb1905cc8",
+    "name": "Angelov muzički radio",
+    "url_resolved": "https://listen.radioking.com/radio/377116/stream/427537",
+    "countrycode": "RS",
+    "geo_lat": 44.0165,
+    "geo_long": 21.0059,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a8c23db0-cde0-4e39-9f6e-f79ae07e4f1c",
+    "name": "Radiosons",
+    "url_resolved": "https://a6.asurahosting.com:7700/radio.mp3",
+    "countrycode": "MN",
+    "geo_lat": 46.8625,
+    "geo_long": 103.8467,
+    "hls": 0
+  },
+  {
+    "stationuuid": "80cf7a66-748f-4538-8de4-893e57827d8c",
+    "name": "Raglan Communtiy Radio",
+    "url_resolved": "https://s36.myradiostream.com/20712/;?type=http&nocache=1738237956",
+    "countrycode": "NZ",
+    "geo_lat": -37.80028223408415,
+    "geo_long": 174.87002849578855,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9c69a400-cc27-4d7f-9c37-389e446b10f0",
+    "name": "Retro Hit Radio",
+    "url_resolved": "https://riphel02.radioca.st/;",
+    "countrycode": "NZ",
+    "geo_lat": -36.86317362230059,
+    "geo_long": 174.7324848175049,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cf4db42d-2d5c-4e0d-99eb-222fa0634a4f",
+    "name": "Antenna Web San'a'",
+    "url_resolved": "https://tinyurl.com/Antenna-Web-Sanaa",
+    "countrycode": "YE",
+    "geo_lat": 15.5527,
+    "geo_long": 48.5164,
+    "hls": 0
+  },
+  {
+    "stationuuid": "73e9c84f-87cd-4c11-bb8d-492caa909c11",
+    "name": "FEELGOOD.FM",
+    "url_resolved": "https://radio.feelgood.fm/mp3",
+    "countrycode": "CY",
+    "geo_lat": 35.0063709756592,
+    "geo_long": 34.04813289642335,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f852a2af-53b8-4ab0-a632-be3c2d9a6c8d",
+    "name": "Antenna Web Cotonou",
+    "url_resolved": "https://tinyurl.com/AntennaWebBenin",
+    "countrycode": "BJ",
+    "geo_lat": 9.3077,
+    "geo_long": 2.3158,
+    "hls": 0
+  },
+  {
+    "stationuuid": "050dc5e9-70ee-4060-9f04-8cffe99ee001",
+    "name": "Antenna Web Vanuatu",
+    "url_resolved": "https://tinyurl.com/Antenna-Web-Vanuatu",
+    "countrycode": "VU",
+    "geo_lat": -15.3767,
+    "geo_long": 166.9592,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a8286e03-d0c5-4be1-b363-7d051cbc6f52",
+    "name": "Toker FM",
+    "url_resolved": "https://broadcast.adpronet.com/radio/6060/radio.mp3",
+    "countrycode": "IL",
+    "geo_lat": 31.0461,
+    "geo_long": 34.8516,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cebdc9cd-f8a5-42cf-a6b5-1a0d7d794a8a",
+    "name": "Hebigat Radio",
+    "url_resolved": "https://radio.didaskitchen.com/stream.flac",
+    "countrycode": "PH",
+    "geo_lat": 55.24536239496808,
+    "geo_long": -2.667808635513556,
+    "hls": 0
+  },
+  {
+    "stationuuid": "9bf0e56f-7e9d-44c6-983e-288262e84d5b",
+    "name": "Satelital FM",
+    "url_resolved": "https://radio.host.com.py/8102/stream",
+    "countrycode": "PY",
+    "geo_lat": -23.4425,
+    "geo_long": -58.4438,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3cff0326-297e-4557-95a7-07fca14e5162",
+    "name": "Radio Saveur Du Sel - Radio Sds",
+    "url_resolved": "https://stream.radiojar.com/m0h1cxmaw4uvv",
+    "countrycode": "HT",
+    "geo_lat": 18.9712,
+    "geo_long": -72.2852,
+    "hls": 0
+  },
+  {
+    "stationuuid": "856543c4-4418-41ef-869a-e8f43e8082fd",
+    "name": "Radio Kameleon",
+    "url_resolved": "https://radiokameleon.radioca.st/",
+    "countrycode": "BA",
+    "geo_lat": 44.5249,
+    "geo_long": 18.7,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bf97435c-1b44-45dc-9806-d072f80936c4",
+    "name": "Kanaal 7",
+    "url_resolved": "https://zas3.ndx.co.za:8040/stream",
+    "countrycode": "NA",
+    "geo_lat": -22.577844758525924,
+    "geo_long": 17.075157155049965,
+    "hls": 0
+  },
+  {
+    "stationuuid": "75d9da0e-6024-4c11-83a4-04104db9189f",
+    "name": "Easy Kenny G",
+    "url_resolved": "https://nl4.mystreaming.net/uber/easykennyg/icecast.audio",
+    "countrycode": "AE",
+    "geo_lat": 25.65671219973472,
+    "geo_long": 55.87515500609619,
+    "hls": 0
+  },
+  {
+    "stationuuid": "41c97014-b24a-42f2-9b5a-5e697c235a0e",
+    "name": "Antenna Web Brazzaville",
+    "url_resolved": "https://tinyurl.com/AntennaWebBrazzaville",
+    "countrycode": "CG",
+    "geo_lat": -0.228,
+    "geo_long": 15.8277,
+    "hls": 0
+  },
+  {
+    "stationuuid": "a5a06790-3481-4e6a-85f5-1a86797eb5ca",
+    "name": "AIR AI Radio",
+    "url_resolved": "https://listentoair.live/stream",
+    "countrycode": "MT",
+    "geo_lat": 35.9548462570664,
+    "geo_long": 14.366252124309542,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b7b12be9-bf46-46d8-bcfc-234872f1c79c",
+    "name": "Hott FM",
+    "url_resolved": "https://iic.streamguys1.com/HOTT?starttime=1586769753",
+    "countrycode": "BM",
+    "geo_lat": 32.3078,
+    "geo_long": -64.7505,
+    "hls": 0
+  },
+  {
+    "stationuuid": "e2595cb9-5c46-4e3e-81a5-a3cf2ba0ec6c",
+    "name": "Iran Radio English",
+    "url_resolved": "https://live.iranradio.ir:8000/live-en.mp3",
+    "countrycode": "IR",
+    "geo_lat": 35.677805596699734,
+    "geo_long": 51.39232635498048,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d25614ef-d56a-485d-8e50-d9b0fdd934d8",
+    "name": "LM Radio Mozambique",
+    "url_resolved": "https://edge.iono.fm/xice/392_medium.mp3",
+    "countrycode": "MZ",
+    "geo_lat": -25.947507710131532,
+    "geo_long": 32.498066647646276,
+    "hls": 0
+  },
+  {
+    "stationuuid": "04602093-2633-4f1a-9e22-c0007e9436af",
+    "name": "ČRo Wave",
+    "url_resolved": "https://rozhlas.stream/wave_mp3_128.mp3",
+    "countrycode": "CZ",
+    "geo_lat": 50.07854160442121,
+    "geo_long": 14.43458676338196,
+    "hls": 0
+  },
+  {
+    "stationuuid": "6b568749-1fc9-4bb9-a5f7-891f07a859de",
+    "name": "14.3 Global Online Radio",
+    "url_resolved": "https://cast.143globalonlineradio.com/proxy/globalonlineradio/stream",
+    "countrycode": "PH",
+    "geo_lat": 12.8797,
+    "geo_long": 121.774,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d3b0f0b2-0574-4b7c-993c-355058e32be1",
+    "name": "Vogue Play BB",
+    "url_resolved": "https://stream.zeno.fm/87pzqdp8508uv",
+    "countrycode": "BB",
+    "geo_lat": 13.1939,
+    "geo_long": -59.5432,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b8c4053b-f0fe-480a-8c6d-1a10c48cfa02",
+    "name": "Antenna Web Mongolia",
+    "url_resolved": "https://tinyurl.com/AntennaWebMongolia",
+    "countrycode": "MN",
+    "geo_lat": 46.8625,
+    "geo_long": 103.8467,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5e5546ea-e811-4351-bb90-1cef3ed5be71",
+    "name": "Radio Vaticana English",
+    "url_resolved": "https://radio.vaticannews.va/stream-en",
+    "countrycode": "VA",
+    "geo_lat": 41.90341413845876,
+    "geo_long": 12.452917098999023,
+    "hls": 0
+  },
+  {
+    "stationuuid": "90500d15-a351-4bd0-9db1-92bb81d81bc3",
+    "name": "Radio Energy",
+    "url_resolved": "https://play.global.audio/nrj.opus",
+    "countrycode": "BG",
+    "geo_lat": 42.7339,
+    "geo_long": 25.4858,
+    "hls": 0
+  },
+  {
+    "stationuuid": "27e6afcb-99be-413c-88fe-fdb6b8bee19e",
+    "name": "Kand FM",
+    "url_resolved": "https://myradio24.org/tamish",
+    "countrycode": "TJ",
+    "geo_lat": 38.861,
+    "geo_long": 71.2761,
+    "hls": 0
+  },
+  {
+    "stationuuid": "da6370af-4112-422a-b267-73e869ee6445",
+    "name": "MAS FULL MUSIC",
+    "url_resolved": "https://masfullmusic.stream.laut.fm/mas_full_music?t302=2026-12-13_19-56-16&uuid=ce587658-5366-57cd-0682-4d9988ab97e1",
+    "countrycode": "PY",
+    "geo_lat": -23.4425,
+    "geo_long": -58.4438,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4bfb61d1-7061-419b-9e6a-4f495078b27e",
+    "name": "Voix de l'Espérance 89.7 FM",
+    "url_resolved": "https://stream-204.surfernetwork.com/cgnkcznsfvduv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJjZ25rY3puc2Z2ZHV2IiwiaG9zdCI6InN0cmVhbS0yMDQuc3VyZmVybmV0d29yay5jb20iLCJ0bSI6ZmFsc2UsInJ0dGwiOjUsImp0aSI6Iktja2xqd1pZU0xhZ1hHOU5RazNlcHciLCJpYXQiOjE3OTcxOTgzMTIsImV4cCI6MTc5NzE5ODM3Mn0.8emHVoyBXdnE--6E4sqv-yoWOGFi3cz3C4wVg6i7CL8",
+    "countrycode": "HT",
+    "geo_lat": 18.9712,
+    "geo_long": -72.2852,
+    "hls": 0
+  },
+  {
+    "stationuuid": "cb8ffd72-997e-4967-8b05-c0f7756db2fd",
+    "name": "M Radio Giải Trí Việt Nam",
+    "url_resolved": "https://stream-37.zeno.fm/4q7y9hvkp2zuv",
+    "countrycode": "VN",
+    "geo_lat": 14.0583,
+    "geo_long": 108.2772,
+    "hls": 0
+  },
+  {
+    "stationuuid": "99e72877-1318-4375-8c4a-ddbdafe0e53c",
+    "name": "Авторадио Молдова",
+    "url_resolved": "https://streams.radiozum.md/listen/autoradio/autoradio",
+    "countrycode": "MD",
+    "geo_lat": 47.4116,
+    "geo_long": 28.3699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ae39ceee-3130-4129-b4f8-2d571387c882",
+    "name": "Radio Iskrica",
+    "url_resolved": "https://server4p.com/8010/stream/",
+    "countrycode": "HR",
+    "geo_lat": 45.1,
+    "geo_long": 15.2,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bfe4ba5c-8049-4095-9242-c55715f454a3",
+    "name": "Radio Keskisuomalainen",
+    "url_resolved": "https://cast.radiokeskisuomalainen.fi/radiokeskisuomalainen",
+    "countrycode": "FI",
+    "geo_lat": 62.248617230243376,
+    "geo_long": 25.774706304073337,
+    "hls": 0
+  },
+  {
+    "stationuuid": "7fd6f545-eb50-4cbf-8485-2d6f965786e5",
+    "name": "AiEon",
+    "url_resolved": "https://raadio.aieon.ee/radio.mp3",
+    "countrycode": "EE",
+    "geo_lat": 59.4276609548228,
+    "geo_long": 24.776916503906257,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3637f651-b76a-49f3-87f0-086043ee2f60",
+    "name": "FlashBack 91.9 FM",
+    "url_resolved": "https://ice-11.spilarinn.is/flashback",
+    "countrycode": "IS",
+    "geo_lat": 64.9631,
+    "geo_long": -19.0208,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4b59466c-4b49-4aae-b9c7-64f856338b5c",
+    "name": "Retro Radio",
+    "url_resolved": "https://zvok.ragla.si/gr",
+    "countrycode": "SI",
+    "geo_lat": 45.88373420818209,
+    "geo_long": 14.438685178756716,
+    "hls": 0
+  },
+  {
+    "stationuuid": "dacbc0bf-151e-4312-b87d-a8991bbe2a78",
+    "name": "Antenna Web Sofia",
+    "url_resolved": "https://tinyurl.com/Antenna-Web-Sofia",
+    "countrycode": "BG",
+    "geo_lat": 42.7339,
+    "geo_long": 25.4858,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b0e6dd00-5909-4b82-aa43-9355f2ab05e0",
+    "name": "AfriRádio",
+    "url_resolved": "https://cast4.asurahosting.com/proxy/afriradi/stream",
+    "countrycode": "AO",
+    "geo_lat": -8.82981718021374,
+    "geo_long": 13.227281570434572,
+    "hls": 0
+  },
+  {
+    "stationuuid": "bd9b6e95-1e09-4f34-8e26-d6bbb6013a98",
+    "name": "Antenna Web Lussemburgo",
+    "url_resolved": "https://tinyurl.com/Antenna-Web-Lussemburgo",
+    "countrycode": "LU",
+    "geo_lat": 49.8153,
+    "geo_long": 6.1296,
+    "hls": 0
+  },
+  {
+    "stationuuid": "4f59a48c-449e-4425-90c2-86507e89a727",
+    "name": "Radio Bendicion Tecpan",
+    "url_resolved": "https://cloudstream2032.conectarhosting.com/8204/stream",
+    "countrycode": "GT",
+    "geo_lat": 15.7835,
+    "geo_long": -90.2308,
+    "hls": 0
+  },
+  {
+    "stationuuid": "ff8c13e5-22b3-49e8-9e28-c561361b6176",
+    "name": "Radio Murski Val",
+    "url_resolved": "https://stream.murskival.si/",
+    "countrycode": "SI",
+    "geo_lat": 46.1512,
+    "geo_long": 14.9955,
+    "hls": 0
+  },
+  {
+    "stationuuid": "3ce7f445-c310-41be-ae07-ae8f702b3dd9",
+    "name": "Radio 7",
+    "url_resolved": "https://radio7.md/stream/mountr7.mp3",
+    "countrycode": "MD",
+    "geo_lat": 47.4116,
+    "geo_long": 28.3699,
+    "hls": 0
+  },
+  {
+    "stationuuid": "61a1c5f3-a9d9-404d-8a7a-cb24b3dc3af9",
+    "name": "Dominicana 041",
+    "url_resolved": "https://stream.zeno.fm/t3zf1m0e32quv",
+    "countrycode": "DO",
+    "geo_lat": 18.7357,
+    "geo_long": -70.1627,
+    "hls": 0
+  },
+  {
+    "stationuuid": "f126f3fe-d0dd-4bfb-8c81-940f1e0422dc",
+    "name": "Radio Bavaro",
+    "url_resolved": "https://c5.radioboss.fm:18219/stream",
+    "countrycode": "DO",
+    "geo_lat": 18.7357,
+    "geo_long": -70.1627,
+    "hls": 0
+  },
+  {
+    "stationuuid": "5306033e-8ae2-4e29-82a5-70045a0994ed",
+    "name": "Radio ROKS Moldova",
+    "url_resolved": "https://stream.dixi.md:9443/Roks",
+    "countrycode": "MD",
+    "geo_lat": 47.01284752246169,
+    "geo_long": 28.843928306568447,
+    "hls": 0
+  },
+  {
+    "stationuuid": "665345e6-55b0-40aa-b70d-0959fe47c099",
+    "name": "Radio Fabulosa 99.3 FM",
+    "url_resolved": "https://r1.comcities.com/proxy/csvalglh/stream",
+    "countrycode": "NI",
+    "geo_lat": 12.8654,
+    "geo_long": -85.2072,
+    "hls": 0
+  },
+  {
+    "stationuuid": "265c620b-e758-4d2b-9678-841fed353075",
+    "name": "Zhejiang Music FM Livelihood",
+    "url_resolved": "https://lhttp.qingting.fm/live/4521/64k.mp3",
+    "countrycode": "CN",
+    "geo_lat": 35.8617,
+    "geo_long": 104.1954,
+    "hls": 0
+  },
+  {
+    "stationuuid": "d73f1d38-4803-4cba-9143-6e96495defed",
+    "name": "Millenium Guadeloupe",
+    "url_resolved": "https://listen.radioking.com/radio/154186/stream/194791",
+    "countrycode": "GP",
+    "geo_lat": 16.265,
+    "geo_long": -61.551,
+    "hls": 0
+  },
+  {
+    "stationuuid": "eb4a11a5-88ca-4207-a63a-0e6097c7127c",
+    "name": "Drama Radio",
+    "url_resolved": "https://listen.radioking.com/radio/626884/stream/689212",
+    "countrycode": "HR",
+    "geo_lat": 45.1,
+    "geo_long": 15.2,
+    "hls": 0
+  },
+  {
+    "stationuuid": "b6437b94-cbd3-4817-a420-96ebb484e8c0",
+    "name": "Primorski val",
+    "url_resolved": "https://altair.streamerr.co/stream/primorskival",
+    "countrycode": "SI",
+    "geo_lat": 46.13102429975627,
+    "geo_long": 13.987851440906525,
+    "hls": 0
+  },
+  {
+    "stationuuid": "efcec878-55b0-438d-9964-0315f8d1f342",
+    "name": "Hero Radio (Ethiopia)",
+    "url_resolved": "https://a2.asurahosting.com:6790/Ethiopia.mp3",
+    "countrycode": "ET",
+    "geo_lat": 9.145,
+    "geo_long": 40.4897,
+    "hls": 0
+  },
+  {
+    "stationuuid": "0d0f2e8e-1019-4fd1-9b94-65f3f625a222",
+    "name": "RDS Radio 88.9 FM",
+    "url_resolved": "https://stream.playerlive.info:8058/rds.aac",
+    "countrycode": "HN",
+    "geo_lat": 15.2,
+    "geo_long": -86.2419,
+    "hls": 0
+  },
+  {
+    "stationuuid": "c3ccfb01-d0e4-41e0-af53-2ce1f02a568c",
+    "name": "Radio linea de refugio",
+    "url_resolved": "https://stream.laut.fm/radiolineaderefugio",
+    "countrycode": "NI",
+    "geo_lat": 73.56182757395119,
+    "geo_long": -53.14890033792993,
+    "hls": 0
   }
 ]

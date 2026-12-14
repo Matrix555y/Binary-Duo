@@ -20,10 +20,15 @@ interface Props {
   onRegion(name: string): void;
   onCity(id: string): void;
   onStation(s: Station): void;
+  onStationGroup(ids: string[]): void;
+  onOpenStations(): void;
+  playingStation?: Station;
+  revealStation?: Station;
 }
-const home: [number, number] = [77, 53];
+const home: [number, number] = [68, 46];
+const northUp = { bearing: 0, pitch: 0, roll: 0 };
 const homeZoom = (el: HTMLElement) =>
-  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.92) / 210);
+  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.94) / 210);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
@@ -41,13 +46,18 @@ export default function Globe(p: Props) {
   useEffect(() => {
     const container = el.current!;
     let m: LibreMap;
+    let overviewZoom = homeZoom(container);
     try {
       const coarse = matchMedia('(pointer: coarse)').matches;
       m = new maplibregl.Map({
         container,
         center: home,
-        zoom: homeZoom(container),
-        maxZoom: 8,
+        zoom: overviewZoom,
+        maxZoom: 9,
+        ...northUp,
+        maxPitch: 0,
+        dragRotate: false,
+        touchPitch: false,
         pixelRatio: Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
         attributionControl: false,
         canvasContextAttributes: { antialias: !coarse },
@@ -67,6 +77,8 @@ export default function Globe(p: Props) {
       setFailed(true);
       return;
     }
+    m.touchZoomRotate.disableRotation();
+    m.keyboard.disableRotation();
     map.current = m;
     const stop = () => {
       setSpin(false);
@@ -94,13 +106,31 @@ export default function Globe(p: Props) {
       module.addLayers(m);
       regionIds.current = module.regions.features.map((f) => f.properties!.name);
       const hitLayers = () =>
-        callbacks.current.planning ? ['cities', 'radio'] : ['cities', 'radio', 'regions'];
-      m.on('click', (e) => {
+        callbacks.current.planning
+          ? ['cities', 'radio', 'radio-clusters']
+          : ['cities', 'radio', 'radio-clusters', 'regions'];
+      m.on('click', async (e) => {
         const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
         if (!hit) return;
         if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
         else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
-        else {
+        else if (hit.layer.id === 'radio-clusters') {
+          const source = m.getSource('radio') as GeoJSONSource;
+          try {
+            const leaves = await source.getClusterLeaves(
+              hit.properties.cluster_id,
+              hit.properties.point_count,
+              0
+            );
+            if (!disposed && leaves.length)
+              callbacks.current.onStationGroup(
+                leaves.map((f) => f.properties?.uuid).filter(Boolean)
+              );
+          } catch {
+            // The catalog may refresh while a cluster is being opened.
+            if (!disposed) callbacks.current.onOpenStations();
+          }
+        } else {
           const s = callbacks.current.stations.find((s) => s.stationuuid === hit.properties.uuid);
           if (s) callbacks.current.onStation(s);
         }
@@ -142,7 +172,9 @@ export default function Globe(p: Props) {
                 : ' · добавить в маршрут')
             : hit.layer.id === 'radio'
               ? hit.properties.name
-              : hit.properties.name + ' · групп: ' + count;
+              : hit.layer.id === 'radio-clusters'
+                ? 'Станций: ' + hit.properties.point_count + ' · открыть список'
+                : hit.properties.name + ' · групп: ' + count;
         tip.hidden = false;
         tip.style.left =
           Math.max(
@@ -162,7 +194,13 @@ export default function Globe(p: Props) {
       m.on('render', showMap);
       setReady(true);
     });
-    const resize = new ResizeObserver(() => m.resize());
+    const resize = new ResizeObserver(() => {
+      const wasOverview = !m.isZooming() && Math.abs(m.getZoom() - overviewZoom) < 0.02;
+      m.resize();
+      const fitted = homeZoom(container);
+      if (wasOverview && Math.abs(fitted - overviewZoom) >= 0.02) m.setZoom(fitted);
+      overviewZoom = fitted;
+    });
     resize.observe(container);
     return () => {
       disposed = true;
@@ -185,7 +223,8 @@ export default function Globe(p: Props) {
       if (t >= nextDraw - 0.4) {
         if (last) {
           const c = m.getCenter();
-          m.setCenter([c.lng + Math.min(t - last, 70) * 0.0015, c.lat]);
+          const lng = c.lng + Math.min(t - last, 70) * 0.001;
+          m.setCenter([new maplibregl.LngLat(lng, c.lat).wrap().lng, c.lat]);
         }
         nextDraw = Math.max(nextDraw + interval, t - interval / 2);
         last = t;
@@ -249,12 +288,38 @@ export default function Globe(p: Props) {
   }, [ready, p.stations]);
   useEffect(() => {
     if (!ready) return;
+    const current = p.playingStation;
+    (map.current!.getSource('on-air') as GeoJSONSource).setData(
+      collection(
+        current ? [point([current.geo_long, current.geo_lat], { name: current.name })] : []
+      )
+    );
+  }, [ready, p.playingStation]);
+  useEffect(() => {
+    if (!ready || !p.revealStation) return;
+    const m = map.current!;
+    const s = p.revealStation;
+    setSpin(false);
+    m.flyTo({
+      center: [s.geo_long, s.geo_lat],
+      zoom: Math.min(4, Math.max(2.2, m.getZoom())),
+      ...northUp,
+      duration: reduced() ? 0 : 900,
+    });
+  }, [ready, p.revealStation]);
+  useEffect(() => {
+    if (!ready) return;
     const m = map.current!;
     m.setFilter('selection', ['==', 'name', p.region]);
     pulse.current?.remove();
     const c = cities.find((c) => c.id === p.focus);
     if (!p.region && !c && previousSelection.current)
-      m.flyTo({ center: home, zoom: homeZoom(el.current!), duration: reduced() ? 0 : 850 });
+      m.flyTo({
+        center: home,
+        zoom: homeZoom(el.current!),
+        ...northUp,
+        duration: reduced() ? 0 : 850,
+      });
     previousSelection.current = Boolean(p.region || c);
     if (p.region || c) setSpin(false);
     if (c) {
@@ -263,7 +328,7 @@ export default function Globe(p: Props) {
       pulse.current = new maplibregl.Marker({ element: node, opacityWhenCovered: '0' })
         .setLngLat([c.lon, c.lat])
         .addTo(m);
-      m.flyTo({ center: [c.lon, c.lat], zoom: 4.7, duration: reduced() ? 0 : 1200 });
+      m.flyTo({ center: [c.lon, c.lat], zoom: 4.7, ...northUp, duration: reduced() ? 0 : 1200 });
     }
   }, [ready, p.focus, p.region]);
   useEffect(() => {
@@ -279,7 +344,12 @@ export default function Globe(p: Props) {
     setSpin(false);
     const first = p.route.stops[0];
     if (!lines.length) {
-      m.flyTo({ center: [first.lon, first.lat], zoom: 3.3, duration: reduced() ? 0 : 850 });
+      m.flyTo({
+        center: [first.lon, first.lat],
+        zoom: 3.3,
+        ...northUp,
+        duration: reduced() ? 0 : 850,
+      });
       return;
     }
     const bounds = new maplibregl.LngLatBounds();
@@ -297,8 +367,7 @@ export default function Globe(p: Props) {
     map.current?.flyTo({
       center: home,
       zoom: homeZoom(el.current!),
-      bearing: 0,
-      pitch: 0,
+      ...northUp,
       duration: reduced() ? 0 : 850,
     });
   }
@@ -324,7 +393,16 @@ export default function Globe(p: Props) {
         <>
           <div className="legend">
             <span>Группы</span>
-            <span>Радио</span>
+            <button
+              type="button"
+              className="map-radio"
+              onClick={p.onOpenStations}
+              aria-label="Открыть радио на карте"
+              aria-haspopup="dialog"
+            >
+              <i />
+              Радио <b>{p.stations.length}</b>
+            </button>
           </div>
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">

@@ -35,10 +35,19 @@ export default function RadioBar({
             {country && ' · ' + country}
           </b>
         )}
-        <span>{station ? radio.status : radio.catalogStatus}</span>
+        <span>
+          {station
+            ? radio.status
+            : radio.catalog === 'loading'
+              ? 'Обновляем список станций…'
+              : radio.stations.length
+                ? `Станций ${radio.stations.length} · Стран ${radio.countryCount}${radio.catalog === 'cached' ? ' · сохранено' : ''}`
+                : 'Каталог недоступен · попробуйте обновить'}
+        </span>
       </div>
       <button
         className="primary"
+        disabled={!station && !radio.stations.length}
         onClick={radio.active ? radio.stop : () => (station ? radio.play(station) : radio.next())}
       >
         <Icon name={radio.active ? 'stop' : 'play'} />

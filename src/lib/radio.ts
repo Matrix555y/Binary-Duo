@@ -1,5 +1,3 @@
-import snapshot from '../../data/radio-snapshot.json';
-
 export interface Station {
   stationuuid: string;
   name: string;
@@ -12,58 +10,114 @@ export interface Station {
 const countries = new Intl.DisplayNames(['ru'], { type: 'region' });
 export const stationCountry = (code: string) =>
   /^[A-Z]{2}$/.test(code) ? countries.of(code) || '' : '';
+export const stationCountryCount = (stations: Station[]) =>
+  new Set(stations.map((s) => s.countrycode).filter((code) => /^[A-Z]{2}$/.test(code))).size;
 
 export function normalizeStations(value: unknown): Station[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
   const streams = new Set<string>();
-  return value.filter((s): s is Station => {
+  const stations: Station[] = [];
+  for (const row of value) {
     if (
-      !s ||
-      typeof s.stationuuid !== 'string' ||
-      !s.stationuuid ||
-      seen.has(s.stationuuid) ||
-      typeof s.name !== 'string' ||
-      !s.name.trim() ||
-      typeof s.url_resolved !== 'string' ||
-      !/^https:\/\//i.test(s.url_resolved) ||
-      streams.has(s.url_resolved) ||
-      Number(s.hls) !== 0 ||
-      /\.m3u8(?:[?#]|$)/i.test(s.url_resolved) ||
-      !Number.isFinite(s.geo_lat) ||
-      !Number.isFinite(s.geo_long) ||
-      Math.abs(s.geo_lat) > 90 ||
-      Math.abs(s.geo_long) > 180
+      !row ||
+      typeof row.stationuuid !== 'string' ||
+      !row.stationuuid ||
+      seen.has(row.stationuuid) ||
+      typeof row.name !== 'string' ||
+      !row.name.trim() ||
+      typeof row.url_resolved !== 'string' ||
+      !/^https:\/\//i.test(row.url_resolved) ||
+      row.lastcheckok === 0 ||
+      Number(row.hls) !== 0 ||
+      !Number.isFinite(row.geo_lat) ||
+      !Number.isFinite(row.geo_long) ||
+      Math.abs(row.geo_lat) > 90 ||
+      Math.abs(row.geo_long) > 180
     )
-      return false;
+      continue;
     let url: URL;
     try {
-      url = new URL(s.url_resolved);
+      url = new URL(row.url_resolved);
     } catch {
-      return false;
+      continue;
     }
-    if (url.protocol !== 'https:' || url.username || url.password) return false;
-    seen.add(s.stationuuid);
-    streams.add(s.url_resolved);
-    return true;
+    if (
+      url.protocol !== 'https:' ||
+      url.username ||
+      url.password ||
+      /\.m3u8$/i.test(url.pathname) ||
+      streams.has(url.href)
+    )
+      continue;
+    seen.add(row.stationuuid);
+    streams.add(url.href);
+    stations.push({
+      stationuuid: row.stationuuid,
+      name: row.name.trim(),
+      url_resolved: url.href,
+      countrycode: typeof row.countrycode === 'string' ? row.countrycode.toUpperCase() : '',
+      geo_lat: row.geo_lat,
+      geo_long: row.geo_long,
+      hls: 0,
+    });
+  }
+  return stations;
+}
+
+export async function loadReserve() {
+  try {
+    return normalizeStations((await import('../../data/radio-snapshot.json')).default);
+  } catch {
+    return [];
+  }
+}
+
+export function balancedStations(stations: Station[]) {
+  const count = new Map<string, number>();
+  return stations.filter((s) => {
+    const total = count.get(s.countrycode) || 0;
+    count.set(s.countrycode, total + 1);
+    return total < (s.countrycode === 'RU' ? 100 : 36);
   });
 }
-export const reserve = normalizeStations(snapshot);
+
+export function backupStation(chosen: Station, stations: Station[]) {
+  const alternatives = stations.filter(
+    (s) => s.stationuuid !== chosen.stationuuid && s.url_resolved !== chosen.url_resolved
+  );
+  return (
+    alternatives.find((s) => s.countrycode && s.countrycode === chosen.countrycode) ||
+    alternatives[0]
+  );
+}
+
+const queries = [
+  'order=clickcount&reverse=true&limit=220',
+  'order=clickcount&reverse=true&limit=120&countrycode=RU',
+  'order=random&limit=1400',
+];
+
 export async function loadStations(signal: AbortSignal): Promise<Station[]> {
   for (const host of ['de1', 'fi1', 'de2']) {
     if (signal.aborted) break;
-    try {
-      const url = `https://${host}.api.radio-browser.info/json/stations/search?has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=350`;
-      const response = await fetch(url, {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(3500)]),
-      });
-      if (response.ok) {
-        const stations = normalizeStations(await response.json());
-        if (stations.length) return stations;
-      }
-    } catch {
-      /* Пустой или недоступный узел заменяется следующим зеркалом. */
-    }
+    const batches = await Promise.allSettled(
+      queries.map(async (query) => {
+        const url = `https://${host}.api.radio-browser.info/json/stations/search?has_geo_info=true&is_https=true&hidebroken=true&${query}`;
+        const response = await fetch(url, {
+          signal: AbortSignal.any([signal, AbortSignal.timeout(6500)]),
+        });
+        return response.ok ? await response.json() : [];
+      })
+    );
+    const stations = balancedStations(
+      normalizeStations(
+        batches.flatMap((batch) =>
+          batch.status === 'fulfilled' && Array.isArray(batch.value) ? batch.value : []
+        )
+      )
+    );
+    if (stations.length) return stations;
   }
   return [];
 }

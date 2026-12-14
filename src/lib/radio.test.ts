@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
-import { normalizeStations, reserve } from './radio';
+import snapshot from '../../data/radio-snapshot.json';
+import { backupStation, balancedStations, normalizeStations, stationCountryCount } from './radio';
+const reserve = normalizeStations(snapshot);
 test('оставляет уникальные HTTPS-потоки с координатами, пропускает HLS', () => {
   const s = reserve[0];
   expect(
@@ -14,4 +16,16 @@ test('оставляет уникальные HTTPS-потоки с коорди
     ])
   ).toEqual([s]);
   expect(normalizeStations({})).toEqual([]);
+});
+
+test('резерв географически разнообразен, а запасной поток берётся из той же страны, если он доступен', () => {
+  expect(stationCountryCount(reserve)).toBeGreaterThan(100);
+  const chosen = reserve[0];
+  const local = reserve.find(
+    (s) => s.countrycode === chosen.countrycode && s.stationuuid !== chosen.stationuuid
+  )!;
+  const distant = reserve.find((s) => s.countrycode !== chosen.countrycode)!;
+  expect(backupStation(chosen, [chosen, distant, local])).toBe(local);
+  expect(backupStation(chosen, [chosen, distant])).toBe(distant);
+  expect(balancedStations([...Array.from({ length: 40 }, () => distant), chosen])).toHaveLength(37);
 });
