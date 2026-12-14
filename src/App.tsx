@@ -37,7 +37,7 @@ export default function App() {
   return (
     <>
       <Globe bands={bands} genre={genre} stations={stations} focus={cityId} onCity={setCity} onStation={play} />
-      <div className="cursor" />
+
       <header>
         <h1>Музыкальная карта</h1>
         <nav aria-label="Фильтр по жанру">
@@ -53,7 +53,7 @@ export default function App() {
             <button className="back" onClick={() => setCity('')}>Все города</button>
             <h2>{city.name}</h2>
             <p>{city.region}</p>
-            {!list.length && <p>В этом городе пока нет групп в базе</p>}
+            {!list.length && <p>В этом городе пока нет групп выбранного жанра</p>}
             {list.map((b) => (
               <article key={b.id}>
                 <h3>{b.name}</h3>
@@ -72,7 +72,7 @@ export default function App() {
           </>
         )}
       </aside>
-      <footer>
+      <footer><strong>◉ Эфир</strong>
         <span>{now ? `${now.name}, ${now.country}. ${status}` : radioState || 'Зелёные точки — живое радио, нажмите на любую'}</span>
         <audio ref={audio} controls hidden={!now} onPlaying={() => setStatus('В эфире')} onError={() => setStatus('Станция не отвечает, выберите другую')} />
       </footer>

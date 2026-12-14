@@ -32,7 +32,7 @@ export default function Globe(p: Props) {
 
   useEffect(() => {
     const m = new maplibregl.Map({
-      container: el.current!, center: [70, 55], zoom: 1.8, attributionControl: false,
+      container: el.current!, center: [75, 58], zoom: Math.log2(Math.max(200, Math.min(el.current!.clientWidth, el.current!.clientHeight) * 0.88) / 210), attributionControl: false,
       style: {
         version: 8, projection: { type: 'globe' }, sources: {},
         layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#10233f' } }],
@@ -79,7 +79,8 @@ export default function Globe(p: Props) {
     const spin = (t: number) => {
       if (touched) return;
       const c = m.getCenter();
-      if (last) m.jumpTo({ center: [c.lng + (t - last) * 0.002, c.lat] });
+      if (cb.current.focus) return;
+      if (last) m.jumpTo({ center: [c.lng + Math.min(t - last, 60) * 0.002, c.lat] });
       last = t; frame = requestAnimationFrame(spin);
     };
     frame = requestAnimationFrame(spin);
