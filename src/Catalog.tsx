@@ -63,7 +63,12 @@ export default function Catalog({
         <>
           <h2>Где играют</h2>
           <p className="summary">
-            Городов · {ranking.length} <span>Групп · {count}</span>
+            <span>
+              Городов · <b key={ranking.length}>{ranking.length}</b>
+            </span>
+            <span>
+              Групп · <b key={count}>{count}</b>
+            </span>
           </p>
           {!ranking.length && (
             <p className="empty">

@@ -10,11 +10,15 @@ export default defineConfig(({ mode }) => ({
     mode === 'single' && viteSingleFile(),
     {
       name: 'app-hosting',
-      transformIndexHtml(html) {
-        const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-        if (!host) return html;
-        const url = new URL('/orbit-og.jpg', 'https://' + host);
-        return html.replace('content="/orbit-og.jpg"', 'content="' + url.href + '"');
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          if (mode === 'single') html = html.replace(/<link[^>]+orbit-poster\.webp[^>]*>/, '');
+          const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+          if (!host) return html;
+          const url = new URL('/orbit-og.jpg', 'https://' + host);
+          return html.replace('content="/orbit-og.jpg"', 'content="' + url.href + '"');
+        },
       },
       configureServer(server) {
         const env = loadEnv(mode, process.cwd(), 'GEMINI_');

@@ -27,7 +27,10 @@ export default function MapHero({
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left - rect.width / 2) * 0.035;
     const y = (event.clientY - rect.top - rect.height / 2) * 0.045;
-    if (hub.current) hub.current.style.opacity = '1';
+    if (hub.current) {
+      hub.current.style.opacity = '1';
+      hub.current.style.transform = `translate3d(${event.clientX - rect.left + 12}px,${event.clientY - rect.top + 10}px,0)`;
+    }
     if (dust.current) dust.current.style.transform = `translate3d(${x}px,${y}px,0)`;
   }
   return (

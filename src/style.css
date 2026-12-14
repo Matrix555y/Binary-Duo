@@ -1217,3 +1217,18 @@ kbd {
     object-position: 77% center;
   }
 }
+@media (max-width: 710px) {
+  .radio-info span {
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+.orbital-crosshair {
+  inset: 0 auto auto 0;
+  opacity: 0;
+}
+.catalog .summary b {
+  display: inline-block;
+  color: var(--accent);
+  animation: reveal 0.36s var(--ease) both;
+}

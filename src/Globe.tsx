@@ -41,14 +41,15 @@ export default function Globe(p: Props) {
     const container = el.current!;
     let m: LibreMap;
     try {
+      const coarse = matchMedia('(pointer: coarse)').matches;
       m = new maplibregl.Map({
         container,
         center: home,
         zoom: homeZoom(container),
         maxZoom: 8,
-        pixelRatio: Math.min(devicePixelRatio, 1.75),
+        pixelRatio: Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
         attributionControl: false,
-        canvasContextAttributes: { antialias: true },
+        canvasContextAttributes: { antialias: !coarse },
         style: {
           version: 8,
           projection: { type: 'globe' },
@@ -170,18 +171,24 @@ export default function Globe(p: Props) {
     if (!painted || !spin) return;
     const m = map.current!;
     let frame = 0,
-      last = 0;
+      last = 0,
+      nextDraw = 0;
+    const interval = 1000 / 60;
     const tick = (t: number) => {
-      if (last) {
-        const c = m.getCenter();
-        m.setCenter([c.lng + Math.min(t - last, 70) * 0.0015, c.lat]);
+      if (t >= nextDraw - 0.4) {
+        if (last) {
+          const c = m.getCenter();
+          m.setCenter([c.lng + Math.min(t - last, 70) * 0.0015, c.lat]);
+        }
+        nextDraw = Math.max(nextDraw + interval, t - interval / 2);
+        last = t;
       }
-      last = t;
       frame = requestAnimationFrame(tick);
     };
     const sync = () => {
       cancelAnimationFrame(frame);
       last = 0;
+      nextDraw = 0;
       if (!document.hidden) frame = requestAnimationFrame(tick);
     };
     sync();
