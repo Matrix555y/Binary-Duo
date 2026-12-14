@@ -1,0 +1,6 @@
+id,name,cityId,genre,description,yandexMusic,vk,telegram,bookingContact,sourceUrl,verified
+t1,TEST BAND 1,moscow,rock,Тестовая запись,,,,,,false
+t2,TEST BAND 2,kaliningrad,postpunk,Тестовая запись,,,,,,false
+t3,TEST BAND 3,yakutsk,folk,Тестовая запись,,,,,,false
+t4,TEST BAND 4,yakutsk,electronic,Тестовая запись,,,,,,false
+t5,TEST BAND 5,ekb,rock,Тестовая запись,,,,,,false

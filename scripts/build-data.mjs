@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { parse } from 'csv-parse/sync';
+const read = (f) => parse(readFileSync(`data/${f}.csv`), { columns: true, trim: true, skip_empty_lines: true });
+const cities = read('cities').map((c) => ({ ...c, lat: +c.lat, lon: +c.lon }));
+const bands = read('bands').map((b) => ({ ...b, verified: b.verified === 'true' }));
+const genres = 'rock punk metal indie postpunk hiphop electronic folk jazz pop'.split(' ');
+const bad = bands.filter((b) => !genres.includes(b.genre) || !cities.some((c) => c.id === b.cityId));
+if (bad.length) throw new Error('Ошибка в записях: ' + bad.map((b) => b.id));
+if (process.argv.includes('--production') && bands.some((b) => !b.verified)) throw new Error('Остались непроверенные записи');
+for (const [n, d] of Object.entries({ cities, bands })) writeFileSync(`src/data/${n}.json`, JSON.stringify(d));
+console.log(`Городов ${cities.length}, групп ${bands.length}`);
