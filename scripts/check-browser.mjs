@@ -32,7 +32,36 @@ try {
       // Keep these checks reproducible without third-party services or an AI key.
       await page.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
       await page.route('**/api/ai-search', (r) => r.fulfill({ json: { mode: 'local' } }));
+      await page.addInitScript(() => {
+        let blockPlayback = true;
+        window.Audio = class {
+          pause() {}
+          removeAttribute() {}
+          load() {}
+          play() {
+            if (blockPlayback) {
+              blockPlayback = false;
+              return Promise.reject(new DOMException('Playback was blocked', 'NotAllowedError'));
+            }
+            this.onplaying?.();
+            return Promise.resolve();
+          }
+        };
+      });
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText: () => Promise.reject(new Error('Clipboard disabled in this test')) },
+        });
+      });
       await page.goto(url);
+      await page.getByRole('button', { name: 'Выбрать радиостанцию' }).click();
+      await page.getByRole('textbox', { name: 'Поиск радиостанции' }).fill('Италия');
+      await page.getByRole('button', { name: /Radio Armisa/ }).click();
+      await page.getByText('Браузер заблокировал звук', { exact: false }).waitFor();
+      await page.getByRole('button', { name: 'Слушать', exact: true }).click();
+      await page.getByText('В эфире', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Стоп', exact: true }).click();
+      await page.getByText('Эфир остановлен', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Быстрые команды' }).waitFor();
       await page.keyboard.press('Control+k');
       await page.getByRole('textbox', { name: 'Поиск команды' }).fill('якутск');
@@ -67,15 +96,45 @@ try {
       await page.getByText('Здесь пока нет групп выбранного жанра.').waitFor();
       await page.getByRole('button', { name: 'План тура', exact: true }).click();
       if (mobile) await page.getByRole('button', { name: 'Развернуть панель' }).click();
-      await page.getByRole('checkbox', { name: 'Калининград', exact: true }).check();
+      const firstStop = page.getByRole('checkbox', { name: 'Калининград', exact: true });
+      await firstStop.check();
+      await page.getByText('Старт в городе Калининград').waitFor();
+      for (let attempt = 0; attempt < 12 && (await firstStop.isChecked()); attempt++) {
+        const box = await canvas.boundingBox();
+        const x = box.x + box.width / 2,
+          y = box.y + box.height / 2;
+        if (mobile) await page.touchscreen.tap(x, y);
+        else await page.mouse.click(x, y);
+        if (await firstStop.isChecked()) await page.waitForTimeout(150);
+      }
+      assert.equal(await firstStop.isChecked(), false);
+      await firstStop.check();
       await page.getByRole('checkbox', { name: 'Якутск', exact: true }).check();
       assert.match(await page.locator('.itinerary h3').innerText(), /5\s?652 км/);
+      await page.getByRole('button', { name: 'Скопировать ссылку на маршрут' }).click();
+      const link = page.getByRole('textbox', { name: 'Ссылка на маршрут' });
+      await link.waitFor();
+      const shared = await link.inputValue();
+      assert.match(shared, /genre=jazz/);
+      // A shared URL must open the same plan in a fresh document.
+      await page.goto(shared);
+      await page.reload();
+      await page.locator('.itinerary h3').waitFor();
+      assert.match(await page.locator('.itinerary h3').innerText(), /5\s?652 км/);
+      assert.equal(
+        await page.getByRole('button', { name: 'Джаз', exact: true }).getAttribute('aria-pressed'),
+        'true'
+      );
+      await page.getByRole('button', { name: 'Очистить маршрут' }).click();
+      await page.locator('.itinerary').waitFor({ state: 'hidden' });
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
         false
       );
       assert.deepEqual(errors, []);
-      console.log(`${width} px: поиск, город, полигон, пустой жанр, маршрут — пройдены`);
+      console.log(
+        `${width} px: поиск, город, полигон, радио, пустой жанр и ссылка на тур — пройдены`
+      );
     } finally {
       await context.close();
     }

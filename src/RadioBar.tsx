@@ -1,21 +1,33 @@
 import Icon from './Icon';
 import type { useRadio } from './useRadio';
-const names = new Intl.DisplayNames(['ru'], { type: 'region' });
-export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio> }) {
+import { stationCountry } from './lib/radio';
+export default function RadioBar({
+  radio,
+  openStations,
+}: {
+  radio: ReturnType<typeof useRadio>;
+  openStations(): void;
+}) {
   const { station } = radio;
-  const country =
-    station && /^[A-Z]{2}$/.test(station.countrycode) ? names.of(station.countrycode) : '';
+  const country = station ? stationCountry(station.countrycode) : '';
   return (
     <footer>
-      <strong className="radio-title">
-        <span className={radio.active ? 'equalizer playing' : 'equalizer'} aria-hidden="true">
+      <button
+        className="radio-title action"
+        type="button"
+        onClick={openStations}
+        aria-haspopup="dialog"
+        aria-label="Выбрать радиостанцию"
+        title="Выбрать радиостанцию"
+      >
+        <span className={radio.playing ? 'equalizer playing' : 'equalizer'} aria-hidden="true">
           <i />
           <i />
           <i />
           <i />
         </span>
-        Мировое радио
-      </strong>
+        <span className="radio-title-text">Мировое радио</span>
+      </button>
       <div className="radio-info" aria-live="polite">
         {station && (
           <b>
@@ -33,7 +45,12 @@ export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio>
         {radio.active ? 'Стоп' : 'Слушать'}
       </button>
       {station && (
-        <button className="action" onClick={radio.next}>
+        <button
+          className="action radio-next"
+          onClick={radio.next}
+          aria-label="Следующая"
+          title="Следующая станция"
+        >
           <Icon name="next" />
           <span>Следующая</span>
         </button>

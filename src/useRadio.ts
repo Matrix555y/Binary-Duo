@@ -1,22 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { loadStations, reserve, type Station } from './lib/radio';
+import { loadStations, normalizeStations, reserve, type Station } from './lib/radio';
+
+const stationStatus = {
+  idle: '',
+  connecting: 'Подключение…',
+  playing: 'В эфире',
+  buffering: 'Буферизация…',
+  blocked: 'Браузер заблокировал звук · нажмите «Слушать»',
+  failed: 'Нет сигнала · попробуйте следующую станцию',
+  stopped: 'Эфир остановлен',
+} as const;
 
 export function useRadio() {
   const [stations, setStations] = useState(reserve);
   const [catalogStatus, setCatalogStatus] = useState('Обновляем список станций…');
   const [station, setStation] = useState<Station>();
-  const [status, setStatus] = useState('');
-  const [active, setActive] = useState(false);
+  const [state, setState] = useState<keyof typeof stationStatus>('idle');
   const release = useRef<() => void>(() => {});
   useEffect(() => {
     const controller = new AbortController();
     loadStations(controller.signal).then((result) => {
       if (controller.signal.aborted) return;
-      if (result.length) setStations(result);
+      if (result.length) setStations(normalizeStations([...result, ...reserve]));
       setCatalogStatus(
-        result.length
-          ? 'Выберите точку на карте или включите эфир'
-          : 'Каталог недоступен · сохранённые станции'
+        result.length ? 'Выберите станцию или точку на карте' : 'Доступны сохранённые станции'
       );
     });
     return () => {
@@ -24,66 +31,73 @@ export function useRadio() {
       release.current();
     };
   }, []);
-  function play(s: Station) {
+
+  function play(chosen: Station) {
     release.current();
-    setStation(s);
-    setStatus('Подключение…');
-    setActive(true);
+    setStation(chosen);
+    setState('connecting');
     const audio = new Audio();
     let closed = false;
+    let last = 0;
     let timer: ReturnType<typeof setTimeout>;
     function cleanup() {
+      if (closed) return;
       closed = true;
       clearTimeout(timer);
-      audio.onplaying =
-        audio.onerror =
-        audio.onwaiting =
-        audio.onstalled =
-        audio.onended =
-        audio.ontimeupdate =
-          null;
+      audio.onplaying = audio.onerror = audio.onwaiting = audio.onended = audio.ontimeupdate = null;
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
     }
-    function failed() {
+    function failed(reason: 'failed' | 'blocked') {
       if (closed) return;
       cleanup();
-      setActive(false);
-      setStatus('Нет сигнала · попробуйте следующую станцию');
+      setState(reason);
     }
     function watchdog() {
       clearTimeout(timer);
-      timer = setTimeout(failed, 9500);
+      timer = setTimeout(() => failed('failed'), 9500);
     }
     release.current = cleanup;
     audio.preload = 'none';
     audio.onplaying = () => {
-      setStatus('В эфире');
+      setState('playing');
       watchdog();
     };
-    let last = -1;
     audio.ontimeupdate = () => {
-      if (audio.currentTime !== last) {
-        last = audio.currentTime;
-        watchdog();
-      }
+      if (audio.currentTime <= last) return;
+      last = audio.currentTime;
+      setState('playing');
+      watchdog();
     };
-    audio.onwaiting = () => setStatus('Буферизация…');
-    audio.onerror = audio.onended = failed;
-    audio.src = s.url_resolved;
+    audio.onwaiting = () => setState((current) => (current === 'playing' ? 'buffering' : current));
+    audio.onerror = audio.onended = () => failed('failed');
+    audio.src = chosen.url_resolved;
     watchdog();
-    audio.play().catch(failed);
+    audio.play().catch((error) => failed(error?.name === 'NotAllowedError' ? 'blocked' : 'failed'));
   }
+
   function stop() {
     release.current();
-    setActive(false);
-    setStatus('Эфир остановлен');
+    setState('stopped');
   }
+
   function next() {
+    if (!stations.length) return;
     const index = stations.findIndex((s) => s.stationuuid === station?.stationuuid);
-    const candidate = stations[(index + 1) % stations.length];
-    if (candidate) play(candidate);
+    play(stations[(index + 1) % stations.length]);
   }
-  return { stations, station, status, active, play, stop, next, catalogStatus };
+
+  const active = state === 'connecting' || state === 'playing' || state === 'buffering';
+  return {
+    stations,
+    station,
+    status: stationStatus[state],
+    active,
+    playing: state === 'playing',
+    play,
+    stop,
+    next,
+    catalogStatus,
+  };
 }

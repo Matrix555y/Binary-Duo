@@ -6,12 +6,14 @@ import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
 import RadioBar from './RadioBar';
+import { stationCountry } from './lib/radio';
 import Icon from './Icon';
 import ControlsDialog, { type DialogMode } from './ControlsDialog';
 import { useStudioPreferences } from './useStudioPreferences';
 import MapHero from './MapHero';
 import logo from './assets/favicon.svg?inline';
 import TourPanel from './TourPanel';
+import { readTourLink } from './lib/tourLink';
 
 const Globe = lazy(() =>
   import('./Globe').catch(() => ({
@@ -28,17 +30,18 @@ const Globe = lazy(() =>
   }))
 );
 export default function App() {
-  const [genre, setGenre] = useState('');
+  const [linked] = useState(() => readTourLink(location.hash));
+  const [genre, setGenre] = useState(linked.genre);
   const [cityId, setCity] = useState('');
   const [region, setRegion] = useState('');
-  const [tourMode, setTourMode] = useState(false);
-  const [cityIds, setCityIds] = useState<string[]>([]);
+  const [tourMode, setTourMode] = useState(linked.ids.length > 0);
+  const [cityIds, setCityIds] = useState(linked.ids);
   const [guide, setGuide] = useState<string[]>([]);
   const [dialog, setDialog] = useState<DialogMode | null>(null);
   const [secret, setSecret] = useState(false);
   const [guideTotal, setGuideTotal] = useState(0);
   const studio = useStudioPreferences();
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(linked.ids.length > 0);
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
@@ -48,6 +51,9 @@ export default function App() {
   const route = useMemo(() => planTour(tourMode ? cityIds : []), [tourMode, cityIds]);
   const catalog = tourMode ? bands : search.results;
 
+  function toggleTourCity(id: string) {
+    setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
+  }
   function selectCity(id: string) {
     if (id) {
       studio.tone();
@@ -138,6 +144,7 @@ export default function App() {
     })),
     { label: 'Запустить экскурсию', action: excursion },
     { label: 'Открыть план тура', action: () => changeMode(true) },
+    { label: 'Выбрать радиостанцию', action: () => setDialog('stations') },
     {
       label: radio.active ? 'Остановить радио' : 'Включить радио',
       action: radio.active ? radio.stop : radio.next,
@@ -180,7 +187,8 @@ export default function App() {
               if (guide.length) setGuide([]);
             }}
             onRegion={selectRegion}
-            onCity={selectCity}
+            onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
+            planning={tourMode}
             onStation={radio.play}
           />
         </Suspense>
@@ -279,9 +287,8 @@ export default function App() {
             ids={cityIds}
             genre={genre}
             route={route}
-            toggle={(id) =>
-              setCityIds((ids) => (ids.includes(id) ? ids.filter((k) => k !== id) : [...ids, id]))
-            }
+            toggle={toggleTourCity}
+            clear={() => setCityIds([])}
           />
         ) : (
           <>
@@ -309,13 +316,22 @@ export default function App() {
           </>
         )}
       </aside>
-      <RadioBar radio={radio} />
+      <RadioBar radio={radio} openStations={() => setDialog('stations')} />
       {dialog && (
         <ControlsDialog
           key={dialog}
           mode={dialog}
           close={() => setDialog(null)}
-          commands={commands}
+          commands={
+            dialog === 'stations'
+              ? radio.stations.map((s) => ({
+                  key: s.stationuuid,
+                  label: s.name.trim(),
+                  hint: stationCountry(s.countrycode),
+                  action: () => radio.play(s),
+                }))
+              : commands
+          }
           egg={() => {
             setSecret(true);
             studio.tone(studio.sound, true);

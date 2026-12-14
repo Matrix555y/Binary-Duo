@@ -9,17 +9,25 @@ export interface Station {
   geo_long: number;
   hls: number;
 }
+const countries = new Intl.DisplayNames(['ru'], { type: 'region' });
+export const stationCountry = (code: string) =>
+  /^[A-Z]{2}$/.test(code) ? countries.of(code) || '' : '';
+
 export function normalizeStations(value: unknown): Station[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
+  const streams = new Set<string>();
   return value.filter((s): s is Station => {
     if (
       !s ||
       typeof s.stationuuid !== 'string' ||
+      !s.stationuuid ||
       seen.has(s.stationuuid) ||
       typeof s.name !== 'string' ||
       !s.name.trim() ||
+      typeof s.url_resolved !== 'string' ||
       !/^https:\/\//i.test(s.url_resolved) ||
+      streams.has(s.url_resolved) ||
       Number(s.hls) !== 0 ||
       /\.m3u8(?:[?#]|$)/i.test(s.url_resolved) ||
       !Number.isFinite(s.geo_lat) ||
@@ -28,7 +36,15 @@ export function normalizeStations(value: unknown): Station[] {
       Math.abs(s.geo_long) > 180
     )
       return false;
+    let url: URL;
+    try {
+      url = new URL(s.url_resolved);
+    } catch {
+      return false;
+    }
+    if (url.protocol !== 'https:' || url.username || url.password) return false;
     seen.add(s.stationuuid);
+    streams.add(s.url_resolved);
     return true;
   });
 }

@@ -1246,3 +1246,52 @@ kbd {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+footer .radio-title {
+  color: var(--accent);
+}
+.command-list button {
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.command-list kbd {
+  white-space: normal;
+  flex: none;
+  max-width: 9rem;
+}
+@media (max-width: 710px) {
+  footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+  .radio-title-text,
+  .radio-next span {
+    display: none;
+  }
+  footer .radio-title,
+  footer .radio-next {
+    min-width: 34px;
+  }
+  .radio-info span {
+    overflow-wrap: anywhere;
+  }
+}
+.tour-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-block: 11px;
+}
+.tour-share span {
+  font-size: 12px;
+  color: var(--accent);
+}
+.tour-share input {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: var(--radius-sm);
+}

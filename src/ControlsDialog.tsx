@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 
-type Command = { label: string; hint?: string; action(): void };
-export type DialogMode = 'commands' | 'help';
+type Command = { label: string; hint?: string; key?: string; action(): void };
+export type DialogMode = 'commands' | 'help' | 'stations';
 
 export default function ControlsDialog({
   mode,
@@ -16,25 +16,32 @@ export default function ControlsDialog({
   egg(): void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
-  const special = /^винил$|^vinyl$/i.test(query.trim());
+  const stationMode = mode === 'stations';
+  const special = mode === 'commands' && /^винил$|^vinyl$/i.test(query.trim());
   const matches = special
     ? [{ label: 'Проиграть секретную дорожку', action: egg }]
     : commands.filter((command) =>
-        command.label.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
+        (command.label + (stationMode ? ' ' + (command.hint || '') : ''))
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())
       );
   useEffect(() => {
     const node = dialog.current!;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     node.showModal();
-    if (mode === 'commands') input.current?.focus();
+    if (mode !== 'help') input.current?.focus();
     return () => {
       node.close();
       previous?.focus();
     };
   }, [mode]);
+  useEffect(() => {
+    if (index > 0) list.current?.children[index]?.scrollIntoView({ block: 'nearest' });
+  }, [index]);
   function execute(command?: Command) {
     if (!command) return;
     close();
@@ -55,19 +62,25 @@ export default function ControlsDialog({
     >
       <div className="dialog-body">
         <div className="dialog-title">
-          <h2 id="dialog-title">{mode === 'commands' ? 'Быстрые команды' : 'Как поймать волну'}</h2>
+          <h2 id="dialog-title">
+            {stationMode
+              ? 'Радиостанции'
+              : mode === 'commands'
+                ? 'Быстрые команды'
+                : 'Как поймать волну'}
+          </h2>
           <button className="action icon-button" onClick={close} aria-label="Закрыть">
             <Icon name="close" />
           </button>
         </div>
-        {mode === 'commands' ? (
+        {mode !== 'help' ? (
           <>
             <label className="command-search">
               <Icon name="search" />
               <input
                 ref={input}
-                placeholder="Город или действие"
-                aria-label="Поиск команды"
+                placeholder={stationMode ? 'Название или страна' : 'Город или действие'}
+                aria-label={stationMode ? 'Поиск радиостанции' : 'Поиск команды'}
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -89,9 +102,9 @@ export default function ControlsDialog({
                 }}
               />
             </label>
-            <ul className="command-list">
+            <ul className="command-list" ref={list}>
               {matches.map((command, i) => (
-                <li key={command.label}>
+                <li key={command.key ?? command.label}>
                   <button data-highlight={i === index} onClick={() => execute(command)}>
                     {command.label}
                     {command.hint && <kbd>{command.hint}</kbd>}
@@ -101,7 +114,9 @@ export default function ControlsDialog({
             </ul>
             {!matches.length && (
               <p className="empty" role="status">
-                Такой команды нет. Попробуйте название города.
+                {stationMode
+                  ? 'Станция не найдена. Попробуйте другую страну или название.'
+                  : 'Такой команды нет. Попробуйте название города.'}
               </p>
             )}
             <p className="dialog-hint">

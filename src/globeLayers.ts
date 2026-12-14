@@ -154,7 +154,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 9, ['sqrt', ['get', 'n']]],
+      'circle-radius': ['*', 9, ['sqrt', ['get', 'size']]],
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -165,7 +165,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 3.3, ['sqrt', ['get', 'n']]],
+      'circle-radius': ['*', 3.3, ['sqrt', ['get', 'size']]],
       'circle-stroke-color': '#f2f7f5',
       'circle-stroke-width': 1.2,
     },

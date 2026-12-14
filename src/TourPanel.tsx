@@ -1,3 +1,4 @@
+import TourShare from './TourShare';
 import Icon from './Icon';
 import { contactHref } from './lib/contact';
 import { bands, cities } from './lib/data';
@@ -5,14 +6,17 @@ import type { Tour } from './lib/tour';
 interface Props {
   ids: string[];
   toggle(id: string): void;
+  clear(): void;
   genre: string;
   route: Tour;
 }
-export default function TourPanel({ ids, toggle, genre, route }: Props) {
+export default function TourPanel({ ids, toggle, genre, route, clear }: Props) {
   return (
     <section className="catalog">
       <h2>План тура</h2>
-      <p>Выберите старт, затем остальные города. Для разогрева укажите жанр наверху.</p>
+      <p>
+        Выберите старт, затем остальные города на карте или в списке. Жанр меняет подбор разогрева.
+      </p>
       <fieldset className="city-picks">
         <legend>Города маршрута</legend>
         {cities.map((c) => (
@@ -22,6 +26,11 @@ export default function TourPanel({ ids, toggle, genre, route }: Props) {
           </label>
         ))}
       </fieldset>
+      {ids.length > 0 && (
+        <button className="action" onClick={clear}>
+          Очистить маршрут
+        </button>
+      )}
       {route.stops.length > 0 && (
         <div className="itinerary" key={route.stops.map((city) => city.id).join('/')}>
           <span className="route-signal" aria-hidden="true">
@@ -37,6 +46,9 @@ export default function TourPanel({ ids, toggle, genre, route }: Props) {
               ? 'После каждой остановки выбран ближайший из оставшихся городов.'
               : 'Добавьте ещё город для расчёта.'}
           </p>
+          {route.legs.length > 0 && (
+            <TourShare key={ids.join(',') + genre} ids={ids} genre={genre} />
+          )}
           <ol>
             {route.stops.map((city, i) => {
               const local = bands.filter(

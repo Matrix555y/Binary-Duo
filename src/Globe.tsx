@@ -11,6 +11,7 @@ import type { Tour } from './lib/tour';
 interface Props {
   route: Tour;
   onInteract(): void;
+  planning: boolean;
   bands: Band[];
   genre: string;
   stations: Station[];
@@ -92,9 +93,10 @@ export default function Globe(p: Props) {
       }
       module.addLayers(m);
       regionIds.current = module.regions.features.map((f) => f.properties!.name);
-      const interactive = ['cities', 'radio', 'regions'];
+      const hitLayers = () =>
+        callbacks.current.planning ? ['cities', 'radio'] : ['cities', 'radio', 'regions'];
       m.on('click', (e) => {
-        const hit = m.queryRenderedFeatures(e.point, { layers: interactive })[0];
+        const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
         if (!hit) return;
         if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
         else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
@@ -119,7 +121,7 @@ export default function Globe(p: Props) {
       m.on('movestart', hideTip);
       m.on('mousemove', (e) => {
         if (e.originalEvent.buttons || !matchMedia('(hover: hover)').matches) return;
-        const hit = m.queryRenderedFeatures(e.point, { layers: interactive })[0];
+        const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
         if (!hit) {
           hideTip();
           return;
@@ -133,9 +135,14 @@ export default function Globe(p: Props) {
           ? m.getFeatureState({ source: 'regions', id: hit.id }).count || 0
           : hit.properties.n;
         tip.textContent =
-          hit.layer.id === 'radio'
-            ? hit.properties.name
-            : hit.properties.name + ' · групп: ' + count;
+          callbacks.current.planning && hit.layer.id === 'cities'
+            ? hit.properties.name +
+              (callbacks.current.route.stops.some((city) => city.id === hit.properties.id)
+                ? ' · убрать из маршрута'
+                : ' · добавить в маршрут')
+            : hit.layer.id === 'radio'
+              ? hit.properties.name
+              : hit.properties.name + ' · групп: ' + count;
         tip.hidden = false;
         tip.style.left =
           Math.max(
@@ -208,19 +215,28 @@ export default function Globe(p: Props) {
     for (const id of regionIds.current) {
       m.setFeatureState({ source: 'regions', id }, { count: counts.get(id) || 0 });
     }
+    const matching = new Map(top.map(({ city, bands }) => [city.id, bands]));
+    const locations = p.planning ? cities : top.map((x) => x.city);
+    const stops = new Set(p.route.stops.map((city) => city.id));
     (m.getSource('cities') as GeoJSONSource).setData(
       collection(
-        top.map((x) =>
-          point([x.city.lon, x.city.lat], {
-            id: x.city.id,
-            name: x.city.name,
-            n: x.bands.length,
-            color: GENRES[mainGenre(x.bands)][1],
-          })
-        )
+        locations.map((city) => {
+          const matches = matching.get(city.id) || [];
+          return point([city.lon, city.lat], {
+            id: city.id,
+            name: city.name,
+            n: matches.length,
+            size: Math.max(1, matches.length),
+            color: stops.has(city.id)
+              ? '#ffad89'
+              : matches.length
+                ? GENRES[mainGenre(matches)][1]
+                : '#cabbea',
+          });
+        })
       )
     );
-  }, [ready, p.bands, p.genre]);
+  }, [ready, p.bands, p.genre, p.planning, p.route]);
   useEffect(() => {
     if (ready)
       (map.current!.getSource('radio') as GeoJSONSource).setData(
