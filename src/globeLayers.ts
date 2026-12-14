@@ -1,12 +1,18 @@
 import type { Map as LibreMap, SymbolLayerSpecification } from 'maplibre-gl';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
+import { unwrapRing } from './lib/antimeridian';
 import countries from 'i18n-iso-countries';
 import ru from 'i18n-iso-countries/langs/ru.json';
 import regionText from './geo/russia-regions.geojson?raw';
 
 countries.registerLocale(ru);
 const land = feature(world as never, world.objects.countries as never) as unknown as GeoJSON.FeatureCollection;
+for(const f of land.features){
+  const g=f.geometry;
+  if(g.type==='MultiPolygon') g.coordinates=g.coordinates.map(p=>p.map(unwrapRing));
+  if(g.type==='Polygon') g.coordinates=g.coordinates.map(unwrapRing);
+}
 export const regions: GeoJSON.FeatureCollection = JSON.parse(regionText);
 import { collection, point } from './mapFeatures';
 const major: Record<string,[string,number,number]> = {
