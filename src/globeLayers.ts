@@ -77,7 +77,7 @@ function labelLayer(
       'text-padding': 4,
     },
     paint: {
-      'text-color': city ? '#ffffff' : '#bdcddb',
+      'text-color': city ? '#ffffff' : '#e0d8f8',
       'text-halo-color': '#172739',
       'text-halo-width': 1,
     },
@@ -85,12 +85,12 @@ function labelLayer(
 }
 export function addLayers(m: LibreMap) {
   m.addSource('land', { type: 'geojson', data: land });
-  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#2f4559' } });
+  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#343052' } });
   m.addLayer({
     id: 'borders',
     type: 'line',
     source: 'land',
-    paint: { 'line-color': '#8298ab', 'line-opacity': 0.55, 'line-width': 0.6 },
+    paint: { 'line-color': '#8172a7', 'line-opacity': 0.55, 'line-width': 0.6 },
   });
   m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
   m.addLayer({
@@ -101,17 +101,17 @@ export function addLayers(m: LibreMap) {
       'fill-color': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
-        '#78969e',
+        '#7c679e',
         [
           'interpolate',
           ['linear'],
           ['coalesce', ['feature-state', 'count'], 0],
           0,
-          '#354d60',
+          '#443760',
           1,
-          '#426d77',
+          '#5a497d',
           8,
-          '#75a5a0',
+          '#917ac7',
         ],
       ],
       'fill-opacity': 0.94,
@@ -121,14 +121,14 @@ export function addLayers(m: LibreMap) {
     id: 'region-lines',
     type: 'line',
     source: 'regions',
-    paint: { 'line-color': '#b8ced8', 'line-opacity': 0.5, 'line-width': 0.65 },
+    paint: { 'line-color': '#b3a5db', 'line-opacity': 0.5, 'line-width': 0.65 },
   });
   m.addLayer({
     id: 'selection',
     type: 'line',
     source: 'regions',
     filter: ['==', 'name', ''],
-    paint: { 'line-color': '#def5da', 'line-width': 2 },
+    paint: { 'line-color': '#e5ff65', 'line-width': 2 },
   });
   for (const id of ['cities', 'radio', 'route'])
     m.addSource(id, { type: 'geojson', data: collection([]) });
@@ -136,14 +136,14 @@ export function addLayers(m: LibreMap) {
     id: 'route',
     type: 'line',
     source: 'route',
-    paint: { 'line-color': '#ffd39a', 'line-width': 2.5, 'line-opacity': 0.95 },
+    paint: { 'line-color': '#ffad89', 'line-width': 2.5, 'line-opacity': 0.95 },
   });
   m.addLayer({
     id: 'radio',
     type: 'circle',
     source: 'radio',
     paint: {
-      'circle-color': '#a2edb5',
+      'circle-color': '#e5ff65',
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 1.4, 6, 5],
       'circle-opacity': 0.9,
     },

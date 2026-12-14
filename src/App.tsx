@@ -6,6 +6,9 @@ import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
 import RadioBar from './RadioBar';
+import Icon from './Icon';
+import MapHero from './MapHero';
+import logo from './assets/favicon.svg?inline';
 import TourPanel from './TourPanel';
 
 const Globe = lazy(() =>
@@ -88,6 +91,7 @@ export default function App() {
   }, [guide]);
   return (
     <>
+      <MapHero focused={!!(cityId || region || route.stops.length)} onGuide={excursion} guiding={!!guide.length} canGuide={!!guide.length || !!byCity(search.results, genre).length}>
       <Suspense
         fallback={
           <div className="map-stage">
@@ -110,17 +114,23 @@ export default function App() {
           onStation={radio.play}
         />
       </Suspense>
+      </MapHero>
       <header>
         <div className="masthead">
-          <h1>Музыкальная карта</h1>
-          <button
-            className="guide"
-            disabled={!guide.length && !byCity(search.results, genre).length}
-            aria-pressed={!!guide.length}
-            onClick={excursion}
-          >
-            {guide.length ? '■ Остановить' : '▷ Экскурсия'}
-          </button>
+          <a className="brand" href="#" onClick={(event) => {
+            event.preventDefault();
+            chooseGenre('');
+            selectCity('');
+            search.submit('');
+          }} aria-label="Звукорбита — обзор">
+            <img src={logo} width="36" height="36" alt="" />
+            <strong>Звукорбита<span>.</span></strong>
+          </a>
+          <div className="toolbar">
+            <button type="button" className="action" onClick={()=>{changeMode(false);requestAnimationFrame(()=>panel.current?.querySelector('input')?.focus());}}>
+              <Icon name="search"/><span>Поиск</span>
+            </button>
+          </div>
         </div>
         <nav aria-label="Фильтр по жанру">
           <button aria-pressed={!genre} onClick={() => chooseGenre('')}>
@@ -138,7 +148,7 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <aside ref={panel} className={expanded ? 'expanded' : ''}>
+      <aside aria-label="Каталог и план тура" ref={panel} className={expanded ? 'expanded' : ''}>
         <button
           className="sheet-toggle"
           aria-label={expanded ? 'Свернуть панель' : 'Развернуть панель'}
@@ -149,10 +159,10 @@ export default function App() {
         </button>
         <div className="modes" aria-label="Режим каталога">
           <button aria-pressed={!tourMode} onClick={() => changeMode(false)}>
-            Каталог
+            <Icon name="record"/> Каталог
           </button>
           <button aria-pressed={tourMode} onClick={() => changeMode(true)}>
-            План тура
+            <Icon name="route"/> План тура
           </button>
         </div>
         {tourMode ? (

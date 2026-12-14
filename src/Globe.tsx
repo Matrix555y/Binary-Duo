@@ -3,6 +3,7 @@ import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-g
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
+import Icon from './Icon';
 import { collection, point } from './mapFeatures';
 
 import type { Tour } from './lib/tour';
@@ -21,7 +22,7 @@ interface Props {
 }
 const home: [number, number] = [77, 53];
 const homeZoom = (el: HTMLElement) =>
-  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.82) / 210);
+  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.92) / 210);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
@@ -51,12 +52,12 @@ export default function Globe(p: Props) {
           version: 8,
           projection: { type: 'globe' },
           sky: {
-            'sky-color': '#101d2e',
-            'horizon-color': '#56839b',
+            'sky-color': '#211643',
+            'horizon-color': '#9476ef',
             'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 4, 0],
           },
           sources: {},
-          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#162b40' } }],
+          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#181633' } }],
         },
       });
     } catch {
@@ -135,8 +136,8 @@ export default function Globe(p: Props) {
             : hit.properties.name + ' · групп: ' + count;
         tip.hidden = false;
         tip.style.left =
-          Math.max(4, Math.min(e.point.x + 12, container.clientWidth - tip.offsetWidth - 5)) + 'px';
-        tip.style.top = Math.max(4, e.point.y - tip.offsetHeight - 9) + 'px';
+          Math.max(4, Math.min(e.point.x + container.offsetLeft + 12, container.clientWidth - tip.offsetWidth - 5)) + 'px';
+        tip.style.top = Math.max(4, e.point.y + container.offsetTop - tip.offsetHeight - 9) + 'px';
       });
       setReady(true);
     });
@@ -269,7 +270,7 @@ export default function Globe(p: Props) {
     <section className="map-stage" aria-label="Музыкальный глобус">
       <div ref={el} className="globe" />
       <div ref={tooltip} className="map-tooltip" hidden />
-      {!ready && !failed && <span className="map-notice">Загружаем географию…</span>}
+      {!ready && !failed && <div className="map-notice loading" role="status">Загружаем географию…</div>}
       {failed ? (
         <p className="map-notice">
           3D-карта недоступна на этом устройстве. Группу можно выбрать в списке городов.
@@ -282,7 +283,7 @@ export default function Globe(p: Props) {
           </div>
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">
-              ⌂
+              <Icon name="home"/>
             </button>
             <button
               onClick={() => {
@@ -292,7 +293,7 @@ export default function Globe(p: Props) {
               }}
               aria-label="Приблизить"
             >
-              +
+              <Icon name="plus"/>
             </button>
             <button
               onClick={() => {
@@ -302,7 +303,7 @@ export default function Globe(p: Props) {
               }}
               aria-label="Отдалить"
             >
-              −
+              <Icon name="minus"/>
             </button>
             <button
               onClick={() => {
@@ -312,7 +313,7 @@ export default function Globe(p: Props) {
               aria-label={spin ? 'Остановить вращение' : 'Вращать глобус'}
               title={spin ? 'Остановить вращение' : 'Вращать глобус'}
             >
-              {spin ? 'Ⅱ' : '↻'}
+              <Icon name={spin ? 'pause' : 'spin'} />
             </button>
           </div>
         </>

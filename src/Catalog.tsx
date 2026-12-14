@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import BandCard from './BandCard';
 import { bands, byCity, cities, type Band } from './lib/data';
 
@@ -37,7 +38,8 @@ export default function Catalog({
             </button>
           )}
           {!groups.length && (
-            <p>
+            <p className="empty">
+              <Icon name="orbit" /> <br />
               {genre
                 ? 'Здесь пока нет групп выбранного жанра.'
                 : 'В этой части карты пока нет записей по вашему выбору.'}
@@ -63,7 +65,7 @@ export default function Catalog({
           <p className="summary">
             Городов · {ranking.length} <span>Групп · {count}</span>
           </p>
-          {!ranking.length && <p>Совпадений пока нет. Измените жанр или запрос.</p>}
+          {!ranking.length && <p className="empty"><Icon name="search"/><br/>Совпадений пока нет. Измените жанр или запрос.</p>}
           {ranking.map((x) => (
             <button className="row" key={x.city.id} onClick={() => selectCity(x.city.id)}>
               {x.city.name}

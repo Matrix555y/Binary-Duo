@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import type { useRadio } from './useRadio';
 const names = new Intl.DisplayNames(['ru'], { type: 'region' });
 export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio> }) {
@@ -7,7 +8,7 @@ export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio>
   return (
     <footer>
       <strong className="radio-title">
-        <i />
+        <span className={radio.active?'equalizer playing':'equalizer'} aria-hidden="true"><i/><i/><i/><i/></span>
         Мировое радио
       </strong>
       <div className="radio-info" aria-live="polite">
@@ -20,14 +21,15 @@ export default function RadioBar({ radio }: { radio: ReturnType<typeof useRadio>
         <span>{station ? radio.status : radio.catalogStatus}</span>
       </div>
       <button
-        className="action"
+        className="primary"
         onClick={radio.active ? radio.stop : () => (station ? radio.play(station) : radio.next())}
       >
+        <Icon name={radio.active ? 'stop' : 'play'} />
         {radio.active ? 'Стоп' : 'Слушать'}
       </button>
       {station && (
         <button className="action" onClick={radio.next}>
-          Следующая
+          <Icon name="next"/><span>Следующая</span>
         </button>
       )}
     </footer>
