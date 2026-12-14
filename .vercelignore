@@ -1,0 +1,7 @@
+.git
+.env*
+node_modules
+dist
+preview
+AGENTS.md
+HANDOFF.md
