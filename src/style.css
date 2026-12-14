@@ -312,26 +312,28 @@ nav button[aria-pressed='true'] {
   color: #e6ddf7;
   font-size: 14px;
 }
-.hero .guide {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 23px;
   pointer-events: auto;
+  width: fit-content;
+}
+.hero .guide,
+.hero .guide-skip {
   min-height: 44px;
   padding-inline: 16px;
+}
+.hero .guide-skip,
+.hero .guide-panel .action {
+  color: #f9f6ff;
+  background: #211a35;
+  border-color: #675686;
 }
 .hero .guide svg {
   width: 17px;
   height: 17px;
-}
-.hero-focused .hero-copy {
-  top: 24px;
-  transform: none;
-}
-.hero-focused .hero-copy h1,
-.hero-focused .hero-description {
-  display: none;
-}
-.hero-focused .hero-copy .guide {
-  margin-top: 10px;
 }
 .map-stage {
   position: absolute;
@@ -342,6 +344,9 @@ nav button[aria-pressed='true'] {
   position: absolute !important;
   inset: 0 0 0 23%;
   cursor: grab;
+}
+.hero-focused .globe {
+  left: 0;
 }
 .map-tooltip {
   position: absolute;
@@ -797,14 +802,13 @@ footer {
   .hero-description {
     display: none;
   }
+  .hero-actions {
+    margin-top: 6px;
+  }
   .hero .guide,
-  .hero-focused .hero-copy .guide {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
-    min-height: 30px;
-    padding: 5px 8px;
+  .hero .guide-skip {
+    min-height: 34px;
+    padding: 5px 10px;
     font-size: 11px;
   }
   .hero .guide svg {
@@ -816,7 +820,7 @@ footer {
     white-space: nowrap;
   }
   .globe {
-    inset: 55px 0 20px;
+    inset: 93px 0 20px;
   }
   .hero-focused .globe {
     inset: 12px 0 0;
@@ -1045,11 +1049,28 @@ kbd {
   opacity: 0.5;
   transition: opacity 0.35s;
 }
+.guide-panel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px;
+  max-width: calc(100% - 28px);
+  border: 1px solid #675686;
+  border-radius: var(--radius-md);
+  background: #161228ed;
+}
+.guide-panel .action svg {
+  width: 14px;
+  height: 14px;
+}
 .guide-progress {
-  width: 128px;
+  min-width: 90px;
   display: grid;
-  gap: 3px;
-  margin-top: 9px;
+  gap: 4px;
+  padding-inline: 4px;
   font: 10px var(--mono);
   color: #e4d7ff;
 }
@@ -1129,11 +1150,17 @@ kbd {
   footer .actions {
     gap: 4px;
   }
-  .guide-progress {
-    position: absolute;
-    right: 0;
-    top: 24px;
-    width: 95px;
+  .guide-panel {
+    top: 6px;
+    left: 6px;
+    max-width: calc(100% - 12px);
+  }
+  .hero:has(.guide-panel) .globe {
+    top: 54px;
+  }
+  .guide-panel .action {
+    min-height: 34px;
+    padding: 5px 8px;
   }
 }
 .band-card {

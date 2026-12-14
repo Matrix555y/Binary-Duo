@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Catalog from './Catalog';
 import { bands, byCity, cities, GENRES } from './lib/data';
 import { planTour } from './lib/tour';
@@ -37,6 +37,13 @@ export default function App() {
   const [tourMode, setTourMode] = useState(linked.ids.length > 0);
   const [cityIds, setCityIds] = useState(linked.ids);
   const [guide, setGuide] = useState<string[]>([]);
+  const [introDismissed, setIntroDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('orbit-intro-dismissed') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [dialog, setDialog] = useState<DialogMode | null>(null);
   const [secret, setSecret] = useState(false);
   const [guideTotal, setGuideTotal] = useState(0);
@@ -83,34 +90,42 @@ export default function App() {
     setRegion('');
     setTourMode(tour);
   }
-  function excursion() {
-    if (guide.length) {
-      setGuide([]);
-      return;
+  function dismissIntro() {
+    setIntroDismissed(true);
+    try {
+      sessionStorage.setItem('orbit-intro-dismissed', 'true');
+    } catch {
+      /* The preference still applies while the page is open. */
     }
+  }
+  function startExcursion() {
     const stops = byCity(search.results, genre).map((x) => x.city.id);
     // Две опорные точки демо открывают экскурсию, если подходят под фильтр.
     const order = [...new Set(['kaliningrad', 'yakutsk', ...stops])].filter((id) =>
       stops.includes(id)
     );
     if (!order.length) return;
+    dismissIntro();
     setTourMode(false);
     setRegion('');
     setCity(order[0]);
     setGuideTotal(order.length);
     setGuide(order);
   }
+  const advanceExcursion = useCallback(() => {
+    const rest = guide.slice(1);
+    if (rest.length) setCity(rest[0]);
+    setGuide(rest);
+  }, [guide]);
+
   useEffect(() => {
     if (!guide.length) return;
-    const timer = setTimeout(() => {
-      const rest = guide.slice(1);
-      if (rest.length) setCity(rest[0]);
-      setGuide(rest);
-    }, 5000);
+    const timer = setTimeout(advanceExcursion, 5000);
     return () => clearTimeout(timer);
-  }, [guide]);
+  }, [guide.length, advanceExcursion]);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !dialog && guide.length) setGuide([]);
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         if (!event.repeat) setDialog((current) => (current === 'commands' ? null : 'commands'));
@@ -126,7 +141,7 @@ export default function App() {
     }
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
-  }, []);
+  }, [dialog, guide.length]);
   useEffect(() => {
     if (!secret) return;
     const timer = setTimeout(() => setSecret(false), 3500);
@@ -142,7 +157,7 @@ export default function App() {
         selectCity(city.id);
       },
     })),
-    { label: 'Запустить экскурсию', action: excursion },
+    { label: 'Запустить экскурсию', action: startExcursion },
     { label: 'Открыть план тура', action: () => changeMode(true) },
     { label: 'Выбрать радиостанцию', action: () => setDialog('stations') },
     {
@@ -158,10 +173,12 @@ export default function App() {
   return (
     <>
       <MapHero
-        focused={!!(cityId || region || route.stops.length)}
-        onGuide={excursion}
-        guiding={!!guide.length}
-        canGuide={!!guide.length || !!byCity(search.results, genre).length}
+        showIntro={!introDismissed && !cityId && !region && !tourMode}
+        onGuide={startExcursion}
+        onSkip={dismissIntro}
+        onAdvance={advanceExcursion}
+        onExit={() => setGuide([])}
+        canGuide={!!byCity(search.results, genre).length}
         guideProgress={
           guide.length ? { current: guideTotal - guide.length + 1, total: guideTotal } : undefined
         }

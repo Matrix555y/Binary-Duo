@@ -54,6 +54,25 @@ try {
         });
       });
       await page.goto(url);
+      await page.getByRole('button', { name: 'Пропустить', exact: true }).click();
+      await page.locator('.hero-copy').waitFor({ state: 'detached' });
+      await page.reload();
+      await page.getByRole('button', { name: 'Быстрые команды' }).click();
+      assert.equal(await page.locator('.hero-copy').count(), 0);
+      await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
+      await page.getByText('Остановка 1 / 8').waitFor();
+      await page.getByRole('button', { name: 'Далее', exact: true }).click();
+      await page.getByRole('heading', { name: 'Якутск', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Выйти', exact: true }).click();
+      await page.locator('.guide-panel').waitFor({ state: 'detached' });
+      await page.getByRole('button', { name: 'Фолк', exact: true }).click();
+      await page.getByRole('button', { name: 'Быстрые команды' }).click();
+      await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
+      await page.getByText('Остановка 1 / 1').waitFor();
+      await page.locator('.guide-panel').waitFor({ state: 'detached', timeout: 8000 });
+      assert.equal(await page.locator('.hero-copy').count(), 0);
+      await page.getByRole('heading', { name: 'Казань', exact: true }).waitFor();
+      await page.getByRole('link', { name: 'Звукорбита — обзор' }).click();
       await page.getByRole('button', { name: 'Выбрать радиостанцию' }).click();
       await page.getByRole('textbox', { name: 'Поиск радиостанции' }).fill('Италия');
       await page.getByRole('button', { name: /Radio Armisa/ }).click();
@@ -133,7 +152,7 @@ try {
       );
       assert.deepEqual(errors, []);
       console.log(
-        `${width} px: поиск, город, полигон, радио, пустой жанр и ссылка на тур — пройдены`
+        `${width} px: поиск, город, полигон, радио, экскурсия и ссылка на тур — пройдены`
       );
     } finally {
       await context.close();
