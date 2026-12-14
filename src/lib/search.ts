@@ -1,55 +1,86 @@
 import { bands, cities, GENRES } from './data';
-const clean = (s: string) =>
-  s
+
+function normalize(text: string) {
+  return text
     .toLowerCase()
+    .normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
+    .normalize('NFC')
     .replaceAll('ё', 'е')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
+}
+
 const cityStems: Record<string, string[]> = {
-  moscow: ['москв'],
-  spb: ['петербург', 'питер'],
-  kaliningrad: ['калининград'],
-  yakutsk: ['якут'],
-  kazan: ['казан', 'татарстан'],
-  ekb: ['екатеринбург', 'урал'],
-  novosibirsk: ['новосибирск', 'сибир'],
-  vladivostok: ['владивосток', 'примор'],
+  moscow: ['москв', 'moscow'],
+  spb: ['петербург', 'питер', 'спб', 'spb', 'petersburg'],
+  kaliningrad: ['калининград', 'kaliningrad'],
+  yakutsk: ['якут', 'yakut'],
+  kazan: ['казан', 'татарстан', 'kazan'],
+  ekb: ['екатеринбург', 'екб', 'урал', 'yekaterinburg'],
+  novosibirsk: ['новосибирск', 'сибир', 'novosibirsk'],
+  vladivostok: ['владивосток', 'примор', 'vladivostok'],
+};
+const aliases: Record<string, string> = {
+  'пост панк': 'постпанк',
+  'post punk': 'postpunk',
+  'хип хоп': 'хипхоп',
+  'hip hop': 'hiphop',
+  рэп: 'hiphop',
+  металл: 'метал',
+  'инди рок': 'indie',
+  'indie rock': 'indie',
+  'санкт петербург': 'петербург',
+  'saint petersburg': 'petersburg',
+  'st petersburg': 'petersburg',
 };
 const ignore = new Set(
   'из в на с и мне найди покажи хочу послушать группы группу музыка музыку музыканты'.split(' ')
 );
+const genreTerms = new Map(
+  Object.entries(GENRES).flatMap(([key, [name]]) => [
+    [key, key],
+    [normalize(name).replaceAll(' ', ''), key],
+  ])
+);
+const catalog = bands.map((band) => ({
+  band,
+  name: normalize(band.name),
+  words: normalize(
+    [band.name, band.description, band.cityId, ...band.subgenres, GENRES[band.genre][0]].join(' ')
+  ),
+}));
+
 export function keywordSearch(query: string) {
-  const normalized = clean(query);
-  if (!normalized) return bands;
-  const tokens = normalized.split(' ').filter((t) => !ignore.has(t));
-  const places = cities.filter(
-    (c) =>
-      cityStems[c.id]?.some((stem) => tokens.some((t) => t.includes(stem))) ||
-      normalized.includes(clean(c.name))
+  let phrase = ' ' + normalize(query) + ' ';
+  if (!phrase.trim()) return bands;
+  for (const [alias, canonical] of Object.entries(aliases)) {
+    phrase = phrase.replaceAll(' ' + alias + ' ', ' ' + canonical + ' ');
+  }
+  // Дефис в названии Санкт-Петербурга и падежные окончания после него.
+  phrase = phrase.replace(/ санкт (?=петербург)/g, ' ');
+  const tokens = phrase
+    .trim()
+    .split(' ')
+    .filter((token) => !ignore.has(token));
+  const places = cities.filter((city) =>
+    tokens.some((token) => cityStems[city.id].some((stem) => token.startsWith(stem)))
   );
-  const genreKeys = Object.entries(GENRES)
-    .filter(([key, [name]]) => tokens.includes(clean(name)) || tokens.includes(key))
-    .map(([key]) => key);
-  const genreWords = new Set(
-    Object.entries(GENRES).flatMap(([key, [name]]) => [key, ...clean(name).split(' ')])
-  );
+  const genres = tokens.map((token) => genreTerms.get(token)).filter(Boolean);
   const rest = tokens.filter(
-    (t) =>
-      !genreWords.has(t) &&
-      !places.some(
-        (c) =>
-          clean(c.name).split(' ').includes(t) || cityStems[c.id].some((stem) => t.includes(stem))
-      )
+    (token) =>
+      !genreTerms.has(token) &&
+      !places.some((city) => cityStems[city.id].some((stem) => token.startsWith(stem)))
   );
-  return bands.filter((b) => {
-    if (places.length && !places.some((c) => c.id === b.cityId)) return false;
-    if (genreKeys.length && !genreKeys.includes(b.genre)) return false;
-    const fields = clean(
-      [b.name, b.description, b.cityId, ...b.subgenres, GENRES[b.genre][0]].join(' ')
-    );
-    return rest.every(
-      (t) =>
-        fields.includes(t) || (t.startsWith('мрачн') && /dark|coldwave|black metal/.test(fields))
-    );
-  });
+  const named = catalog.find((entry) => entry.name === normalize(query));
+  if (named) return [named.band];
+  return catalog
+    .filter(({ band, words }) => {
+      if (places.length && !places.some((city) => city.id === band.cityId)) return false;
+      if (genres.length && !genres.includes(band.genre)) return false;
+      return rest.every((token) =>
+        token.startsWith('мрачн') ? /dark|coldwave|black metal/.test(words) : words.includes(token)
+      );
+    })
+    .map(({ band }) => band);
 }

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 interface Props {
   submit(query: string): void;
   active: string;
-  status: string;
 }
-export default function SearchBox({ submit, active, status }: Props) {
+export default function SearchBox({ submit, active }: Props) {
   const [text, setText] = useState(active);
+  useEffect(() => setText(active), [active]);
   return (
     <form
       className="search"
@@ -18,6 +18,8 @@ export default function SearchBox({ submit, active, status }: Props) {
       <div>
         <input
           aria-label="Поиск групп"
+          type="search"
+          enterKeyHint="search"
           placeholder="Группа, жанр или город"
           maxLength={200}
           value={text}
@@ -29,7 +31,7 @@ export default function SearchBox({ submit, active, status }: Props) {
       </div>
       {active && (
         <div className="search-status">
-          <span role="status">{status}</span>
+          <span>Запрос: {active}</span>
           <button
             type="button"
             onClick={() => {

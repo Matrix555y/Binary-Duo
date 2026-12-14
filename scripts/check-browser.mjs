@@ -46,7 +46,7 @@ try {
       await page.getByRole('heading', { name: 'Как поймать волну' }).waitFor();
       await page.keyboard.press('Escape');
       await page.getByRole('dialog').waitFor({ state: 'hidden' });
-      await page.getByRole('textbox', { name: 'Поиск групп' }).fill('постпанк из Калининграда');
+      await page.getByRole('searchbox', { name: 'Поиск групп' }).fill('постпанк из Калининграда');
       await page.getByRole('button', { name: 'Найти группы' }).click();
       await page.getByRole('button', { name: /^Калининград/ }).click();
       await page.getByRole('heading', { name: 'Gibel Sada' }).waitFor();

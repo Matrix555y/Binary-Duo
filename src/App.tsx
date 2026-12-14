@@ -49,7 +49,10 @@ export default function App() {
   const catalog = tourMode ? bands : search.results;
 
   function selectCity(id: string) {
-    if (id) studio.tone();
+    if (id) {
+      studio.tone();
+      search.cancelRefinement();
+    }
     setGuide([]);
     setCity(id);
     setRegion('');
@@ -57,6 +60,7 @@ export default function App() {
   }
   function selectRegion(name: string) {
     studio.tone();
+    search.cancelRefinement();
     setGuide([]);
     setRegion(name);
     setCity('');
@@ -159,7 +163,9 @@ export default function App() {
         <Suspense
           fallback={
             <div className="map-stage">
-              <p className="map-notice loading" role="status">Загружаем глобус…</p>
+              <p className="map-notice loading" role="status">
+                Загружаем глобус…
+              </p>
             </div>
           }
         >
@@ -282,7 +288,6 @@ export default function App() {
             {!cityId && !region && (
               <SearchBox
                 active={search.query}
-                status={search.status}
                 submit={(q) => {
                   selectCity('');
                   search.submit(q);
@@ -291,6 +296,9 @@ export default function App() {
             )}
             <Catalog
               catalog={catalog}
+              query={search.query}
+              clearGenre={() => chooseGenre('')}
+              clearQuery={() => search.submit('')}
               genre={genre}
               cityId={cityId}
               region={region}

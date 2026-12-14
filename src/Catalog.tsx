@@ -7,6 +7,9 @@ interface Props {
   cityId: string;
   region: string;
   catalog?: Band[];
+  query: string;
+  clearGenre(): void;
+  clearQuery(): void;
   selectCity(id: string): void;
   selectRegion(name: string): void;
   clear(): void;
@@ -16,6 +19,9 @@ export default function Catalog({
   cityId,
   region,
   catalog = bands,
+  query,
+  clearGenre,
+  clearQuery,
   selectCity,
   selectRegion,
   clear,
@@ -24,6 +30,21 @@ export default function Catalog({
   const ranking = byCity(catalog, genre);
   const groups = ranking.filter((x) => (city ? x.city.id === cityId : x.city.region === region));
   const count = ranking.reduce((sum, x) => sum + x.bands.length, 0);
+  const reset =
+    genre || query ? (
+      <div className="filter-recovery">
+        {genre && (
+          <button className="action" onClick={clearGenre}>
+            Показать все жанры
+          </button>
+        )}
+        {query && (
+          <button className="action" onClick={clearQuery}>
+            Очистить запрос
+          </button>
+        )}
+      </div>
+    ) : null;
   return (
     <section className="catalog" key={cityId || region || 'all'}>
       {city || region ? (
@@ -38,12 +59,13 @@ export default function Catalog({
             </button>
           )}
           {!groups.length && (
-            <p className="empty">
+            <div className="empty">
               <Icon name="orbit" /> <br />
               {genre
                 ? 'Здесь пока нет групп выбранного жанра.'
                 : 'В этой части карты пока нет записей по вашему выбору.'}
-            </p>
+              {reset}
+            </div>
           )}
           {groups.map((x) => (
             <section key={x.city.id}>
@@ -61,8 +83,8 @@ export default function Catalog({
         </>
       ) : (
         <>
-          <h2>Где играют</h2>
-          <p className="summary">
+          <h2>{query ? 'Результаты поиска' : 'Где играют'}</h2>
+          <p className="summary" role="status">
             <span>
               Городов · <b key={ranking.length}>{ranking.length}</b>
             </span>
@@ -71,23 +93,27 @@ export default function Catalog({
             </span>
           </p>
           {!ranking.length && (
-            <p className="empty">
+            <div className="empty">
               <Icon name="search" />
               <br />
               Совпадений пока нет. Измените жанр или запрос.
-            </p>
+              {reset}
+            </div>
           )}
           {ranking.map((x) => (
-            <button className="row" key={x.city.id} onClick={() => selectCity(x.city.id)}>
-              {x.city.name}
-              <span className="rank">
-                <i
-                  aria-hidden="true"
-                  style={{ width: (x.bands.length / ranking[0].bands.length) * 48 + 'px' }}
-                />
-                <b>{x.bands.length}</b>
-              </span>
-            </button>
+            <div className="city-result" key={x.city.id}>
+              <button className="row" onClick={() => selectCity(x.city.id)}>
+                {x.city.name}
+                <span className="rank">
+                  <i
+                    aria-hidden="true"
+                    style={{ width: (x.bands.length / ranking[0].bands.length) * 48 + 'px' }}
+                  />
+                  <b>{x.bands.length}</b>
+                </span>
+              </button>
+              {query && <p className="city-matches">{x.bands.map((b) => b.name).join(' · ')}</p>}
+            </div>
           ))}
         </>
       )}

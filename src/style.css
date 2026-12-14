@@ -1232,3 +1232,17 @@ kbd {
   color: var(--accent);
   animation: reveal 0.36s var(--ease) both;
 }
+.filter-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.city-matches {
+  padding: 2px 9px 5px;
+  font-size: 12px;
+}
+.search-status span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

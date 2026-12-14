@@ -4,7 +4,6 @@ import { keywordSearch } from './lib/search';
 export function useSearch() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState(bands);
-  const [status, setStatus] = useState('');
   const current = useRef<AbortController>();
   useEffect(() => () => current.current?.abort(), []);
   async function submit(value: string) {
@@ -14,7 +13,6 @@ export function useSearch() {
     setQuery(value);
     const local = keywordSearch(value);
     setResults(local);
-    setStatus(`Локальный поиск · ${local.length}`);
     if (!value || location.protocol === 'file:' || !navigator.onLine) return;
     try {
       const r = await fetch('/api/ai-search', {
@@ -27,11 +25,10 @@ export function useSearch() {
       const data = await r.json();
       if (controller.signal.aborted || data.mode !== 'ai' || !Array.isArray(data.ids)) return;
       const found = bands.filter((b) => data.ids.includes(b.id));
-      setResults(found);
-      setStatus(`Подбор по запросу · ${found.length}`);
+      if (found.length) setResults(found);
     } catch {
       /* Результат локального поиска уже показан. */
     }
   }
-  return { query, results, status, submit };
+  return { query, results, submit, cancelRefinement: () => current.current?.abort() };
 }
