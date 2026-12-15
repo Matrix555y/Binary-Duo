@@ -12,6 +12,11 @@ function normalize(text: string) {
 }
 
 const cityStems: Record<string, string[]> = {
+  ...Object.fromEntries(
+    cities.map((city) => [city.id, [city.id, normalize(city.name).replace(/[аяь]$/, '')]])
+  ),
+  nizhny: ['нижн', 'новгород', 'nizhny'],
+  rostov: ['ростов', 'rostov'],
   moscow: ['москв', 'moscow'],
   spb: ['петербург', 'питер', 'спб', 'spb', 'petersburg'],
   kaliningrad: ['калининград', 'kaliningrad'],
@@ -22,6 +27,8 @@ const cityStems: Record<string, string[]> = {
   vladivostok: ['владивосток', 'примор', 'vladivostok'],
 };
 const aliases: Record<string, string> = {
+  'нижний новгород': 'новгород',
+  'ростов на дону': 'ростов',
   'пост панк': 'постпанк',
   'post punk': 'postpunk',
   'хип хоп': 'хипхоп',
@@ -35,7 +42,9 @@ const aliases: Record<string, string> = {
   'st petersburg': 'petersburg',
 };
 const ignore = new Set(
-  'из в на с и мне найди покажи хочу послушать группы группу музыка музыку музыканты'.split(' ')
+  'из в на с и дону мне найди покажи хочу послушать группы группу музыка музыку музыканты'.split(
+    ' '
+  )
 );
 const genreTerms = new Map(
   Object.entries(GENRES).flatMap(([key, [name]]) => [

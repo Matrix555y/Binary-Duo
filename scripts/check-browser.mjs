@@ -66,12 +66,14 @@ try {
       await page.getByRole('button', { name: 'Быстрые команды' }).click();
       assert.equal(await page.locator('.hero-copy').count(), 0);
       await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
-      await page.getByText('Остановка 1 / 8').waitFor();
+      await page.getByText('Остановка 1 / 27').waitFor();
       await page.getByRole('button', { name: 'Далее', exact: true }).click();
       await page.getByRole('heading', { name: 'Якутск', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Выйти', exact: true }).click();
       await page.locator('.guide-panel').waitFor({ state: 'detached' });
-      await page.getByRole('button', { name: 'Фолк', exact: true }).click();
+      await page.getByRole('button', { name: 'Все города', exact: true }).click();
+      await page.getByRole('searchbox', { name: 'Поиск групп' }).fill('Juna');
+      await page.getByRole('button', { name: 'Найти группы' }).click();
       await page.getByRole('button', { name: 'Быстрые команды' }).click();
       await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
       await page.getByText('Остановка 1 / 1').waitFor();

@@ -49,6 +49,8 @@ npm run test:browser
 
 ## Каталог и география
 
+Проверить покрытие и ссылки можно командой `node scripts/data-report.mjs`. Результаты ошибок HTTP находятся в `data/BROKEN.md`. Координаты новых городов приведены в `data/CITIES.md`.
+
 Источник каждой группы, ссылки на релиз и способы связи находятся в `data/bands.csv`. После изменений выполните `npm run data:build`. Участник команды выставляет `verified=true` после ручной проверки источников. Выпуск проверяет `npm run data:build -- --production`.
 
 География стран взята из world-atlas. Слой `src/geo/russia-regions.geojson` содержит 83 именованных объекта Natural Earth Admin 1 с кодами RU. Общие границы соседних областей сохранены при упрощении геометрии. [Геоданные Natural Earth](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson) · [Условия использования](https://www.naturalearthdata.com/about/terms-of-use/)
