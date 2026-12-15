@@ -262,6 +262,21 @@ try {
       const draft = new URL(await form.locator('a').getAttribute('href'));
       assert.equal(draft.pathname, '/Matrix555y/Binary-Duo/issues/new');
       assert.match(draft.searchParams.get('body'), /"false"/);
+      await page.goto(url);
+      await page.getByRole('button', { name: 'Навигатор', exact: true }).click();
+      const chatInput = page.getByLabel('Запрос навигатору');
+      const reply = page.locator('.chat-turn[aria-live] p:not(.loading)');
+      for (const [text, expected] of [
+        ['Постпанк из Калининграда', 'Gibel Sada'],
+        ['Сравни их', 'blind seagull'],
+        ['Сделай мне промпт про рок', 'только со Звукорбитой'],
+        ['Расскажи про вторую', 'blind seagull'],
+      ]) {
+        await chatInput.fill(text);
+        await chatInput.press('Enter');
+        await reply.filter({ hasText: expected }).waitFor();
+      }
+      assert.equal(await page.locator('.chat-turn').count(), 4);
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

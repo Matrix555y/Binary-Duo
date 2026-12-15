@@ -12,7 +12,10 @@ const catalog = bands.map((b) => ({
 }));
 const known = new Set(catalog.map((b) => b.id));
 
-export async function search(query) {
+import { musicQuery } from './_music.mjs';
+export async function search(text) {
+  const query = musicQuery(text);
+  if (!query) return { mode: 'local' };
   try {
     const ids = await generateJson({
       system:

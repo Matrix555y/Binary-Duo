@@ -1638,3 +1638,44 @@ footer .radio-title {
   background: var(--ink);
   color: var(--text);
 }
+
+.navigator {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.navigator .dialog-title,
+.navigator form {
+  flex: none;
+}
+.navigator form {
+  margin: 10px 0 0;
+}
+.chat-thread {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding-right: 4px;
+}
+.chat-turn {
+  padding: 6px 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.chat-turn p {
+  margin: 7px 0;
+}
+.chat-turn > span {
+  display: block;
+  width: fit-content;
+  max-width: 90%;
+  margin-left: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 3px 16px;
+  padding: 7px 12px;
+}
+.chat-turn + .chat-turn {
+  border-top: 1px solid var(--line);
+}

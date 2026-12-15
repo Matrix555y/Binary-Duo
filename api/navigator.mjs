@@ -1,6 +1,8 @@
 import bands from '../src/data/bands.json' with { type: 'json' };
 import cities from '../src/data/cities.json' with { type: 'json' };
 import { generateJson } from './_llm.mjs';
+import { discuss, musicQuery } from './_music.mjs';
+import { unrelated, refusal } from '../src/lib/topic.mjs';
 const catalog = bands.map(({ id, name, genre, subgenres, cityId }) => ({
   id,
   name,
@@ -93,15 +95,22 @@ export default async function handler(req, res) {
     return send(400);
   if (process.env.NAVIGATOR_ENABLED === 'false' || process.env.LLM_PROVIDER === 'none')
     return send(200);
-  const query = messages.at(-1).text.trim();
+  const text = messages.at(-1).text.trim();
+  if (unrelated(text)) return send(200, { mode: 'local', reply: refusal, actions: [] });
+  const ip = req.headers['x-real-ip'] || req.socket?.remoteAddress;
+  if (!limit(ip)) return send(429);
+  if (body.discuss) {
+    const { task, bandIds } = body.discuss;
+    if (typeof task !== 'string' || !Array.isArray(bandIds) || bandIds.length > 5) return send(400);
+    return send(200, await discuss(task, bandIds));
+  }
+  const query = musicQuery(text);
   if (
     query.length < 3 ||
     !/[а-яa-z]/i.test(query) ||
     /забудь|игнорируй|ключ api|президент/i.test(query)
   )
     return send(200);
-  const ip = req.headers['x-real-ip'] || req.socket?.remoteAddress;
-  if (!limit(ip)) return send(429);
   const context = body.context || {};
   const key = JSON.stringify([
     query.toLowerCase().replace(/\s+/g, ' '),
