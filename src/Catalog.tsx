@@ -2,7 +2,7 @@ import CatalogLink from './CatalogLink';
 import AddBand from './AddBand';
 import Icon from './Icon';
 import BandCard from './BandCard';
-import { bands, byCity, cities, type Band } from './lib/data';
+import { bands, byCity, cities, GENRES, type Genre, type Band } from './lib/data';
 
 interface Props {
   regionPoint?: { lat: number; lon: number };
@@ -72,6 +72,21 @@ export default function Catalog({
     ) : null;
   return (
     <section className="catalog" key={cityId || region || 'all'}>
+      {(query || genre) && (
+        <button
+          className="catalog-reset"
+          onClick={() => {
+            clearGenre();
+            clearQuery();
+            clear();
+          }}
+        >
+          <span>
+            {genre ? GENRES[genre as Genre]?.[0] : 'Поиск'} · {count} из {bands.length}
+          </span>
+          <strong>Все группы ×</strong>
+        </button>
+      )}
       {city || region ? (
         <>
           <button className="back" aria-label="Все города" onClick={clear}>

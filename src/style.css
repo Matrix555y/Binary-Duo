@@ -1772,3 +1772,23 @@ article .like {
     display: none;
   }
 }
+
+.catalog-reset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  font-size: 12px;
+}
+.catalog-reset strong {
+  color: var(--accent);
+}
+.catalog-reset:hover {
+  border-color: var(--accent);
+}

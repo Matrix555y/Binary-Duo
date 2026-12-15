@@ -71,6 +71,9 @@ try {
       await page.getByRole('button', { name: 'Пропустить', exact: true }).click();
       await page.locator('.hero-copy').waitFor({ state: 'detached' });
       await page.reload();
+      await page.getByRole('button', { name: 'Хип-хоп', exact: true }).click();
+      await page.getByRole('button', { name: /Хип-хоп · 5 из 107.*Все группы/ }).click();
+      assert.deepEqual(await page.locator('.catalog .summary b').allTextContents(), ['27', '107']);
       await page.getByRole('button', { name: 'Быстрые команды' }).click();
       assert.equal(await page.locator('.hero-copy').count(), 0);
       await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
