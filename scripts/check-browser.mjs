@@ -35,6 +35,9 @@ try {
         if (m.type() === 'error') errors.push(m.text());
       });
       // Keep these checks reproducible without third-party services or an AI key.
+      await page.route('**/api/now-playing?*', (r) =>
+        r.fulfill({ json: { title: 'TEST BAND 1 - TEST TRACK' } })
+      );
       let radioRequests = 0;
       let radioDirectory = [];
       await page.route('**/*.api.radio-browser.info/**', (r) => {
@@ -96,6 +99,11 @@ try {
       await page.getByText('Эфир остановлен', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Слушать', exact: true }).click();
       await page.getByText('В эфире', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Нравится · TEST BAND 1 - TEST TRACK' }).click();
+      await page.getByRole('button', { name: /Найти трек · TEST BAND/ }).click();
+      const trackDialog = page.getByRole('dialog', { name: 'Найти трек' });
+      assert.equal(await trackDialog.locator('.track-links a').count(), 3);
+      await trackDialog.getByRole('button', { name: 'Закрыть поиск трека' }).click();
       const fallbackName = await page.locator('.radio-info b').textContent();
       assert.doesNotMatch(fallbackName, /Radio Armisa/);
       assert.match(fallbackName, /Италия/);
@@ -137,6 +145,7 @@ try {
       await page.getByRole('button', { name: 'Найти группы' }).click();
       await page.getByRole('button', { name: /^Калининград/ }).click();
       await page.getByRole('heading', { name: 'Gibel Sada' }).waitFor();
+      await page.getByRole('button', { name: 'Нравится · Gibel Sada' }).click();
       await page.getByRole('button', { name: 'Все города', exact: true }).click();
       await page.getByRole('button', { name: 'Сбросить' }).click();
       await page.getByRole('button', { name: /^Якутск/ }).click();
@@ -305,6 +314,18 @@ try {
       }
       await sendToRadio('стоп');
       await station.filter({ hasText: 'Эфир остановлен' }).waitFor();
+      await page.reload();
+      await page.getByRole('button', { name: 'Моя подборка' }).click();
+      const favorites = page.getByRole('dialog', { name: 'Моя подборка' });
+      await favorites.getByText('Gibel Sada', { exact: true }).waitFor();
+      await favorites.getByText('TEST BAND 1 - TEST TRACK', { exact: true }).waitFor();
+      assert.equal(await favorites.locator('.track-links a').count(), 6);
+      await favorites.getByText('Копировать список').click();
+      assert.match(await favorites.getByLabel('Текст подборки').inputValue(), /Gibel Sada/);
+      await favorites.getByRole('button', { name: 'Нравится · Gibel Sada' }).click();
+      await favorites.getByRole('button', { name: 'Нравится · TEST BAND 1 - TEST TRACK' }).click();
+      await favorites.getByText(/Нажмите сердечко/).waitFor();
+      await page.keyboard.press('Escape');
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

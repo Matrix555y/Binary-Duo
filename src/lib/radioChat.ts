@@ -38,7 +38,7 @@ export function radioChat(q: string, inConversation = false): ResponsePlan | und
   )
     return reply('Попробуем другую станцию.', { type: 'radio', command: 'next' });
   if (control && /что (сейчас )?играет|что за станция|какая станция/.test(text))
-    return reply('Покажу станцию. Название трека мне недоступно.');
+    return reply('Вот что передаёт станция.');
   const choose =
     /люб(ой|ую|ая|ое|ого)|усмотрени|выбери сам|выбирай сам|удиви|без разницы|рандом|случайн/.test(
       text

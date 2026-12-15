@@ -1,4 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
+import { Like, SearchLinks } from './Favorites';
 import CatalogLink from './CatalogLink';
 import Icon from './Icon';
 import { contactHref } from './lib/contact';
@@ -47,6 +48,7 @@ export default function BandCard({ band }: { band: Band }) {
       <span className="card-mark">
         <Icon name="record" />
       </span>
+      <Like item={{ kind: 'band', id: 'band:' + band.id, name: band.name }} />
       <p className="genre">
         <i style={{ background: GENRES[band.genre][1] }} />
         {GENRES[band.genre][0]}
@@ -81,6 +83,10 @@ export default function BandCard({ band }: { band: Band }) {
           Источник
         </a>
       )}
+      <details className="find-track">
+        <summary>Найти музыку</summary>
+        <SearchLinks name={band.name} />
+      </details>
       <CatalogLink band={band.id} />
     </article>
   );

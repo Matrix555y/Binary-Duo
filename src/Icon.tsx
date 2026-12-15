@@ -1,5 +1,6 @@
 import type { SVGProps } from 'react';
 const paths = {
+  heart: <path d="M12 20.5 3.8 12A5.5 5.5 0 0 1 12 4.8 5.5 5.5 0 0 1 20.2 12Z" />,
   search: (
     <>
       <circle cx="10.8" cy="10.8" r="5.8" />

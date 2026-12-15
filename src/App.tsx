@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Favorites from './Favorites';
 import Navigator from './Navigator';
 import { nearestStation, type Action } from './lib/navigator';
 import Catalog from './Catalog';
@@ -384,6 +385,7 @@ export default function App() {
             </strong>
           </a>
           <div className="toolbar">
+            <Favorites />
             <button
               className="action nav-launch"
               aria-label="Навигатор"

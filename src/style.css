@@ -1693,3 +1693,82 @@ footer .radio-title {
 .chat-station button {
   margin-top: 8px;
 }
+
+.library-open,
+.like[aria-pressed='true'] {
+  color: var(--accent);
+}
+.like[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+article .like {
+  float: right;
+}
+.band-card .card-mark {
+  display: none;
+}
+.favorites {
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.favorites article {
+  display: flow-root;
+}
+.favorites small,
+.find-track summary {
+  color: var(--muted);
+  font-size: 12px;
+}
+.favorites textarea {
+  width: 100%;
+  min-height: 84px;
+  background: var(--ink);
+  color: var(--text);
+}
+.find-track summary {
+  cursor: pointer;
+  padding: 7px 0;
+}
+.track-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.track-links a {
+  margin: 0;
+}
+.now-playing {
+  max-width: 100%;
+  text-align: left;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--accent);
+}
+@media (max-width: 710px) {
+  footer.has-station {
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  }
+  .radio-info .now-playing {
+    white-space: nowrap;
+  }
+  .favorites {
+    padding: 14px;
+  }
+}
+@media (max-width: 405px) {
+  .brand {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (max-width: 365px) {
+  .brand strong {
+    display: none;
+  }
+}

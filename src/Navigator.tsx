@@ -171,6 +171,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
                 {plan.radio && radio.station && (
                   <div className="chat-station">
                     <strong>{radio.station.name}</strong>
+                    {radio.playing && <p>{radio.track || 'Название недоступно'}</p>}
                     <small>
                       {[stationCountry(radio.station.countrycode), radio.status]
                         .filter(Boolean)

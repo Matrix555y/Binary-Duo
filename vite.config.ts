@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import navigatorHandler from './api/navigator.mjs';
+import nowPlaying from './api/now-playing.mjs';
 import searchHandler from './api/ai-search.mjs';
 
 export default defineConfig(({ mode }) => ({
@@ -22,6 +23,7 @@ export default defineConfig(({ mode }) => ({
         },
       },
       configureServer(server) {
+        server.middlewares.use('/api/now-playing', nowPlaying);
         const env = loadEnv(mode, process.cwd(), [
           'GEMINI_',
           'GIGACHAT_',

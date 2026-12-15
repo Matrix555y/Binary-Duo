@@ -9,6 +9,7 @@ import {
   type Station,
 } from './lib/radio';
 
+import { useTrack } from './useTrack';
 const stationStatus = {
   idle: '',
   connecting: 'Подключение…',
@@ -157,9 +158,13 @@ export function useRadio() {
     const index = stations.findIndex((s) => s.stationuuid === station?.stationuuid);
     play(stations[(index + 1) % stations.length]);
   }
+  const track = useTrack(
+    state === 'playing' || state === 'buffering' ? station?.stationuuid : undefined
+  );
   const active = ['connecting', 'switching', 'playing', 'buffering'].includes(state);
   return {
     stations,
+    track,
     station,
     status: stationStatus[state],
     active,

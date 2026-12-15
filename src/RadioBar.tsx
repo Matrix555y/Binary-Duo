@@ -1,3 +1,5 @@
+import { useRef, useState } from 'react';
+import { Like, SearchLinks } from './Favorites';
 import Icon from './Icon';
 import type { useRadio } from './useRadio';
 import { stationCountry } from './lib/radio';
@@ -8,10 +10,12 @@ export default function RadioBar({
   radio: ReturnType<typeof useRadio>;
   openStations(): void;
 }) {
+  const trackDialog = useRef<HTMLDialogElement>(null);
+  const [picked, setPicked] = useState({ name: '', station: '' });
   const { station } = radio;
   const country = station ? stationCountry(station.countrycode) : '';
   return (
-    <footer>
+    <footer className={station ? 'has-station' : ''}>
       <button
         className="radio-title action"
         type="button"
@@ -44,7 +48,37 @@ export default function RadioBar({
                 ? `Станций ${radio.stations.length} · Стран ${radio.countryCount}${radio.catalog === 'cached' ? ' · сохранено' : ''}`
                 : 'Каталог недоступен · попробуйте обновить'}
         </span>
+        {radio.playing &&
+          (radio.track ? (
+            <button
+              className="now-playing"
+              title={radio.track}
+              aria-label={'Найти трек · ' + radio.track}
+              onClick={() => {
+                setPicked({ name: radio.track, station: station?.name || '' });
+                trackDialog.current?.showModal();
+              }}
+            >
+              {radio.track}
+            </button>
+          ) : (
+            <span>Название недоступно</span>
+          ))}
       </div>
+      {station && (
+        <Like
+          item={
+            radio.track
+              ? {
+                  kind: 'track',
+                  id: 'track:' + radio.track,
+                  name: radio.track,
+                  station: station.name,
+                }
+              : { kind: 'station', id: 'station:' + station.stationuuid, name: station.name }
+          }
+        />
+      )}
       <button
         className="primary"
         disabled={!station && !radio.stations.length}
@@ -64,6 +98,24 @@ export default function RadioBar({
           <span>Следующая</span>
         </button>
       )}
+      <dialog ref={trackDialog} className="dialog favorites" aria-labelledby="track-heading">
+        <div className="dialog-title">
+          <h2 id="track-heading">Найти трек</h2>
+          <button
+            className="action icon-button"
+            aria-label="Закрыть поиск трека"
+            onClick={() => trackDialog.current?.close()}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        <article>
+          <Like item={{ kind: 'track', id: 'track:' + picked.name, ...picked }} />
+          <small>{picked.station}</small>
+          <h3>{picked.name}</h3>
+          <SearchLinks name={picked.name} />
+        </article>
+      </dialog>
     </footer>
   );
 }
