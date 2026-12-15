@@ -196,8 +196,8 @@ export default function RadioHome(p: Props) {
           </button>
           <Sections page={page} go={go} />
           <div className="tune-tools">
-            <button aria-label="Навигатор" title="Навигатор" onClick={p.openNavigator}>
-              <Icon name="compass" />
+            <button aria-label="ИИ-помощник" title="ИИ-помощник" onClick={p.openNavigator}>
+              <b aria-hidden="true">✦</b>
             </button>
             <button
               className="space-launch"
@@ -228,6 +228,7 @@ export default function RadioHome(p: Props) {
                     open={p.openStations}
                   />
                 </Suspense>
+                <button className="explore" onClick={()=>go('music')}>Исследовать музыку России <span aria-hidden="true">↗</span></button>
                 <button className="tune-location" onClick={p.openStations}>
                   <Icon name="wave" />
                   <span>
@@ -389,7 +390,7 @@ export default function RadioHome(p: Props) {
                 </button>
                 <button onClick={p.openNavigator}>
                   <Icon name="compass" />
-                  Навигатор
+                  ИИ-помощник
                 </button>
                 <button onClick={p.openHelp}>
                   <Icon name="record" />

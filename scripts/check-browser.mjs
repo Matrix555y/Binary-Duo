@@ -84,7 +84,7 @@ try {
           return drawArrays.apply(this, args);
         };
       });
-      await page.goto(url);
+      await page.goto(url + '#intro');
       const opening = page.locator('.opening');
       await opening.waitFor();
       const galaxyFrame = () => page.locator('html').getAttribute('data-galaxy-frame');
@@ -184,13 +184,21 @@ try {
       await page.keyboard.press('Enter');
       await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
       await page.getByRole('button', { name: 'Все города', exact: true }).click();
-      await page.getByRole('button', { name: 'Светлая тема' }).click();
-      await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
-      await page.getByRole('button', { name: 'Тёмная тема' }).click();
-      await page.getByRole('button', { name: 'Помощь' }).click();
+      if (mobile) {
+        await page.getByRole('button', { name: 'Профиль', exact: true }).click();
+        await page.locator('.saved-page').getByText('Светлая тема').click();
+        await page.locator('.saved-page').getByText('Тёмная тема').click();
+        await page.locator('.saved-page').getByText('Справка').click();
+      } else {
+        await page.getByRole('button', { name: 'Светлая тема' }).click();
+        await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+        await page.getByRole('button', { name: 'Тёмная тема' }).click();
+        await page.getByRole('button', { name: 'Помощь' }).click();
+      }
       await page.getByRole('heading', { name: 'Как поймать волну' }).waitFor();
       await page.keyboard.press('Escape');
       await page.getByRole('dialog').waitFor({ state: 'hidden' });
+      if (mobile) await page.getByRole('button', { name: 'Музыка', exact: true }).click();
       await page.getByRole('searchbox', { name: 'Поиск групп' }).fill('постпанк из Калининграда');
       await page.getByRole('button', { name: 'Найти группы' }).click();
       await page.getByRole('button', { name: /^Калининград/ }).click();
@@ -212,7 +220,7 @@ try {
       await page.getByRole('button', { name: 'Джаз', exact: true }).click();
       await page.getByText('Здесь пока нет групп выбранного жанра.').waitFor();
       await page.getByRole('button', { name: 'План тура', exact: true }).click();
-      if (mobile) await page.getByRole('button', { name: 'Развернуть панель' }).click();
+      if (mobile) await page.getByRole('button', { name: 'Свернуть панель' }).waitFor();
       const firstStop = page.getByRole('checkbox', { name: 'Калининград', exact: true });
       await firstStop.check();
       await page.getByText('Старт в городе Калининград').waitFor();
@@ -273,14 +281,14 @@ try {
       await page.getByRole('button', { name: 'Афиша', exact: true }).click();
       await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
       await page.route('**/api/navigator', (r) => r.fulfill({ json: { mode: 'local' } }));
-      await page.getByRole('button', { name: 'Навигатор', exact: true }).click();
+      await page.getByRole('button', { name: 'ИИ-помощник', exact: true }).click();
       await page.getByRole('button', { name: /Составь тур для панк/ }).click();
       await page.getByText('Локальный режим').waitFor();
       assert.equal(await page.locator('.itinerary ol > li').count(), 5);
       assert.equal(await page.locator('.itinerary ol > li strong').first().textContent(), 'Казань');
       assert.ok((await page.locator('.itinerary summary').count()) > 0);
       await page.getByRole('button', { name: 'Вернуть как было' }).click();
-      await page.getByRole('button', { name: 'Закрыть навигатор' }).click();
+      await page.getByRole('button', { name: 'Закрыть ИИ-помощника' }).click();
       await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
       await page.getByRole('button', { name: 'План тура', exact: true }).click();
       await page.getByRole('button', { name: 'Подобрать тур' }).click();
@@ -323,8 +331,8 @@ try {
       assert.match(draft.searchParams.get('body'), /"false"/);
       // In-page navigation keeps radio state. Reset the mock playback counter for the chat.
       await page.reload();
-      await page.getByRole('button', { name: 'Навигатор', exact: true }).click();
-      const chatInput = page.getByLabel('Запрос навигатору');
+      await page.getByRole('button', { name: 'ИИ-помощник', exact: true }).click();
+      const chatInput = page.getByLabel('Запрос ИИ-помощнику');
       const reply = page.locator('.chat-turn[aria-live] p:not(.loading)');
       for (const [text, expected] of [
         ['Постпанк из Калининграда', 'Gibel Sada'],

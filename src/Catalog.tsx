@@ -92,7 +92,28 @@ export default function Catalog({
           <button className="back" aria-label="Все города" onClick={clear}>
             Все города
           </button>
+          <span className="crumb"> / {city?.name || region}</span>
           <h2>{city?.name || region}</h2>
+          {city && (
+            <a
+              className="band-link"
+              href={'https://yandex.ru/maps/?ll=' + city.lon + ',' + city.lat + '&z=13'}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Улицы города ↗
+            </a>
+          )}
+          {city && (
+            <a
+              className="band-link"
+              href={'https://yandex.ru/maps/?rtext=~' + city.lat + ',' + city.lon}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Маршрут до центра ↗
+            </a>
+          )}
           {city && (
             <button className="action" disabled={!canPlay} onClick={() => playNearby(city.id)}>
               <Icon name="sound" />
@@ -140,7 +161,7 @@ export default function Catalog({
         </>
       ) : (
         <>
-          <h2>{query ? 'Результаты поиска' : 'Где играют'}</h2>
+          <h2>{query ? 'Результаты поиска' : 'Музыкальная карта России'}</h2>
           <p className="summary" role="status">
             <span>
               Городов · <b key={ranking.length}>{ranking.length}</b>
@@ -165,7 +186,7 @@ export default function Catalog({
                 <span className="rank">
                   <i
                     aria-hidden="true"
-                    style={{ width: (x.bands.length / ranking[0].bands.length) * 48 + 'px' }}
+                    style={{ width: (x.bands.length / ranking[0].bands.length) * 92 + 'px' }}
                   />
                   <b>{x.bands.length}</b>
                 </span>

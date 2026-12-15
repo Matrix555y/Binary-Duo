@@ -23,7 +23,7 @@ export async function checkShow(browser, url, width) {
   try {
     const offline = process.env.SHOW_OFFLINE;
     if (offline) await page.context().setOffline(true);
-    await page.goto(offline ? pathToFileURL(resolve('preview/index.html')).href : url);
+    await page.goto((offline ? pathToFileURL(resolve('preview/index.html')).href : url) + '#intro');
     const show = page.locator('.presentation');
     await page.locator('.opening').waitFor();
     if (mobile) {

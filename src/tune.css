@@ -1,15 +1,3 @@
-:root:not([data-theme='light']) {
-  --ink: #060512;
-  --panel: #110e27;
-  --surface: #211b40;
-  --surface-hover: #31265a;
-  --glass: #100d27ed;
-  --line: #39325c;
-  --text: #f7f6ff;
-  --muted: #b6b2cf;
-  --lime: #deff42;
-  --field: radial-gradient(ellipse at 48% 52%, #231752, #0b0821 64%, #050512);
-}
 #root:has(> .tune) > :is(header, .hero, aside, footer) {
   visibility: hidden;
   pointer-events: none;

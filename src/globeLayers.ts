@@ -85,12 +85,12 @@ function labelLayer(
 }
 export function addLayers(m: LibreMap) {
   m.addSource('land', { type: 'geojson', data: land });
-  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#241751' } });
+  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#104449' } });
   m.addLayer({
     id: 'borders',
     type: 'line',
     source: 'land',
-    paint: { 'line-color': '#a58bfb', 'line-opacity': 0.55, 'line-width': 0.6 },
+    paint: { 'line-color': '#67b6ba', 'line-opacity': 0.55, 'line-width': 0.6 },
   });
   m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
   m.addLayer({
@@ -101,17 +101,17 @@ export function addLayers(m: LibreMap) {
       'fill-color': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
-        '#7c679e',
+        '#55ddc5',
         [
           'interpolate',
           ['linear'],
           ['coalesce', ['feature-state', 'count'], 0],
           0,
-          '#443760',
+          '#175754',
           1,
-          '#5a497d',
+          '#207e71',
           8,
-          '#917ac7',
+          '#49cda2',
         ],
       ],
       'fill-opacity': 0.55,
@@ -121,14 +121,14 @@ export function addLayers(m: LibreMap) {
     id: 'region-lines',
     type: 'line',
     source: 'regions',
-    paint: { 'line-color': '#b3a5db', 'line-opacity': 0.5, 'line-width': 0.65 },
+    paint: { 'line-color': '#85d5ca', 'line-opacity': 0.5, 'line-width': 0.65 },
   });
   m.addLayer({
     id: 'selection',
     type: 'line',
     source: 'regions',
     filter: ['==', 'name', ''],
-    paint: { 'line-color': '#e5ff65', 'line-width': 2 },
+    paint: { 'line-color': '#d9ff45', 'line-width': 2 },
   });
   for (const id of ['cities', 'route', 'on-air', 'concerts'])
     m.addSource(id, { type: 'geojson', data: collection([]) });
@@ -143,7 +143,7 @@ export function addLayers(m: LibreMap) {
     id: 'route',
     type: 'line',
     source: 'route',
-    paint: { 'line-color': '#ffad89', 'line-width': 2.5, 'line-opacity': 0.95 },
+    paint: { 'line-color': '#ffad85', 'line-width': 2.5, 'line-opacity': 0.95 },
   });
   m.addLayer({
     id: 'radio',
@@ -151,7 +151,7 @@ export function addLayers(m: LibreMap) {
     source: 'radio',
     filter: ['!', ['has', 'point_count']],
     paint: {
-      'circle-color': '#e5ff65',
+      'circle-color': '#d9ff45',
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2, 6, 5],
       'circle-opacity': 0.9,
     },
@@ -190,7 +190,7 @@ export function addLayers(m: LibreMap) {
     source: 'on-air',
     paint: {
       'circle-radius': 8,
-      'circle-color': '#e5ff65',
+      'circle-color': '#d9ff45',
       'circle-stroke-color': '#fff',
       'circle-stroke-width': 2,
       'circle-opacity': 0.95,
@@ -248,7 +248,7 @@ export function addLayers(m: LibreMap) {
     layout: { visibility: 'none' },
     paint: {
       'circle-radius': ['+', 7, ['get', 'radius']],
-      'circle-color': '#ffad89',
+      'circle-color': '#ffad85',
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -260,7 +260,7 @@ export function addLayers(m: LibreMap) {
     layout: { visibility: 'none' },
     paint: {
       'circle-radius': ['get', 'radius'],
-      'circle-color': '#ffad89',
+      'circle-color': '#ffad85',
       'circle-stroke-width': 1.3,
       'circle-stroke-color': '#fff2e6',
     },

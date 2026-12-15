@@ -74,12 +74,12 @@ export default function Globe(p: Props) {
           version: 8,
           projection: { type: 'globe' },
           sky: {
-            'sky-color': '#211643',
-            'horizon-color': '#9476ef',
+            'sky-color': '#071732',
+            'horizon-color': '#56e2eb',
             'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 4, 0],
           },
           sources: {},
-          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#080925' } }],
+          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#092860' } }],
         },
       });
     } catch {
@@ -237,6 +237,11 @@ export default function Globe(p: Props) {
       m.on('render', showMap);
       setReady(true);
     });
+    const updateSky = () => {
+      const fade = Math.max(0, Math.min(1, (m.getZoom() - 2) / 2));
+      container.closest<HTMLElement>('.hero')?.style.setProperty('--sky', String(1 - fade));
+    };
+    m.on('zoom', updateSky);
     const resize = new ResizeObserver(() => {
       const wasOverview = !m.isZooming() && Math.abs(m.getZoom() - overviewZoom) < 0.02;
       m.resize();

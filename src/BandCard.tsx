@@ -3,7 +3,7 @@ import { Like, SearchLinks } from './Favorites';
 import CatalogLink from './CatalogLink';
 import Icon from './Icon';
 import { contactHref } from './lib/contact';
-import { GENRES, type Band } from './lib/data';
+import { cities, GENRES, type Band } from './lib/data';
 
 const linkNames = {
   bandcamp: 'Bandcamp',
@@ -51,7 +51,7 @@ export default function BandCard({ band }: { band: Band }) {
       <Like item={{ kind: 'band', id: 'band:' + band.id, name: band.name }} />
       <p className="genre">
         <i style={{ background: GENRES[band.genre][1] }} />
-        {GENRES[band.genre][0]}
+        {cities.find((city) => city.id === band.cityId)?.name} · {GENRES[band.genre][0]}
         {band.formedYear && ' · с ' + band.formedYear}
       </p>
       <h3>{band.name}</h3>

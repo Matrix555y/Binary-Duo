@@ -136,14 +136,14 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
   return (
     <section
       className="navigator"
-      aria-label="Музыкальный навигатор"
+      aria-label="ИИ-помощник"
       onKeyDown={(e) => {
         if (e.key === 'Escape') close();
       }}
     >
       <div className="dialog-title">
-        <h2>Навигатор</h2>
-        <button className="action icon-button" onClick={close} aria-label="Закрыть навигатор">
+        <h2>ИИ-помощник</h2>
+        <button className="action icon-button" onClick={close} aria-label="Закрыть ИИ-помощника">
           <Icon name="close" />
         </button>
       </div>
@@ -207,7 +207,15 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         </div>
         {!busy && (
           <div className="suggestions">
-            {(plan?.followups || ['Включи музыку', ...examples]).map((text, i) => (
+            {(
+              plan?.followups || [
+                'Найди постпанк из Калининграда',
+                'Подбери разогрев',
+                'Построй тур',
+                'Включи музыку',
+                ...examples,
+              ]
+            ).map((text, i) => (
               <button key={i} onClick={() => ask(text)}>
                 {text}
               </button>
@@ -223,7 +231,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         }}
       >
         <input
-          aria-label="Запрос навигатору"
+          aria-label="Запрос ИИ-помощнику"
           ref={input}
           placeholder="Спросите о музыке…"
           maxLength={300}

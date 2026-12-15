@@ -6,6 +6,7 @@ import { lightweight } from './lib/device';
 import App from './App';
 import './style.css';
 import './tune.css';
+import './atlas.css';
 import icon from './assets/favicon.svg?inline';
 document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
 if (lightweight) document.documentElement.classList.add('lightweight');

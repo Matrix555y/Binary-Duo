@@ -1,0 +1,87 @@
+.hero.hero-focused {
+  border: none;
+  background: radial-gradient(ellipse at 50% 50%, #133868, #061129 56%, #050b19 76%);
+}
+.hero::before {
+  background: radial-gradient(circle,#42e8c433 40%,transparent 70%);
+  opacity: var(--sky,1);
+}
+.hero-dust {opacity:var(--sky,1)}
+:root:not([data-theme='light']) :is(.dialog,.navigator,aside,footer) {
+  background: linear-gradient(152deg, var(--panel), var(--glass));
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+:root:not([data-theme='light']) :is(.modes,.search input,.map-controls,.legend) {
+  background:var(--ink);
+  border-color:var(--line);
+}
+.masthead .nav-launch b,.tune-tools button:first-child b {color:var(--lime);font-size:21px}
+.masthead .nav-launch b {color:var(--accent)}
+.catalog h2 {font:600 clamp(20px,1.52vw,28px)/1.28 var(--display);letter-spacing:-.045em}
+.crumb {color:var(--muted); font-size:13px}
+.catalog .region-link {display:block}
+.catalog .rank i {background:var(--violet);height:4px;opacity:.82}
+.city-signal:not(.is-live)::before {height:10px}
+.city-signal.is-live::before {height:calc(18px + 8px * var(--strength))}
+.tune {--green:var(--lime);--pale:#c6d6ec;--edge:#95c7ed42;--pane:linear-gradient(130deg,#19405f99,#101c32ed 58%,#122c44bb);background:#050b19}
+.tune::before {filter:hue-rotate(-62deg);opacity:.68}
+.tune::after {background:radial-gradient(ellipse at 20% 32%,#42e8c411,transparent 58%),linear-gradient(transparent 46%,#050b19 94%)}
+.explore {
+  position:absolute;bottom:10%;right:9%;height:46px;display:flex;align-items:center;gap:14px;
+  color:#071827;background:var(--lime);border-radius:24px;padding:0 20px;font:680 15px var(--body);
+  box-shadow:0 6px 26px #00132d80;transition:transform .2s var(--ease)
+}
+.explore:hover {transform:translateY(-3px)}
+.explore span {font-size:19px}
+.atlas-dock {display:none}
+@media(min-width:1000px){
+  #root:has(header:is([data-page='music'],[data-page='concerts'])) {grid-template-columns:minmax(0,1fr) clamp(390px,34vw,610px)}
+  .masthead {min-height:72px}
+  header nav {min-height:48px}
+  footer {min-height:72px}
+}
+@media(max-width:1020px) {
+  .tune-location {bottom:18%;left:10%}
+  .explore {bottom:4%;right:50%;transform:translateX(50%);white-space:nowrap;font-size:13px}
+  .explore:hover{transform:translateX(50%)}
+}
+@media(max-width:710px) {
+  #root:not(:has(>.tune)) {
+    grid-template-rows:auto minmax(0,1fr) auto auto auto;
+    gap:4px;padding:env(safe-area-inset-top) 8px max(4px, env(safe-area-inset-bottom));
+  }
+  .masthead .toolbar .action:is(.back-home,.help-button,[aria-label="Звуки интерфейса"],[aria-label$="тема"]) {display:none}
+  .masthead .toolbar .action {width:44px;min-height:44px}
+  .masthead .brand strong {display:none}
+  header nav button,.modes button,footer .primary,footer .action {min-height:44px}
+  .hero-focused .globe {inset:0}
+  .map-controls button {width:44px;height:44px}
+  .legend {font-size:10px;gap:5px}
+  aside {max-height:29dvh;overscroll-behavior:contain}
+  aside.small {max-height:56px;overflow:hidden}
+  aside.small > :not(.sheet-toggle) {display:none}
+  aside.expanded {max-height:min(54dvh,calc(100dvh - 360px))}
+  .catalog h2 {font-size:16px;margin-top:8px}
+  .sheet-toggle {height:44px;touch-action:none}
+  .sheet-toggle i {width:44px;height:4px}
+  .small .sheet-toggle {display:flex;gap:12px;justify-content:center}
+  .small .sheet-toggle::after {content:'Развернуть панель';font-size:13px}
+  .atlas-dock {grid-area:5/1;display:flex;justify-content:space-between;align-items:center}
+  .atlas-dock .tune-tabs {display:flex;flex:1}
+  .atlas-dock .tune-tabs button {flex:1;min-height:44px;font-size:12px;padding:0 5px;color:var(--text);background:var(--panel)}
+  .atlas-dock .tune-tabs button[aria-current] {background:var(--lime);color:#071827}
+  .atlas-dock > button {height:44px;width:44px;display:grid;place-items:center}
+  .tune-earth .tune-location {bottom:23%;left:9%;font-size:10px;padding:6px;min-height:44px}
+  .tune-earth .explore {bottom:1%;height:44px}
+  .tune .tune-head .tune-tools button:first-child {display:flex}
+  .tune-head .tune-tools {gap:2px}
+  .tune-head .tune-tabs button {padding:0 6px;min-height:44px}
+  .tune-head .tune-tools button {width:44px;height:44px}
+  .navigator {bottom:0;left:0;right:0;width:100%;border-radius:24px 24px 0 0;padding-bottom:max(env(safe-area-inset-bottom),16px)}
+}
+@media(max-width:390px) {
+  .tune-head .tune-tabs svg,.atlas-dock .tune-tabs svg {display:none}
+  .tune-head .tune-tabs {gap:3px}
+  .tune-head .tune-tabs button {padding:0 6px}
+}

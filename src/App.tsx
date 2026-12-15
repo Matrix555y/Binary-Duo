@@ -72,30 +72,17 @@ export default function App() {
   const [cityIds, setCityIds] = useState(linked.ids);
   const [globe, setGlobe] = useState<LibreMap>();
   const [score, setScore] = useState<Score>();
-  const [opening, setOpening] = useState(() => {
-    if (location.hash) return location.hash === '#intro';
-    try {
-      return sessionStorage.getItem('orbit-galaxy') !== 'seen';
-    } catch {
-      return true;
-    }
-  });
+  const [opening, setOpening] = useState(location.hash === '#intro');
   const [cinema, setCinema] = useState(false);
-  const [introDismissed, setIntroDismissed] = useState(() => {
-    if (opening) return true;
-    try {
-      return sessionStorage.getItem('orbit-intro-dismissed') === 'true';
-    } catch {
-      return false;
-    }
-  });
   const [dialog, setDialog] = useState<DialogMode | null>(null);
   const [stationGroup, setStationGroup] = useState<Set<string>>();
   const [revealStation, setRevealStation] = useState<Station>();
   const [secret, setSecret] = useState(false);
 
   const studio = useStudioPreferences();
-  const [expanded, setExpanded] = useState(linked.ids.length > 0);
+  const [sheet, setSheet] = useState<'small' | 'middle' | 'expanded'>(
+    linked.ids.length ? 'expanded' : 'middle'
+  );
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
@@ -155,12 +142,11 @@ export default function App() {
   function visit(next: Page) {
     navigate(next);
     setConcertCity('');
-    setExpanded(next === 'music' || next === 'concerts');
+    setSheet('middle');
     setMode(next === 'concerts' ? 'concerts' : 'catalog');
     setCity('');
     setRegion('');
     setConcertNow(Date.now());
-    dismissIntro();
   }
   useEffect(() => {
     function back() {
@@ -197,7 +183,7 @@ export default function App() {
       setAutoDays(autoDays);
       setConcertCity('');
       setConcertPeriod(concertPeriod);
-      setExpanded(expanded);
+      setSheet(sheet);
       search.restore(search.query, search.results);
       if (radio.active && radio.station) radio.play(radio.station);
       else radio.stop();
@@ -228,7 +214,7 @@ export default function App() {
       setGenre('');
       setCity(list.length === 1 ? list[0].cityId : '');
       if (list.length && list.every((b) => b.genre === list[0].genre)) setGenre(list[0].genre);
-      search.restore('Подборка навигатора', list);
+      search.restore('Подборка ИИ-помощника', list);
       return;
     }
     search.restore('', bands);
@@ -246,7 +232,7 @@ export default function App() {
       setRegion('');
       setCityIds(action.cityIds);
       setAutoDays(concertPeriod);
-      setExpanded(true);
+      setSheet('expanded');
       return;
     }
     if (action.type === 'show_concerts') {
@@ -308,6 +294,7 @@ export default function App() {
       search.cancelRefinement();
     }
 
+    setSheet(id ? 'expanded' : 'middle');
     setCity(id);
     setRegion('');
     setMode('catalog');
@@ -318,6 +305,7 @@ export default function App() {
     studio.tone();
     search.cancelRefinement();
 
+    setSheet('expanded');
     setRegion(name);
     setCity('');
     setMode('catalog');
@@ -325,10 +313,12 @@ export default function App() {
   function chooseGenre(id: string) {
     studio.tone();
 
+    setSheet((current) => (current === 'small' ? 'middle' : current));
     setGenre(id);
   }
   function changeMode(next: Mode) {
     navigate(next === 'concerts' ? 'concerts' : next === 'catalog' ? 'music' : 'map');
+    setSheet('expanded');
     if (next === mode) return;
 
     setCity('');
@@ -337,14 +327,6 @@ export default function App() {
     if (next === 'concerts') setConcertNow(Date.now());
     setMode(next);
   }
-  function dismissIntro() {
-    setIntroDismissed(true);
-    try {
-      sessionStorage.setItem('orbit-intro-dismissed', 'true');
-    } catch {
-      /* The preference still applies while the page is open. */
-    }
-  }
   function present(silent = false) {
     if (!globe || score) return;
     search.cancelRefinement();
@@ -352,7 +334,6 @@ export default function App() {
     setNavigatorOpen(false);
     setConcertCity('');
     setDialog(null);
-    dismissIntro();
     setScore(soundtrack(studio.audioContext, silent));
   }
   useEffect(() => {
@@ -410,7 +391,7 @@ export default function App() {
   }, [secret]);
   const commands = [
     { label: 'Космос', hint: 'V', action: () => setSpace('manual') },
-    { label: 'Спросить навигатора…', action: () => setNavigatorOpen(true) },
+    { label: 'Спросить ИИ-помощника…', action: () => setNavigatorOpen(true) },
     ...cities.map((city) => ({
       label: city.name,
       hint: 'Город',
@@ -466,12 +447,6 @@ export default function App() {
           }}
           done={(play) => {
             setOpening(false);
-            try {
-              sessionStorage.setItem('orbit-galaxy', 'seen');
-            } catch {
-              /* Storage is optional */
-            }
-            dismissIntro();
             if (play) {
               setCinema(true);
               present();
@@ -500,12 +475,7 @@ export default function App() {
           disabled={disabled}
         />
       )}
-      <MapHero
-        showIntro={!home && !introDismissed && !cityId && !region && mode === 'catalog'}
-        present={globe ? present : undefined}
-        onSkip={dismissIntro}
-        secret={secret}
-      >
+      <MapHero secret={secret}>
         <Suspense
           fallback={
             <div className="map-stage">
@@ -585,7 +555,7 @@ export default function App() {
               title="Космос (V)"
               onClick={() => setSpace('manual')}
             >
-              <b aria-hidden="true">✦</b>
+              <Icon name="orbit" />
               <span>Космос</span>
             </button>
             {globe && (
@@ -601,12 +571,12 @@ export default function App() {
             <Favorites />
             <button
               className="action nav-launch"
-              aria-label="Навигатор"
+              aria-label="ИИ-помощник"
               aria-expanded={navigatorOpen}
               onClick={() => setNavigatorOpen(!navigatorOpen)}
             >
-              <Icon name="orbit" />
-              <span>Навигатор</span>
+              <b aria-hidden="true">✦</b>
+              <span>ИИ-помощник</span>
             </button>
             <button
               className="action"
@@ -674,16 +644,19 @@ export default function App() {
           const start = Number(e.currentTarget.dataset.start);
           delete e.currentTarget.dataset.start;
           const dy = e.changedTouches[0].clientY - start;
-          if (dy < -55) setExpanded(true);
-          if (dy > 55 && e.currentTarget.scrollTop <= 0) setExpanded(false);
+          if (dy < -55) setSheet(sheet === 'small' ? 'middle' : 'expanded');
+          if (dy > 55 && e.currentTarget.scrollTop <= 0)
+            setSheet(sheet === 'expanded' ? 'middle' : 'small');
         }}
-        className={expanded ? 'expanded' : ''}
+        className={sheet}
       >
         <button
           className="sheet-toggle"
-          aria-label={expanded ? 'Свернуть панель' : 'Развернуть панель'}
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
+          aria-label={sheet === 'expanded' ? 'Свернуть панель' : 'Развернуть панель'}
+          aria-expanded={sheet === 'expanded'}
+          onClick={() =>
+            setSheet(sheet === 'expanded' ? 'small' : sheet === 'small' ? 'middle' : 'expanded')
+          }
         >
           <i />
         </button>
@@ -716,7 +689,7 @@ export default function App() {
               setCityIds(ids);
               setGenre(style);
               setAutoDays(days);
-              setExpanded(true);
+              setSheet('expanded');
             }}
             clear={() => {
               setCityIds([]);
@@ -755,6 +728,14 @@ export default function App() {
           </>
         )}
       </aside>
+      {!home && !opening && !score && (
+        <div className="atlas-dock">
+          <Sections page={page} go={visit} />
+          <button onClick={() => visit('profile')} aria-label="Профиль">
+            <Icon name="user" />
+          </button>
+        </div>
+      )}
       {navigatorOpen && (
         <Navigator
           context={{

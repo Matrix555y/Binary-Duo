@@ -52,10 +52,11 @@ const finished = once(encoder, 'close');
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, offline: true });
   page.on('pageerror', (e) => console.error(e.message));
-  await page.goto(pathToFileURL(resolve('preview/index.html')).href);
+  await page.goto(pathToFileURL(resolve('preview/index.html')).href + '#intro');
   await page.locator('.opening').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('.opening').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Карта', exact: true }).click();
   await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Быстрые команды' }).click();
   const start = page.getByRole('button', { name: 'Презентация без звука' });

@@ -122,7 +122,7 @@ export function ConcertPopup({ listing, close }: { listing: ConcertCity; close()
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Найти площадку на карте ↗
+                  Найти площадку в Яндекс Картах ↗
                 </a>
                 <a
                   href={event.sourceUrl}

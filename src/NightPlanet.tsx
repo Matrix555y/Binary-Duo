@@ -55,9 +55,9 @@ export default function NightPlanet(props: Props) {
  vec3 tex=texture2D(mapTex,coord).rgb;
  float land=smoothstep(.04,.31,tex.b);
  float lights=max(0.,tex.r-tex.b*.45);
- vec3 col=vec3(.008,.015,.072)+vec3(.115,.054,.225)*land;
+ vec3 col=vec3(.012,.065,.185)+vec3(.016,.218,.088)*land;
  col+=vec3(2.35,1.51,.73)*pow(lights,1.06);
- col+=mix(vec3(.12,.32,1.),vec3(.45,.16,1.),.5+.5*N.x)*(pow(f,2.4)+.27*max(0.,N.y)*pow(f,.68))*(1.+.26*bass);
+ col+=mix(vec3(.1,.4,1.),vec3(.11,.88,.77),.5+.5*N.x)*(pow(f,2.4)+.27*max(0.,N.y)*pow(f,.68))*(1.+.26*bass);
  col+=vec3(.56,.74,1.)*pow(f,10.);
  gl_FragColor=vec4(col,1.);}`,
       })
@@ -96,7 +96,7 @@ export default function NightPlanet(props: Props) {
       ring.rotation.order = 'ZXY';
       ring.rotation.x = [0.19, 0.31, 0.39][i];
       ring.rotation.z = [0.28, -0.38, 0.62][i];
-      const hue = ['#e5ff55', '#a568ff', '#7764ea'][i],
+      const hue = ['#d9ff45', '#42e8c4', '#487bff'][i],
         r = [1.29, 1.26, 1.18][i];
       const path = Array.from({ length: 241 }, (_, j) =>
         vec(r * Math.cos((tau * j) / 240), 0, r * Math.sin((tau * j) / 240))
