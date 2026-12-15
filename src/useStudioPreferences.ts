@@ -28,9 +28,10 @@ export function useStudioPreferences() {
     },
     []
   );
+  const audioContext = () => (context.current ??= new AudioContext());
   function tone(enabled = sound, secret = false) {
     if (!enabled || !window.AudioContext) return;
-    const audio = (context.current ??= new AudioContext());
+    const audio = audioContext();
     void audio
       .resume()
       .then(() => {
@@ -69,5 +70,5 @@ export function useStudioPreferences() {
       document.startViewTransition(apply);
     else apply();
   }
-  return { light, sound, toggleTheme, toggleSound, tone };
+  return { audioContext, light, sound, toggleTheme, toggleSound, tone };
 }

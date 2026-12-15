@@ -5,22 +5,14 @@ import Icon from './Icon';
 export default function MapHero({
   children,
   showIntro,
-  onGuide,
+  present,
   onSkip,
-  onAdvance,
-  onExit,
-  canGuide,
-  guideProgress,
   secret,
 }: {
   children: ReactNode;
   showIntro: boolean;
-  onGuide(): void;
+  present?: (silent?: boolean) => void;
   onSkip(): void;
-  onAdvance(): void;
-  onExit(): void;
-  canGuide: boolean;
-  guideProgress?: { current: number; total: number };
   secret: boolean;
 }) {
   const hero = useRef<HTMLElement>(null);
@@ -28,7 +20,7 @@ export default function MapHero({
     action();
     hero.current?.focus({ preventScroll: true });
   }
-  const magnet = useRef<HTMLButtonElement>(null);
+
   const hub = useRef<HTMLElement>(null);
   const dust = useRef<HTMLDivElement>(null);
   function parallax(event: PointerEvent<HTMLElement>) {
@@ -87,49 +79,26 @@ export default function MapHero({
           </h1>
           <p className="hero-description">Группы из городов России. Живой эфир со всего мира.</p>
           <div className="hero-actions">
-            <button
-              ref={magnet}
-              onPointerMove={(event) => {
-                if (
-                  event.pointerType !== 'mouse' ||
-                  matchMedia('(prefers-reduced-motion: reduce)').matches
-                )
-                  return;
-                const box = event.currentTarget.getBoundingClientRect();
-                if (magnet.current)
-                  magnet.current.style.transform = `translate(${(event.clientX - box.x - box.width / 2) * 0.13}px, ${(event.clientY - box.y - box.height / 2) * 0.18}px)`;
-              }}
-              onPointerLeave={() => {
-                if (magnet.current) magnet.current.style.transform = '';
-              }}
-              className="primary guide magnetic"
-              disabled={!canGuide}
-              onClick={onGuide}
-            >
-              <Icon name="play" /> Экскурсия
-            </button>
+            {present && (
+              <>
+                <button className="primary guide" onClick={() => present()}>
+                  <Icon name="play" />
+                  Смотреть презентацию
+                </button>
+                <button
+                  className="action show-muted"
+                  aria-label="Без звука"
+                  title="Без звука"
+                  onClick={() => present(true)}
+                >
+                  <Icon name="mute" />
+                </button>
+              </>
+            )}
             <button className="action guide-skip" onClick={() => returnToMap(onSkip)}>
               Пропустить
             </button>
           </div>
-        </div>
-      )}
-      {guideProgress && (
-        <div className="guide-panel" aria-label="Управление экскурсией">
-          <div className="guide-progress" role="status" key={guideProgress.current}>
-            <span>
-              Остановка {guideProgress.current} / {guideProgress.total}
-            </span>
-            <b aria-hidden="true" />
-          </div>
-          {guideProgress.current < guideProgress.total && (
-            <button className="action" onClick={onAdvance}>
-              Далее <Icon name="next" />
-            </button>
-          )}
-          <button className="action" onClick={() => returnToMap(onExit)}>
-            Выйти
-          </button>
         </div>
       )}
     </main>

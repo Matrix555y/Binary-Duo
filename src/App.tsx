@@ -1,9 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import type { Map as LibreMap } from 'maplibre-gl';
+import Presentation from './show/Presentation';
+import { soundtrack, type Score } from './show/player';
 import Favorites from './Favorites';
 import Navigator from './Navigator';
 import { nearestStation, type Action } from './lib/navigator';
 import Catalog from './Catalog';
-import { bands, byCity, cities, GENRES } from './lib/data';
+import { bands, cities, GENRES } from './lib/data';
 import { planTour, orderedTour } from './lib/tour';
 import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
@@ -60,7 +63,8 @@ export default function App() {
     if (linked.ids.length >= 3 && [7, 14, 30].includes(days)) return days as ConcertPeriod;
   });
   const [cityIds, setCityIds] = useState(linked.ids);
-  const [guide, setGuide] = useState<string[]>([]);
+  const [globe, setGlobe] = useState<LibreMap>();
+  const [score, setScore] = useState<Score>();
   const [introDismissed, setIntroDismissed] = useState(() => {
     try {
       return sessionStorage.getItem('orbit-intro-dismissed') === 'true';
@@ -72,7 +76,7 @@ export default function App() {
   const [stationGroup, setStationGroup] = useState<Set<string>>();
   const [revealStation, setRevealStation] = useState<Station>();
   const [secret, setSecret] = useState(false);
-  const [guideTotal, setGuideTotal] = useState(0);
+
   const studio = useStudioPreferences();
   const [expanded, setExpanded] = useState(linked.ids.length > 0);
   const panel = useRef<HTMLElement>(null);
@@ -131,7 +135,7 @@ export default function App() {
       else radio.mix(action.command === 'resume' ? 'top' : action.command);
       return;
     }
-    setGuide([]);
+
     setConcertCity('');
     if (action.type === 'show_bands' || action.type === 'open_band') {
       const ids = action.type === 'show_bands' ? action.bandIds : [action.bandId];
@@ -190,7 +194,6 @@ export default function App() {
     setDialog('stations');
   }
   function playFromList(station: Station) {
-    setGuide([]);
     radio.play(station);
     if (mode === 'catalog') setRevealStation({ ...station });
   }
@@ -207,7 +210,7 @@ export default function App() {
       studio.tone();
       search.cancelRefinement();
     }
-    setGuide([]);
+
     setCity(id);
     setRegion('');
     setMode('catalog');
@@ -217,19 +220,19 @@ export default function App() {
     setRegionPoint(point);
     studio.tone();
     search.cancelRefinement();
-    setGuide([]);
+
     setRegion(name);
     setCity('');
     setMode('catalog');
   }
   function chooseGenre(id: string) {
     studio.tone();
-    setGuide([]);
+
     setGenre(id);
   }
   function changeMode(next: Mode) {
     if (next === mode) return;
-    setGuide([]);
+
     setCity('');
     setRegion('');
     setConcertCity('');
@@ -244,35 +247,30 @@ export default function App() {
       /* The preference still applies while the page is open. */
     }
   }
-  function startExcursion() {
-    const stops = byCity(search.results, genre).map((x) => x.city.id);
-    // Две опорные точки демо открывают экскурсию, если подходят под фильтр.
-    const order = [...new Set(['kaliningrad', 'yakutsk', ...stops])].filter((id) =>
-      stops.includes(id)
-    );
-    if (!order.length) return;
+  function present(silent = false) {
+    if (!globe || score) return;
+    radio.stop();
+    setDialog(null);
     dismissIntro();
-    setMode('catalog');
-    setRegion('');
-    setCity(order[0]);
-    setGuideTotal(order.length);
-    setGuide(order);
+    setScore(soundtrack(studio.audioContext, silent));
   }
-  const advanceExcursion = useCallback(() => {
-    const rest = guide.slice(1);
-    if (rest.length) setCity(rest[0]);
-    setGuide(rest);
-  }, [guide]);
-
-  useEffect(() => {
-    if (!guide.length) return;
-    const timer = setTimeout(advanceExcursion, 5000);
-    return () => clearTimeout(timer);
-  }, [guide.length, advanceExcursion]);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (concertPopup) return;
-      if (event.key === 'Escape' && !dialog && guide.length) setGuide([]);
+      if (concertPopup || score) return;
+      if (
+        event.code === 'KeyP' &&
+        !event.repeat &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !dialog &&
+        event.target instanceof Element &&
+        !event.target.closest('input,textarea,select,[contenteditable],dialog')
+      ) {
+        event.preventDefault();
+        present();
+        return;
+      }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         if (!event.repeat) setDialog((current) => (current === 'commands' ? null : 'commands'));
@@ -288,7 +286,7 @@ export default function App() {
     }
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
-  }, [dialog, guide.length, concertPopup]);
+  });
   useEffect(() => {
     if (!secret) return;
     const timer = setTimeout(() => setSecret(false), 3500);
@@ -305,7 +303,12 @@ export default function App() {
         selectCity(city.id);
       },
     })),
-    { label: 'Запустить экскурсию', action: startExcursion },
+    ...(globe
+      ? [
+          { label: 'Смотреть презентацию', action: () => present() },
+          { label: 'Презентация без звука', action: () => present(true) },
+        ]
+      : []),
     { label: 'Открыть план тура', action: () => changeMode('tour') },
     { label: 'Открыть афишу концертов', action: () => changeMode('concerts') },
     { label: 'Выбрать радиостанцию', action: () => openStations() },
@@ -323,14 +326,8 @@ export default function App() {
     <>
       <MapHero
         showIntro={!introDismissed && !cityId && !region && mode === 'catalog'}
-        onGuide={startExcursion}
+        present={globe ? present : undefined}
         onSkip={dismissIntro}
-        onAdvance={advanceExcursion}
-        onExit={() => setGuide([])}
-        canGuide={!!byCity(search.results, genre).length}
-        guideProgress={
-          guide.length ? { current: guideTotal - guide.length + 1, total: guideTotal } : undefined
-        }
         secret={secret}
       >
         <Suspense
@@ -349,9 +346,8 @@ export default function App() {
             focus={cityId}
             region={region}
             route={route}
-            onInteract={() => {
-              if (guide.length) setGuide([]);
-            }}
+            onReady={setGlobe}
+            showing={!!score}
             onRegion={selectRegion}
             onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
             planning={tourMode}
@@ -365,6 +361,9 @@ export default function App() {
             revealStation={revealStation}
           />
         </Suspense>
+        {score && globe && (
+          <Presentation map={globe} score={score} done={() => setScore(undefined)} />
+        )}
       </MapHero>
       <header>
         <div className="masthead">
@@ -385,6 +384,16 @@ export default function App() {
             </strong>
           </a>
           <div className="toolbar">
+            {globe && (
+              <button
+                className="action icon-button"
+                title="Презентация (P)"
+                aria-label="Презентация"
+                onClick={() => present()}
+              >
+                <Icon name="play" />
+              </button>
+            )}
             <Favorites />
             <button
               className="action nav-launch"

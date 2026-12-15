@@ -74,23 +74,13 @@ try {
       await page.getByRole('button', { name: 'Хип-хоп', exact: true }).click();
       await page.getByRole('button', { name: /Хип-хоп · 5 из 107.*Все группы/ }).click();
       assert.deepEqual(await page.locator('.catalog .summary b').allTextContents(), ['27', '107']);
+      await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Быстрые команды' }).click();
-      assert.equal(await page.locator('.hero-copy').count(), 0);
-      await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
-      await page.getByText('Остановка 1 / 27').waitFor();
-      await page.getByRole('button', { name: 'Далее', exact: true }).click();
-      await page.getByRole('heading', { name: 'Якутск', exact: true }).waitFor();
-      await page.getByRole('button', { name: 'Выйти', exact: true }).click();
-      await page.locator('.guide-panel').waitFor({ state: 'detached' });
-      await page.getByRole('button', { name: 'Все города', exact: true }).click();
-      await page.getByRole('searchbox', { name: 'Поиск групп' }).fill('Juna');
-      await page.getByRole('button', { name: 'Найти группы' }).click();
-      await page.getByRole('button', { name: 'Быстрые команды' }).click();
-      await page.getByRole('button', { name: 'Запустить экскурсию' }).click();
-      await page.getByText('Остановка 1 / 1').waitFor();
-      await page.locator('.guide-panel').waitFor({ state: 'detached', timeout: 8000 });
-      assert.equal(await page.locator('.hero-copy').count(), 0);
-      await page.getByRole('heading', { name: 'Казань', exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Презентация без звука' }).click();
+      await page.getByRole('dialog', { name: 'Презентация' }).waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('.presentation').waitFor({ state: 'detached' });
+      await page.getByRole('button', { name: 'Приблизить' }).click();
       await page.getByRole('link', { name: 'Звукорбита — обзор' }).click();
       await page.getByRole('button', { name: 'Выбрать радиостанцию' }).click();
       await page.getByRole('textbox', { name: 'Поиск радиостанции' }).fill('Италия');
@@ -331,7 +321,7 @@ try {
       await page.keyboard.press('Escape');
       assert.deepEqual(errors, []);
       console.log(
-        `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`
+        `${width} px: поиск, город, полигон, радио, презентация, ссылка на тур и афиша — пройдены`
       );
     } finally {
       await context.close();

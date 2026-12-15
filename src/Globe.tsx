@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
+import { bands, cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
 import { lightweight } from './lib/device';
 import Icon from './Icon';
@@ -12,7 +12,8 @@ import { concertCount, type ConcertCity } from './lib/concerts';
 
 interface Props {
   route: Tour;
-  onInteract(): void;
+  showing: boolean;
+  onReady(map: LibreMap): void;
   planning: boolean;
   concertMode: boolean;
   concertCities: ConcertCity[];
@@ -87,7 +88,6 @@ export default function Globe(p: Props) {
     map.current = m;
     const stop = () => {
       setSpin(false);
-      callbacks.current.onInteract();
     };
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const motionChanged = () => {
@@ -202,6 +202,7 @@ export default function Globe(p: Props) {
         if (!['land', 'regions', 'cities'].every((id) => m.isSourceLoaded(id))) return;
         m.off('render', showMap);
         setPainted(true);
+        callbacks.current.onReady(m);
       }
       m.on('render', showMap);
       setReady(true);
@@ -210,7 +211,8 @@ export default function Globe(p: Props) {
       const wasOverview = !m.isZooming() && Math.abs(m.getZoom() - overviewZoom) < 0.02;
       m.resize();
       const fitted = homeZoom(container);
-      if (wasOverview && Math.abs(fitted - overviewZoom) >= 0.02) m.setZoom(fitted);
+      if (!callbacks.current.showing && wasOverview && Math.abs(fitted - overviewZoom) >= 0.02)
+        m.setZoom(fitted);
       overviewZoom = fitted;
     });
     resize.observe(container);
@@ -225,7 +227,7 @@ export default function Globe(p: Props) {
     };
   }, []);
   useEffect(() => {
-    if (!painted || !spin) return;
+    if (!painted || !spin || p.showing) return;
     const m = map.current!;
     let frame = 0,
       last = 0,
@@ -255,11 +257,11 @@ export default function Globe(p: Props) {
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [painted, spin]);
+  }, [painted, spin, p.showing]);
   useEffect(() => {
     if (!ready) return;
     const m = map.current!,
-      top = byCity(p.bands, p.genre);
+      top = byCity(p.showing ? bands : p.bands, p.showing ? '' : p.genre);
     const counts = new Map<string, number>();
     for (const x of top)
       counts.set(x.city.region, (counts.get(x.city.region) || 0) + x.bands.length);
@@ -287,7 +289,7 @@ export default function Globe(p: Props) {
         })
       )
     );
-  }, [ready, p.bands, p.genre, p.planning, p.route]);
+  }, [ready, p.bands, p.genre, p.planning, p.route, p.showing]);
   useEffect(() => {
     if (!ready) return;
     const m = map.current!;
@@ -478,7 +480,6 @@ export default function Globe(p: Props) {
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin(false);
                 map.current?.zoomIn({ duration: reduced() ? 0 : 250 });
               }}
@@ -488,7 +489,6 @@ export default function Globe(p: Props) {
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin(false);
                 map.current?.zoomOut({ duration: reduced() ? 0 : 250 });
               }}
@@ -498,7 +498,6 @@ export default function Globe(p: Props) {
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin((v) => !v);
               }}
               aria-label={spin ? 'Остановить вращение' : 'Вращать глобус'}

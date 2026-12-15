@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Map as LibreMap } from 'maplibre-gl';
+import { pose, story } from './camera';
+import { BAR, ticks } from './show.config';
+import type { Score } from './player';
+import Icon from '../Icon';
+import './show.css';
+export default function Presentation({
+  map,
+  score,
+  done,
+}: {
+  map: LibreMap;
+  score: Score;
+  done: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const skip = useRef(() => {});
+  const [audible, setAudible] = useState(false);
+  const finish = useRef(done);
+  finish.current = done;
+  useEffect(() => {
+    const root = ref.current!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const controls = [
+      map.dragPan,
+      map.scrollZoom,
+      map.touchZoomRotate,
+      map.keyboard,
+      map.doubleClickZoom,
+      map.boxZoom,
+    ].filter((c) => c.isEnabled());
+    const snapshot = {
+      center: map.getCenter(),
+      zoom: map.getZoom(),
+      pitch: map.getPitch(),
+      bearing: map.getBearing(),
+    };
+    map.stop();
+    controls.forEach((c) => c.disable());
+    map.setMaxPitch(40);
+    map.resize();
+    const previous = document.activeElement;
+    root.querySelector('button')?.focus({ preventScroll: true });
+    const hidden = [
+      'radio',
+      'radio-clusters',
+      'radio-cluster-count',
+      'route',
+      'selection',
+      'concerts',
+      'concert-count',
+      'concert-halo',
+      'on-air',
+    ];
+    const layers = hidden.map(
+      (id) => [id, map.getLayoutProperty(id, 'visibility') || 'visible'] as const
+    );
+    for (const id of hidden) map.setLayoutProperty(id, 'visibility', 'none');
+    let frame = 0,
+      last = -1,
+      exiting = false,
+      completed = false,
+      timeout = 0;
+    score.ready.then(setAudible);
+    function draw() {
+      const t = score.time(),
+        bar = t / BAR;
+      if (t >= score.duration) {
+        completed = true;
+        score.finish(false);
+        finish.current();
+        return;
+      }
+      last = ticks(last, t);
+      const camera = pose(reduced ? Math.floor(bar / 4) * 4 * BAR : t);
+      map.jumpTo(camera);
+      root.dataset.bar = String(Math.floor(bar));
+      root.querySelector('h2')!.textContent =
+        bar < 4
+          ? 'Звукорбита'
+          : bar < 8
+            ? story.west.city.name
+            : bar < 12
+              ? story.east.city.name
+              : 'Звукорбита';
+      frame = requestAnimationFrame(draw);
+    }
+    skip.current = () => {
+      if (exiting) return;
+      exiting = true;
+      cancelAnimationFrame(frame);
+      score.finish(true);
+      root.classList.add('exiting');
+      if (!reduced) map.easeTo({ ...pose(score.duration), duration: 400 });
+      timeout = window.setTimeout(() => finish.current(), 410);
+    };
+    function key(e: KeyboardEvent) {
+      if (e.key === 'Escape') skip.current();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const buttons = root.querySelectorAll('button');
+        buttons[document.activeElement === buttons[0] ? 1 : 0].focus();
+      }
+    }
+    window.addEventListener('keydown', key);
+    draw();
+    return () => {
+      window.removeEventListener('keydown', key);
+      cancelAnimationFrame(frame);
+      clearTimeout(timeout);
+      score.finish(!completed);
+      if (map.getCanvas()?.isConnected) {
+        map.stop();
+        map.jumpTo(snapshot);
+        map.setMaxPitch(0);
+        controls.forEach((c) => c.enable());
+        map.touchZoomRotate.disableRotation();
+        map.keyboard.disableRotation();
+        for (const [id, v] of layers) map.setLayoutProperty(id, 'visibility', v);
+      }
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [map, score]);
+  return (
+    <div
+      ref={ref}
+      className="presentation"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Презентация"
+      onClick={() => skip.current()}
+    >
+      <h2 />
+      <div className="show-controls">
+        <button
+          className="action"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (audible) {
+              score.mute();
+              setAudible(false);
+            } else void score.enable().then(setAudible);
+          }}
+          aria-label={audible ? 'Выключить музыку' : 'Включить музыку'}
+        >
+          <Icon name={audible ? 'sound' : 'mute'} />
+        </button>
+        <button className="action">Пропустить</button>
+      </div>
+    </div>
+  );
+}
