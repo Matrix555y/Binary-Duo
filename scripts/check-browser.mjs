@@ -208,6 +208,15 @@ try {
       await page.getByRole('button', { name: 'Каталог', exact: true }).click();
       await page.getByRole('button', { name: 'Афиша', exact: true }).click();
       await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
+      await page.route('**/api/navigator', (r) => r.fulfill({ json: { mode: 'local' } }));
+      await page.getByRole('button', { name: 'Навигатор', exact: true }).click();
+      await page.getByRole('button', { name: /Составь тур для панк/ }).click();
+      await page.getByText('Локальный режим').waitFor();
+      assert.equal(await page.locator('.itinerary ol > li').count(), 5);
+      assert.equal(await page.locator('.itinerary ol > li strong').first().textContent(), 'Казань');
+      await page.getByRole('button', { name: 'Вернуть как было' }).click();
+      await page.getByRole('button', { name: 'Закрыть навигатор' }).click();
+      await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

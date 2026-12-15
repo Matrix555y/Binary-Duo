@@ -1478,3 +1478,81 @@ footer .radio-title {
     padding-left: 5px;
   }
 }
+
+.nav-launch svg {
+  color: var(--accent);
+}
+.navigator {
+  position: fixed;
+  z-index: 12;
+  left: clamp(16px, 3vw, 60px);
+  bottom: 94px;
+  width: min(366px, calc(100% - 32px));
+  max-height: min(65dvh, 620px);
+  overflow: auto;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  animation: reveal 0.25s var(--ease);
+}
+.navigator h2 {
+  font-size: 19px;
+}
+.navigator form {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.navigator form button {
+  padding: 8px;
+}
+.navigator input,
+.planner select,
+.planner input,
+.booking {
+  background: var(--ink);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.navigator small {
+  color: var(--muted);
+  display: block;
+  margin: 6px 0;
+}
+.suggestions {
+  display: grid;
+  gap: 5px;
+}
+.suggestions button {
+  text-align: left;
+  background: var(--surface);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.suggestions button:hover {
+  color: var(--accent);
+  background: var(--surface-hover);
+}
+@media (max-width: 710px) {
+  .navigator {
+    bottom: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    max-height: 49dvh;
+    padding: 14px;
+  }
+  .toolbar {
+    gap: 3px;
+  }
+  .masthead {
+    gap: 4px;
+  }
+}

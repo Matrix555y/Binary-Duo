@@ -60,6 +60,12 @@ const catalog = bands.map((band) => ({
   ),
 }));
 
+export function mentionedCities(query: string) {
+  const tokens = normalize(query).split(' ');
+  const index = (id: string) =>
+    tokens.findIndex((token) => cityStems[id].some((stem) => token.startsWith(stem)));
+  return cities.filter((city) => index(city.id) >= 0).sort((a, b) => index(a.id) - index(b.id));
+}
 export function keywordSearch(query: string) {
   let phrase = ' ' + normalize(query) + ' ';
   if (!phrase.trim()) return bands;

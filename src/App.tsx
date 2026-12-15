@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Navigator from './Navigator';
+import { nearestStation, type Action } from './lib/navigator';
 import Catalog from './Catalog';
 import { bands, byCity, cities, GENRES } from './lib/data';
 import { planTour } from './lib/tour';
@@ -89,6 +91,76 @@ export default function App() {
   const route = useMemo(() => planTour(tourMode ? cityIds : []), [tourMode, cityIds]);
   const catalog = tourMode ? bands : search.results;
 
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
+  function saveMap() {
+    return () => {
+      setMode(mode);
+      setCity(cityId);
+      setRegion(region);
+      setGenre(genre);
+      setCityIds(cityIds);
+      setConcertCity('');
+      setConcertPeriod(concertPeriod);
+      setExpanded(expanded);
+      search.restore(search.query, search.results);
+      if (radio.active && radio.station) radio.play(radio.station);
+      else radio.stop();
+    };
+  }
+  function applyAction(action: Action) {
+    setGuide([]);
+    setConcertCity('');
+    if (action.type === 'show_bands' || action.type === 'open_band') {
+      const ids = action.type === 'show_bands' ? action.bandIds : [action.bandId];
+      const list = bands.filter((b) => ids.includes(b.id));
+      setMode('catalog');
+      setRegion('');
+      setGenre('');
+      setCity(list.length === 1 ? list[0].cityId : '');
+      if (list.length && list.every((b) => b.genre === list[0].genre)) setGenre(list[0].genre);
+      search.restore('Подборка навигатора', list);
+      return;
+    }
+    search.restore('', bands);
+    if (action.type === 'set_genre') {
+      setMode('catalog');
+      setGenre(action.genre);
+      setCity('');
+      setRegion('');
+      return;
+    }
+    const target = cities.find((c) => c.id === action.cityIds[0]);
+    if (action.type === 'plan_tour') {
+      setMode('tour');
+      setCity('');
+      setRegion('');
+      setCityIds(action.cityIds);
+      setExpanded(true);
+      return;
+    }
+    if (action.type === 'show_concerts') {
+      setMode('concerts');
+      setCity('');
+      setRegion('');
+      setConcertNow(Date.now());
+      setConcertPeriod(action.days);
+      setConcertCity(target?.id || '');
+      return;
+    }
+    if (!target) return;
+    if (action.type === 'fly_to_city') selectCity(target.id);
+    if (action.type === 'open_region') selectRegion(target.region);
+    if (action.type === 'play_radio_near') {
+      const station = nearestStation(target.id, radio.stations);
+      if (station) {
+        setMode('catalog');
+        setCity('');
+        setRegion('');
+        radio.play(station);
+        setRevealStation({ ...station });
+      }
+    }
+  }
   function openStations(ids?: string[]) {
     setStationGroup(ids ? new Set(ids) : undefined);
     setDialog('stations');
@@ -192,6 +264,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [secret]);
   const commands = [
+    { label: 'Спросить навигатора…', action: () => setNavigatorOpen(true) },
     ...cities.map((city) => ({
       label: city.name,
       hint: 'Город',
@@ -281,6 +354,15 @@ export default function App() {
             </strong>
           </a>
           <div className="toolbar">
+            <button
+              className="action nav-launch"
+              aria-label="Навигатор"
+              aria-expanded={navigatorOpen}
+              onClick={() => setNavigatorOpen(!navigatorOpen)}
+            >
+              <Icon name="orbit" />
+              <span>Навигатор</span>
+            </button>
             <button
               className="action"
               onClick={() => setDialog('commands')}
@@ -401,6 +483,20 @@ export default function App() {
           </>
         )}
       </aside>
+      {navigatorOpen && (
+        <Navigator
+          context={{
+            cityId,
+            regionId: region,
+            genre,
+            tourCityIds: cityIds,
+            concertDays: concertPeriod,
+          }}
+          apply={applyAction}
+          snapshot={saveMap}
+          close={() => setNavigatorOpen(false)}
+        />
+      )}
       <RadioBar radio={radio} openStations={() => openStations()} />
       {concertPopup && <ConcertPopup listing={concertPopup} close={() => setConcertCity('')} />}
       {dialog && (

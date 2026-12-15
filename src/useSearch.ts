@@ -30,5 +30,10 @@ export function useSearch() {
       /* Результат локального поиска уже показан. */
     }
   }
-  return { query, results, submit, cancelRefinement: () => current.current?.abort() };
+  function restore(value: string, list: typeof bands) {
+    current.current?.abort();
+    setQuery(value);
+    setResults(list);
+  }
+  return { query, results, submit, restore, cancelRefinement: () => current.current?.abort() };
 }
