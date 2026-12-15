@@ -5,8 +5,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 test('без модели возвращает управление локальному поиску', async () => {
-  vi.stubEnv('GEMINI_MODEL', '');
+  vi.stubEnv('LLM_PROVIDER', 'none');
+  const fetch = vi.fn();
+  vi.stubGlobal('fetch', fetch);
   expect(await search('панк')).toEqual({ mode: 'local' });
+  expect(fetch).not.toHaveBeenCalled();
 });
 test('очищает ответ модели от чужих id и повторов', async () => {
   vi.stubEnv('LLM_PROVIDER', 'gemini');
