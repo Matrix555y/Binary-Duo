@@ -1556,3 +1556,29 @@ footer .radio-title {
     gap: 4px;
   }
 }
+
+.planner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin: 12px 0;
+}
+.planner label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.planner select {
+  display: block;
+  margin-top: 4px;
+}
+.itinerary details details {
+  width: 100%;
+}
+.itinerary details div {
+  flex-wrap: wrap;
+}
+.booking {
+  resize: vertical;
+  font: 13px var(--body);
+}

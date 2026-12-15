@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
@@ -214,9 +215,22 @@ try {
       await page.getByText('Локальный режим').waitFor();
       assert.equal(await page.locator('.itinerary ol > li').count(), 5);
       assert.equal(await page.locator('.itinerary ol > li strong').first().textContent(), 'Казань');
+      assert.ok((await page.locator('.itinerary summary').count()) > 0);
       await page.getByRole('button', { name: 'Вернуть как было' }).click();
       await page.getByRole('button', { name: 'Закрыть навигатор' }).click();
       await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();
+      await page.getByRole('button', { name: 'План тура', exact: true }).click();
+      await page.getByRole('button', { name: 'Подобрать тур' }).click();
+      await page.getByRole('combobox', { name: 'Финиш' }).selectOption('novosibirsk');
+      await page.locator('.planner select').nth(2).selectOption('punk');
+      await page.getByRole('button', { name: 'Построить', exact: true }).click();
+      assert.equal(await page.locator('.itinerary li strong').last().textContent(), 'Новосибирск');
+      const download = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Скачать афишу PNG' }).click();
+      const png = await (await download).path();
+      const bytes = await readFile(png);
+      assert.equal(bytes.readUInt32BE(16), 1080);
+      assert.equal(bytes.readUInt32BE(20), 1350);
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

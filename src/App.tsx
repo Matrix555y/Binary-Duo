@@ -3,7 +3,7 @@ import Navigator from './Navigator';
 import { nearestStation, type Action } from './lib/navigator';
 import Catalog from './Catalog';
 import { bands, byCity, cities, GENRES } from './lib/data';
-import { planTour } from './lib/tour';
+import { planTour, orderedTour } from './lib/tour';
 import { useRadio } from './useRadio';
 import SearchBox from './SearchBox';
 import { useSearch } from './useSearch';
@@ -46,6 +46,10 @@ export default function App() {
   const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
   const [concertNow, setConcertNow] = useState(() => Date.now());
   const [concertCity, setConcertCity] = useState('');
+  const [autoDays, setAutoDays] = useState<ConcertPeriod | undefined>(() => {
+    const days = Number(new URLSearchParams(location.hash.slice(1)).get('window'));
+    if (linked.ids.length >= 3 && [7, 14, 30].includes(days)) return days as ConcertPeriod;
+  });
   const [cityIds, setCityIds] = useState(linked.ids);
   const [guide, setGuide] = useState<string[]>([]);
   const [introDismissed, setIntroDismissed] = useState(() => {
@@ -88,7 +92,10 @@ export default function App() {
   }
   const radio = useRadio(),
     search = useSearch();
-  const route = useMemo(() => planTour(tourMode ? cityIds : []), [tourMode, cityIds]);
+  const route = useMemo(
+    () => (tourMode && autoDays ? orderedTour(cityIds) : planTour(tourMode ? cityIds : [])),
+    [tourMode, cityIds, autoDays]
+  );
   const catalog = tourMode ? bands : search.results;
 
   const [navigatorOpen, setNavigatorOpen] = useState(false);
@@ -99,6 +106,7 @@ export default function App() {
       setRegion(region);
       setGenre(genre);
       setCityIds(cityIds);
+      setAutoDays(autoDays);
       setConcertCity('');
       setConcertPeriod(concertPeriod);
       setExpanded(expanded);
@@ -135,6 +143,7 @@ export default function App() {
       setCity('');
       setRegion('');
       setCityIds(action.cityIds);
+      setAutoDays(concertPeriod);
       setExpanded(true);
       return;
     }
@@ -171,6 +180,7 @@ export default function App() {
     if (mode === 'catalog') setRevealStation({ ...station });
   }
   function toggleTourCity(id: string) {
+    setAutoDays(undefined);
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
   function selectCity(id: string) {
@@ -455,7 +465,17 @@ export default function App() {
             genre={genre}
             route={route}
             toggle={toggleTourCity}
-            clear={() => setCityIds([])}
+            autoDays={autoDays}
+            choose={(ids, style, days) => {
+              setCityIds(ids);
+              setGenre(style);
+              setAutoDays(days);
+              setExpanded(true);
+            }}
+            clear={() => {
+              setCityIds([]);
+              setAutoDays(undefined);
+            }}
           />
         ) : (
           <>

@@ -1,4 +1,5 @@
 import { bands, cities, byCity, GENRES, type Genre } from './data';
+import { suggestTour } from './tour';
 import { keywordSearch, mentionedCities } from './search';
 import { upcomingConcerts } from './concerts';
 import type { Action, MapContext, ResponsePlan } from './navigator';
@@ -54,14 +55,13 @@ export function localNavigator(text: string, context: MapContext): ResponsePlan 
     if (!city) return answer('Укажите город старта, например Казань.');
     const count = Math.max(3, Math.min(8, Number(q.match(/(\d+)\s*(?:город|останов)/)?.[1] || 5)));
     const style = genre || context.genre || 'punk';
-    const ids = [
-      ...new Set([
-        city.id,
-        ...places.map((c) => c.id),
-        ...byCity(bands, style).map((x) => x.city.id),
-        ...cities.map((c) => c.id),
-      ]),
-    ].slice(0, count);
+    const ids = suggestTour({
+      start: city.id,
+      finish: places[1]?.id,
+      genre: style,
+      count,
+      days: context.concertDays || 14,
+    }).stops.map((c) => c.id);
     return answer(
       'Старт — ' +
         city.name +
