@@ -1,10 +1,21 @@
 import { randomUUID } from 'node:crypto';
 
+import { Agent } from 'undici';
+import { readFileSync } from 'node:fs';
+import { rootCertificates } from 'node:tls';
+
+const gigaAgent = new Agent({
+  connect: {
+    ca: [...rootCertificates, readFileSync(new URL('./russian-root.pem', import.meta.url), 'utf8')],
+  },
+});
 let token;
 let pending = 0;
 let tail = Promise.resolve();
 async function request(url, body, signal, headers = {}) {
+  const scoped = ['ngw.devices.sberbank.ru', 'api.giga.chat'].includes(new URL(url).hostname);
   const response = await fetch(url, {
+    ...(scoped ? { dispatcher: gigaAgent, redirect: 'error' } : {}),
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json', ...headers },

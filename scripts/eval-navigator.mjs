@@ -29,6 +29,7 @@ try {
     process.env.GEMINI_MODEL = 'fixture';
     process.env.GEMINI_API_KEY = 'fixture';
   }
+  let failed = 0;
   for (const [text, expected] of cases) {
     const local = localNavigator(text, {});
     if (!live)
@@ -48,7 +49,14 @@ try {
         },
       }
     );
-    if (live && result.mode === 'local' && expected) throw Error('Нет ответа модели');
+    if (live) {
+      const ok = expected
+        ? result.mode === 'ai' && result.actions.some((a) => a.type === expected)
+        : !result.actions?.length;
+      console.log(ok ? 'OK' : 'FAIL', text, result.mode);
+      if (!ok) failed++;
+      continue;
+    }
     const actions = result.mode === 'local' ? local.actions : result.actions;
     if (expected)
       assert(
@@ -57,7 +65,8 @@ try {
       );
     else assert.equal(actions.length, 0);
   }
-  console.log(cases.length, live ? 'live' : 'mock');
+  console.log(cases.length, live ? 'live' : 'mock', failed, 'failed');
+  if (failed) process.exitCode = 1;
 } finally {
   globalThis.fetch = original;
   await server.close();

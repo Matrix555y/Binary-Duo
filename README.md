@@ -82,7 +82,7 @@ npm run test:browser
 
 ## Поиск и публикация
 
-На сервере `LLM_PROVIDER=none` отключает обращения к моделям. Для GigaChat задайте `LLM_PROVIDER=gigachat`, `GIGACHAT_AUTH_KEY` и `GIGACHAT_MODEL`. Резервные провайдеры задаются в `LLM_FALLBACKS=openrouter,gemini`. OpenRouter требует `OPENROUTER_API_KEY` и `OPENROUTER_MODEL` с окончанием `:free`. При необходимости добавьте доверенный корневой сертификат через `NODE_EXTRA_CA_CERTS` при запуске Node. Ошибки TLS переводят запрос к следующему провайдеру.
+На сервере `LLM_PROVIDER=none` отключает обращения к моделям. Для GigaChat задайте `LLM_PROVIDER=gigachat`, `GIGACHAT_AUTH_KEY` и `GIGACHAT_MODEL`. Резервные провайдеры задаются в `LLM_FALLBACKS=openrouter,gemini`. OpenRouter требует `OPENROUTER_API_KEY` и `OPENROUTER_MODEL` с окончанием `:free`. Для двух узлов GigaChat используется отдельный HTTPS-клиент undici с дополнительным корневым сертификатом. [Инструкция Сбера](https://developers.sber.ru/docs/ru/gigachat/certificates) · [Источник сертификата](https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt) Ошибки TLS переводят запрос к следующему провайдеру.
 
 Локальный поиск понимает названия, жанры и города, например «постпанк из Калининграда». При наличии `GEMINI_MODEL` и `GEMINI_API_KEY` сервер может уточнить выдачу. Для разработки задайте их в `.env.local`, для публикации — в серверном окружении проекта Vercel. В модель передаются только запрос и краткий каталог без контактов. Сервер пропускает только известные ID.
 

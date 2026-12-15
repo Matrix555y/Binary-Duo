@@ -93,7 +93,17 @@ export default function Navigator({ context, apply, snapshot, close }: Props) {
           if (
             remote.mode === 'ai' &&
             Array.isArray(remote.actions) &&
-            !result.actions.some((a) => a.type === 'plan_tour' || a.type === 'show_concerts')
+            remote.actions.length === result.actions.length &&
+            result.actions.every((action, index) => {
+              const next = remote.actions[index];
+              if (action.type !== next?.type) return false;
+              if (action.type === 'show_bands')
+                return (
+                  next.bandIds?.length &&
+                  next.bandIds.every((id: string) => action.bandIds.includes(id))
+                );
+              return JSON.stringify(action) === JSON.stringify(next);
+            })
           )
             result = remote;
         }

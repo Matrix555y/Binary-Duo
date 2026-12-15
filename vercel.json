@@ -1,5 +1,5 @@
 {
-  "functions": { "api/*.mjs": { "maxDuration": 10 } },
+  "functions": { "api/*.mjs": { "maxDuration": 10, "includeFiles": "api/russian-root.pem" } },
   "framework": "vite",
   "buildCommand": "node scripts/vercel-build.mjs",
   "outputDirectory": "dist"
