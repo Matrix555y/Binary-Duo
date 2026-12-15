@@ -2,10 +2,12 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource/unbounded/cyrillic-600.css';
 import '@fontsource/unbounded/latin-600.css';
 import '@fontsource-variable/inter';
+import { lightweight } from './lib/device';
 import App from './App';
 import './style.css';
 import icon from './assets/favicon.svg?inline';
 document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
+if (lightweight) document.documentElement.classList.add('lightweight');
 const root = createRoot(document.getElementById('root')!);
 function renderLocation() {
   root.render(<App key={location.hash} />);

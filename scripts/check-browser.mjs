@@ -25,6 +25,10 @@ try {
     });
     try {
       const page = await context.newPage();
+      if (mobile)
+        await page.addInitScript(() =>
+          Object.defineProperty(navigator, 'hardwareConcurrency', { value: 4 })
+        );
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => {
@@ -236,6 +240,7 @@ try {
       await page.goto(url + '#band=neriberry');
       await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
       assert.equal(await page.locator('.band-card').count(), 1);
+      if (mobile) assert.equal(await page.locator('html.lightweight').count(), 1);
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

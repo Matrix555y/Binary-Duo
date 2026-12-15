@@ -1,4 +1,5 @@
 import { useRef, type PointerEvent, type ReactNode } from 'react';
+import { lightweight } from './lib/device';
 import poster from './assets/orbit-poster.webp?url';
 import Icon from './Icon';
 export default function MapHero({
@@ -31,7 +32,11 @@ export default function MapHero({
   const hub = useRef<HTMLElement>(null);
   const dust = useRef<HTMLDivElement>(null);
   function parallax(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (
+      lightweight ||
+      event.pointerType !== 'mouse' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
       return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - rect.left - rect.width / 2) * 0.035;

@@ -1598,3 +1598,17 @@ footer .radio-title {
   min-width: 0;
   max-width: 100%;
 }
+
+.lightweight .hero-dust,
+.lightweight .card-glow {
+  display: none;
+}
+.lightweight .navigator,
+.lightweight .dialog,
+.lightweight .dialog::backdrop {
+  backdrop-filter: none;
+}
+.lightweight .selected-dot::before,
+.lightweight .selected-dot::after {
+  animation: none;
+}

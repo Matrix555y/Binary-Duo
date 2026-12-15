@@ -3,6 +3,7 @@ import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-g
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
+import { lightweight } from './lib/device';
 import Icon from './Icon';
 import { collection, point } from './mapFeatures';
 
@@ -45,7 +46,7 @@ export default function Globe(p: Props) {
   const [ready, setReady] = useState(false);
   const [painted, setPainted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [spin, setSpin] = useState(() => !reduced());
+  const [spin, setSpin] = useState(() => !reduced() && !lightweight);
   const pulse = useRef<maplibregl.Marker>();
   useEffect(() => {
     const container = el.current!;
@@ -62,9 +63,9 @@ export default function Globe(p: Props) {
         maxPitch: 0,
         dragRotate: false,
         touchPitch: false,
-        pixelRatio: Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
+        pixelRatio: lightweight ? 1 : Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
         attributionControl: false,
-        canvasContextAttributes: { antialias: !coarse },
+        canvasContextAttributes: { antialias: !coarse && !lightweight },
         style: {
           version: 8,
           projection: { type: 'globe' },
@@ -228,7 +229,7 @@ export default function Globe(p: Props) {
     let frame = 0,
       last = 0,
       nextDraw = 0;
-    const interval = 1000 / 60;
+    const interval = 1000 / (lightweight ? 30 : 60);
     const tick = (t: number) => {
       if (t >= nextDraw - 0.4) {
         if (last) {
@@ -303,7 +304,11 @@ export default function Globe(p: Props) {
     for (const id of concertLayers)
       m.setLayoutProperty(id, 'visibility', p.concertMode ? 'visible' : 'none');
     for (const id of catalogLayers)
-      m.setLayoutProperty(id, 'visibility', p.concertMode ? 'none' : 'visible');
+      m.setLayoutProperty(
+        id,
+        'visibility',
+        p.concertMode || (lightweight && id === 'glow') ? 'none' : 'visible'
+      );
     if (tooltip.current) tooltip.current.hidden = true;
     m.getCanvas().style.cursor = '';
     if (p.concertMode) {
