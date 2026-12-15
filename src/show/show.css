@@ -37,8 +37,8 @@
   border-color: #514b70;
 }
 .presentation.exiting {
-  background: #080718;
-  transition: background 0.38s;
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 @media (max-width: 710px) {
   .hero-actions {
@@ -46,6 +46,9 @@
   }
   .hero-actions .guide {
     padding-inline: 7px;
+  }
+  .hero-actions small {
+    display: none;
   }
   .hero-actions .action {
     padding: 5px 8px;
@@ -129,7 +132,7 @@
   font-size: clamp(15px, 1.5vw, 22px);
 }
 .show-caption[data-scene='genre'] h2 {
-  color: var(--tone);
+  color: #fff;
   transition: color 0.3s;
 }
 .show-caption[data-scene='genre'] p {

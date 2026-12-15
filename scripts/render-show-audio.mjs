@@ -1,6 +1,7 @@
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+await mkdir('preview', { recursive: true });
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 const browser = await chromium.launch({ channel: 'msedge' });
 try {

@@ -44,6 +44,8 @@ export default function Presentation({
     const previous = document.activeElement;
     root.querySelector('button')?.focus({ preventScroll: true });
     const hidden = [
+      'major',
+      'minor',
       'cities',
       'glow',
       'city-names',
@@ -84,8 +86,9 @@ export default function Presentation({
         Math.max(0.52, Math.min(1.35, Math.min(width, root.clientHeight) / 670))
       );
       camera.zoom += fit;
-      map.jumpTo(camera);
-      root.dataset.bar = String(Math.floor(bar));
+      if (!reduced || root.dataset.still !== String(Math.floor(bar / 4))) map.jumpTo(camera);
+      root.dataset.still = String(Math.floor(bar / 4));
+      if (root.dataset.bar !== String(Math.floor(bar))) root.dataset.bar = String(Math.floor(bar));
       stage.frame(bar);
       frame = requestAnimationFrame(draw);
     }
@@ -95,7 +98,7 @@ export default function Presentation({
       cancelAnimationFrame(frame);
       score.finish(true);
       root.classList.add('exiting');
-      if (!reduced) map.easeTo({ ...pose(score.duration), duration: 400 });
+      if (!reduced) map.easeTo({ ...snapshot, duration: 400 });
       timeout = window.setTimeout(() => finish.current(), 410);
     };
     function key(e: KeyboardEvent) {

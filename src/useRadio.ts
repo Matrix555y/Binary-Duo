@@ -22,7 +22,7 @@ const stationStatus = {
 } as const;
 const refreshInterval = 180_000;
 
-export function useRadio() {
+export function useRadio(paused = false) {
   const [stations, setStations] = useState<Station[]>([]);
   const [catalog, setCatalog] = useState<'cached' | 'loading' | 'online'>('loading');
   const [updated, setUpdated] = useState<Date>();
@@ -34,6 +34,7 @@ export function useRadio() {
   latestStations.current = stations;
 
   useEffect(() => {
+    if (paused) return;
     const controller = new AbortController();
     let reserve: Station[] = [];
     const fallback = loadReserve().then((list) => {
@@ -86,7 +87,7 @@ export function useRadio() {
       window.removeEventListener('offline', offline);
       release.current();
     };
-  }, []);
+  }, [paused]);
 
   function connect(chosen: Station, allowBackup: boolean, queue?: Station[]) {
     release.current();

@@ -103,7 +103,7 @@ export default function App() {
     studio.tone();
     setConcertCity(id);
   }
-  const radio = useRadio(),
+  const radio = useRadio(!!score),
     search = useSearch(initial.band);
   const route = useMemo(
     () => (tourMode && autoDays ? orderedTour(cityIds) : planTour(tourMode ? cityIds : [])),
@@ -249,7 +249,10 @@ export default function App() {
   }
   function present(silent = false) {
     if (!globe || score) return;
+    search.cancelRefinement();
     radio.stop();
+    setNavigatorOpen(false);
+    setConcertCity('');
     setDialog(null);
     dismissIntro();
     setScore(soundtrack(studio.audioContext, silent));

@@ -81,9 +81,13 @@ export default function MapHero({
           <div className="hero-actions">
             {present && (
               <>
-                <button className="primary guide" onClick={() => present()}>
+                <button
+                  className="primary guide"
+                  aria-label="Смотреть презентацию"
+                  onClick={() => present()}
+                >
                   <Icon name="play" />
-                  Смотреть презентацию
+                  Смотреть презентацию <small>47 с</small>
                 </button>
                 <button
                   className="action show-muted"

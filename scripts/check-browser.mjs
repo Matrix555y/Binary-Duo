@@ -1,3 +1,4 @@
+import { checkShow } from './check-show.mjs';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
@@ -326,6 +327,7 @@ try {
     } finally {
       await context.close();
     }
+    await checkShow(browser, url, width);
   }
 } finally {
   await browser?.close();

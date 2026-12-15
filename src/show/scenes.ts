@@ -8,12 +8,8 @@ const cities = byCity(bands, '');
 const palette = (Object.keys(GENRES) as Genre[])
   .filter((g) => bands.some((b) => b.genre === g))
   .slice(0, 8);
-const request = 'Составь тур из ' + story.west.city.name + ' в ' + story.east.city.name;
-const query =
-  'Покажи ' +
-  GENRES[mainGenre(story.hub.bands)][0].toLowerCase() +
-  ' в городе ' +
-  story.hub.city.name;
+const request = story.west.city.name + '   →   ' + story.east.city.name;
+const query = story.hub.city.name + ' · ' + GENRES[mainGenre(story.hub.bands)][0];
 const result = localNavigator(query, {
   genre: '',
   cityId: '',
@@ -45,8 +41,11 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
     note = caption.querySelector('p')!,
     tag = caption.querySelector('small')!;
   const globe = map.getContainer();
+  const oldVisibility = map.getLayoutProperty('regions', 'visibility') || 'visible';
+  map.setLayoutProperty('regions', 'visibility', 'visible');
   const oldColor = map.getPaintProperty('regions', 'fill-color');
-  let phase = -1;
+  let phase = -1,
+    brightness = -1;
   const delta = Math.min(devicePixelRatio, 1.35);
   let w = 0,
     h = 0;
@@ -74,6 +73,11 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
     }
   }
   function frame(bar: number) {
+    const light = Math.round(smooth((bar - 1.6) / 1.8) * 20);
+    if (light !== brightness) {
+      map.setPaintProperty('regions', 'fill-opacity', 0.24 + light * 0.035);
+      brightness = light;
+    }
     const beat = bar * 4;
     const intro = bar < 3.35,
       end = bar >= 13;
@@ -113,7 +117,7 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
         const z = star.z * (reduced ? 1 : 1 + bar * 0.035);
         const dx = star.x * w * z,
           dy = star.y * h * z;
-        if (Math.hypot(dx, dy) < Math.min(w, h) * 0.42 && bar > 1) continue;
+        if (Math.hypot(dx, dy) < Math.min(w, h) * 0.44 && bar > 1) continue;
         dot(
           w / 2 + dx,
           h / 2 + dy,
@@ -162,7 +166,7 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
       if (east && age > 0 && !reduced)
         dot(x, y, age * Math.min(w, h) * 0.38, '#bdaeef', 0.22 * (1 - smooth(age)), false);
     }
-    const travel = smooth(bar - 12);
+    const travel = reduced ? 1 : smooth((bar - 12) / 0.84);
     if (tour && story.route.legs.length) {
       const line = story.route.legs[0].coordinates;
       g.lineJoin = 'round';
@@ -211,14 +215,14 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
         GENRES[style][0];
       opacity = smooth((bar - (west ? 3.77 : 7.77)) * 4) * smooth(((west ? 5.55 : 9.65) - bar) * 3);
     } else if (genres) {
-      kicker = 'ПОИСК ПО ЖАНРАМ';
-      title = GENRES[genre][0];
+      kicker = bar < 11 ? 'ПОИСК ПО ЖАНРАМ' : 'НАВИГАТОР';
+      title = bar < 11 ? GENRES[genre][0] : story.hub.city.name;
       sub =
         bar < 11
           ? ''
-          : bar < 11.77
-            ? query.slice(0, Math.ceil(((bar - 11) * query.length) / 0.77)) + '▏'
-            : story.hub.city.name + ' · ' + label(count);
+          : bar < 11.62 && !reduced
+            ? query.slice(0, Math.ceil(((bar - 11) * query.length) / 0.62)) + '▏'
+            : GENRES[mainGenre(story.hub.bands)][0] + ' · ' + label(count);
       opacity = reduced ? 1 : 0.65 + 0.35 * smooth((beat % 1) * 3);
     } else if (tour) {
       title = fmt.format(Math.round(story.route.km * travel)) + ' км';
@@ -245,7 +249,11 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
     close() {
       observer.disconnect();
       globe.style.removeProperty('opacity');
-      if (map.getCanvas()?.isConnected) map.setPaintProperty('regions', 'fill-color', oldColor);
+      if (map.getCanvas()?.isConnected) {
+        map.setPaintProperty('regions', 'fill-color', oldColor);
+        map.setPaintProperty('regions', 'fill-opacity', 0.94);
+        map.setLayoutProperty('regions', 'visibility', oldVisibility);
+      }
     },
   };
 }
