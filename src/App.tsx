@@ -72,7 +72,7 @@ export default function App() {
   const [cityIds, setCityIds] = useState(linked.ids);
   const [globe, setGlobe] = useState<LibreMap>();
   const [score, setScore] = useState<Score>();
-  const [opening, setOpening] = useState(location.hash === '#intro');
+  const [opening, setOpening] = useState(!location.hash || location.hash === '#intro');
   const [cinema, setCinema] = useState(false);
   const [dialog, setDialog] = useState<DialogMode | null>(null);
   const [stationGroup, setStationGroup] = useState<Set<string>>();
@@ -150,8 +150,10 @@ export default function App() {
   }
   useEffect(() => {
     function back() {
-      if (!location.hash || /^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash))
+      if (!location.hash || /^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash)) {
+        setOpening(false);
         visit(currentPage());
+      }
     }
     window.addEventListener('popstate', back);
     return () => window.removeEventListener('popstate', back);

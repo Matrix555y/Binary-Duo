@@ -15,8 +15,7 @@ export async function checkSpace(browser, url, width) {
       if (m.type() === 'error') errors.push(m.text());
     });
     await page.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
-    await page.addInitScript(() => sessionStorage.setItem('orbit-galaxy', 'seen'));
-    await page.goto(url);
+    await page.goto(url + '#radio');
     await page.getByRole('button', { name: 'Карта', exact: true }).click();
     await page.locator('.space-launch').click();
     const view = page.locator('.space-view');

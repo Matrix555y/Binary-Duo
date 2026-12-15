@@ -20,7 +20,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     page.setDefaultTimeout(7500);
     const button = (name) => page.getByRole('button', { name, exact: true });
-    await page.goto(base);
+    await page.goto(base + '#radio');
     if (mobile) {
       const dock = page.locator('.tune-dock');
       await dock.waitFor();

@@ -74,7 +74,7 @@ export default function Opening({
     <dialog
       ref={ref}
       className="opening"
-      aria-label="Двойное нажатие или Enter — презентация с музыкой. Прокрутка или Escape — открыть карту."
+      aria-label="Двойное нажатие или Enter — презентация с музыкой. Прокрутка или Escape — открыть радио."
       onCancel={(e) => {
         e.preventDefault();
         done(false);

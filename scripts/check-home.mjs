@@ -18,8 +18,14 @@ try {
       if (m.type() === 'error') errors.push(m.text());
     });
     await p.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
-    await p.addInitScript(() => sessionStorage.setItem('orbit-galaxy', 'seen'));
     await p.goto(pathToFileURL('preview/index.html').href);
+    const opening = p.locator('.opening[open]');
+    await opening.waitFor();
+    await p.locator('.intro-skip').click();
+    await p.locator('.tune-title').waitFor();
+    await p.reload();
+    await opening.waitFor();
+    await p.keyboard.press('Escape');
     await p.locator('.night-planet').waitFor();
     const dock = p.locator('.tune-dock button');
     const tabs = p.locator('.tune-head .tune-tabs button');

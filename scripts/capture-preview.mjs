@@ -52,7 +52,7 @@ try {
       hasTouch: width === 375,
     });
     await page.route('**/*.api.radio-browser.info/**', (route) => route.fulfill({ json: [] }));
-    await page.goto(url);
+    await page.goto(url + '#music');
     await page.locator('.visible-map').waitFor();
     await page.locator('.map-notice').waitFor({ state: 'hidden' });
     await page.evaluate(() => document.fonts.ready);
