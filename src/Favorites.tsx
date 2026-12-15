@@ -39,6 +39,9 @@ function toggle(item: Item) {
   items = items.some((i) => i.id === item.id)
     ? items.filter((i) => i.id !== item.id)
     : [item, ...items];
+  persist();
+}
+function persist() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(items));
     temporary = false;
@@ -77,9 +80,43 @@ export default function Favorites({
   play,
 }: { page?: boolean; play?: (id: string) => void } = {}) {
   const list = useList();
+  const shared = page && location.hash.startsWith('#orbit=');
+  const ids = new Set(
+    (new URLSearchParams(location.hash.slice(1)).get('orbit') || '').split(',').filter(Boolean)
+  );
+  const sharedBands = shared ? bands.filter((b) => ids.has(b.id)) : [];
+  const visible: Item[] = shared
+    ? sharedBands.map((b) => ({ kind: 'band', id: 'band:' + b.id, name: b.name }))
+    : list;
+  const shareUrl = new URL(location.href);
+  shareUrl.search = '';
+  shareUrl.hash =
+    'orbit=' +
+    list
+      .filter((item) => item.kind === 'band')
+      .map((item) => item.id.slice(5))
+      .join(',');
+  const [link, setLink] = useState('');
+  async function share() {
+    setLink(shareUrl.href);
+    try {
+      await navigator.clipboard.writeText(shareUrl.href);
+      setCopy('Ссылка на группы скопирована');
+    } catch {
+      setCopy('Скопируйте ссылку вручную');
+    }
+  }
+  function importBands() {
+    const added = visible.filter((b) => !items.some((i) => i.id === b.id));
+    items = [...added, ...items];
+    persist();
+    setCopy(
+      added.length ? 'Добавлено в избранное · ' + added.length : 'Все группы уже в избранном'
+    );
+  }
   const dialog = useRef<HTMLDialogElement>(null);
   const [copy, setCopy] = useState('');
-  const text = list.map((i) => i.name + (i.station ? ' · ' + i.station : '')).join('\n');
+  const text = visible.map((i) => i.name + (i.station ? ' · ' + i.station : '')).join('\n');
   async function copyAll() {
     try {
       await navigator.clipboard.writeText(text);
@@ -99,6 +136,7 @@ export default function Favorites({
           aria-haspopup="dialog"
           onClick={() => {
             setCopy('');
+            setLink('');
             dialog.current?.showModal();
           }}
         >
@@ -112,7 +150,7 @@ export default function Favorites({
       >
         <div className="dialog-title">
           <h2 id={page ? 'saved-heading' : 'likes-heading'}>
-            {page ? 'Избранное' : 'Моя подборка'}
+            {shared ? 'Орбита друга' : page ? 'Избранное' : 'Моя подборка'}
           </h2>
           {!page && (
             <button
@@ -127,7 +165,17 @@ export default function Favorites({
         {temporary && (
           <p role="status">Браузер запретил сохранение. Подборка доступна до перезагрузки.</p>
         )}
-        {!list.length ? (
+        {shared && (
+          <>
+            <a href="#favorites">Моё избранное</a>
+            {ids.size > visible.length && (
+              <p>В этом каталоге недоступно групп · {ids.size - visible.length}</p>
+            )}
+          </>
+        )}
+        {!visible.length && shared ? (
+          <p>В этой подборке нет доступных групп.</p>
+        ) : !visible.length ? (
           <p>
             Нажмите сердечко в карточке группы или в плеере. Здесь появятся любимые группы, станции
             и треки.
@@ -137,7 +185,26 @@ export default function Favorites({
             <button className="primary" onClick={copyAll}>
               Копировать список
             </button>
+            {shared ? (
+              <button className="action" onClick={importBands}>
+                Добавить все в избранное
+              </button>
+            ) : (
+              list.some((item) => item.kind === 'band') && (
+                <button className="action" onClick={share}>
+                  Поделиться группами
+                </button>
+              )
+            )}
             <p role="status">{copy}</p>
+            {link && (
+              <textarea
+                aria-label="Ссылка на группы"
+                readOnly
+                value={link}
+                onFocus={(e) => e.target.select()}
+              />
+            )}
             {copy === 'Скопируйте список вручную' && (
               <textarea
                 readOnly
@@ -146,7 +213,7 @@ export default function Favorites({
                 onFocus={(e) => e.target.select()}
               />
             )}
-            {list.map((item) => {
+            {visible.map((item) => {
               const links =
                 item.kind === 'band' ? bands.find((b) => 'band:' + b.id === item.id)?.links : null;
               const direct =
@@ -164,6 +231,11 @@ export default function Favorites({
                     {item.station && ' · ' + item.station}
                   </small>
                   <h3>{item.name}</h3>
+                  {item.kind === 'band' && (
+                    <a href={'#band=' + item.id.slice(5)} onClick={() => dialog.current?.close()}>
+                      На карте ↗
+                    </a>
+                  )}
                   {play && item.kind === 'station' && (
                     <button className="action" onClick={() => play(item.id.slice(8))}>
                       Слушать

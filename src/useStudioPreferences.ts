@@ -14,7 +14,33 @@ function save(key: string, value: string) {
     /* Local settings are optional. */
   }
 }
+export const palettes = {
+  'Aurora Atlas': ['#050B19', '#D9FF45'],
+  'Midnight Sapphire': ['#050821', '#65BFFF'],
+  'Emerald Frequency': ['#031713', '#74FFC2'],
+  'Violet Nebula': ['#10091F', '#C48CFF'],
+  'Solar Pulse': ['#17101B', '#FFB66D'],
+  'Arctic Glass': ['#0B1928', '#A6F4FF'],
+  Underground: ['#101014', '#FF5277'],
+  'Blue Hour': ['#071427', '#E2FF79'],
+} as const;
+type Palette = keyof typeof palettes;
 export function useStudioPreferences() {
+  const [palette, setPalette] = useState<Palette>(() => {
+    const saved = stored('palette');
+    return saved && Object.hasOwn(palettes, saved) ? (saved as Palette) : 'Aurora Atlas';
+  });
+  useEffect(() => {
+    const [bg, accent] = palettes[palette];
+    const root = document.documentElement;
+    root.dataset.palette = palette;
+    root.style.setProperty('--atlas-bg', bg);
+    root.style.setProperty('--atlas-accent', accent);
+    save('palette', palette);
+  }, [palette]);
+  function choosePalette(value: string) {
+    if (Object.hasOwn(palettes, value)) setPalette(value as Palette);
+  }
   const [camera, setCamera] = useState(() => {
     const value = stored('camera');
     return value === 'flight' || value === 'still' ? value : 'system';
@@ -78,5 +104,16 @@ export function useStudioPreferences() {
       document.startViewTransition(apply);
     else apply();
   }
-  return { audioContext, light, sound, toggleTheme, toggleSound, tone, camera, changeCamera };
+  return {
+    audioContext,
+    light,
+    sound,
+    toggleTheme,
+    toggleSound,
+    tone,
+    camera,
+    changeCamera,
+    palette,
+    choosePalette,
+  };
 }

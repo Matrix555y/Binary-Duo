@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, type CSSProperties, type PointerEven
 import { cities } from './lib/data';
 import { stationCountry, type Station } from './lib/radio';
 import type { useRadio } from './useRadio';
-import type { useStudioPreferences } from './useStudioPreferences';
+import { palettes, type useStudioPreferences } from './useStudioPreferences';
 import type { ConcertCity } from './lib/concerts';
 import Icon from './Icon';
 import Favorites, { Like } from './Favorites';
@@ -13,6 +13,7 @@ const NightPlanet = lazy(() => import('./NightPlanet'));
 export type Page = 'radio' | 'map' | 'music' | 'concerts' | 'favorites' | 'profile';
 export function currentPage(): Page {
   const id = location.hash.slice(1);
+  if (id.startsWith('orbit=')) return 'favorites';
   if (['map', 'music', 'concerts', 'favorites', 'profile'].includes(id)) return id as Page;
   return !id || id === 'intro' || id === 'radio' ? 'radio' : 'map';
 }
@@ -228,7 +229,9 @@ export default function RadioHome(p: Props) {
                     open={p.openStations}
                   />
                 </Suspense>
-                <button className="explore" onClick={()=>go('music')}>Исследовать музыку России <span aria-hidden="true">↗</span></button>
+                <button className="explore" onClick={() => go('music')}>
+                  Исследовать музыку России <span aria-hidden="true">↗</span>
+                </button>
                 <button className="tune-location" onClick={p.openStations}>
                   <Icon name="wave" />
                   <span>
@@ -362,7 +365,10 @@ export default function RadioHome(p: Props) {
                 <p>Настройки этого устройства</p>
                 <label className="camera-choice">
                   Камера в презентации
-                  <select value={studio.camera} onChange={(e) => studio.changeCamera(e.target.value)}>
+                  <select
+                    value={studio.camera}
+                    onChange={(e) => studio.changeCamera(e.target.value)}
+                  >
                     <option value="system">Как в системе</option>
                     <option value="flight">Плавные перелёты</option>
                     <option value="still">Смена кадров</option>
@@ -372,6 +378,17 @@ export default function RadioHome(p: Props) {
                   <Icon name="play" />
                   {p.show ? 'Презентация' : 'Презентация · ожидание карты'}
                 </button>
+                <label className="camera-choice">
+                  Оформление
+                  <select
+                    value={studio.palette}
+                    onChange={(e) => studio.choosePalette(e.target.value)}
+                  >
+                    {Object.keys(palettes).map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </select>
+                </label>
                 <button onClick={studio.toggleTheme}>
                   <Icon name={studio.light ? 'moon' : 'sun'} />
                   {studio.light ? 'Тёмная тема' : 'Светлая тема'}
