@@ -15,6 +15,14 @@ function save(key: string, value: string) {
   }
 }
 export function useStudioPreferences() {
+  const [camera, setCamera] = useState(() => {
+    const value = stored('camera');
+    return value === 'flight' || value === 'still' ? value : 'system';
+  });
+  function changeCamera(value: string) {
+    save('camera', value);
+    setCamera(value);
+  }
   const [light, setLight] = useState(() => stored('theme') === 'light');
   const [sound, setSound] = useState(() => stored('sound') === 'on');
   const context = useRef<AudioContext>();
@@ -70,5 +78,5 @@ export function useStudioPreferences() {
       document.startViewTransition(apply);
     else apply();
   }
-  return { audioContext, light, sound, toggleTheme, toggleSound, tone };
+  return { audioContext, light, sound, toggleTheme, toggleSound, tone, camera, changeCamera };
 }

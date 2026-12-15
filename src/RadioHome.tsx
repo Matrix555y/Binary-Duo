@@ -359,6 +359,18 @@ export default function RadioHome(p: Props) {
               <section className="saved-page">
                 <h2>Профиль</h2>
                 <p>Настройки этого устройства</p>
+                <label className="camera-choice">
+                  Камера в презентации
+                  <select value={studio.camera} onChange={(e) => studio.changeCamera(e.target.value)}>
+                    <option value="system">Как в системе</option>
+                    <option value="flight">Плавные перелёты</option>
+                    <option value="still">Смена кадров</option>
+                  </select>
+                </label>
+                <button onClick={p.show}>
+                  <Icon name="play" />
+                  Презентация
+                </button>
                 <button onClick={studio.toggleTheme}>
                   <Icon name={studio.light ? 'moon' : 'sun'} />
                   {studio.light ? 'Тёмная тема' : 'Светлая тема'}
@@ -378,10 +390,6 @@ export default function RadioHome(p: Props) {
                 <button onClick={p.openNavigator}>
                   <Icon name="compass" />
                   Навигатор
-                </button>
-                <button onClick={p.show}>
-                  <Icon name="play" />
-                  Презентация
                 </button>
                 <button onClick={p.openHelp}>
                   <Icon name="record" />

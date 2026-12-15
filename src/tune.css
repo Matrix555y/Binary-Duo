@@ -621,6 +621,25 @@
   --muted: #c9c4df;
   --accent: var(--green);
 }
+.camera-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--pale);
+}
+.camera-choice select {
+  flex: 1 1 195px;
+  min-width: 0;
+  padding: 11px;
+  font: inherit;
+  color: var(--green);
+  background: #19172e;
+  border: 1px solid #625d83;
+  border-radius: 12px;
+  color-scheme: dark;
+}
 .saved-page > button:not(.primary) {
   padding: 12px;
   display: flex;

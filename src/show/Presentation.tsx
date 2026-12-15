@@ -10,11 +10,13 @@ import './show.css';
 export default function Presentation({
   map,
   score,
+  cameraMode,
   done,
   cinema,
 }: {
   map: LibreMap;
   score: Score;
+  cameraMode: string;
   done: () => void;
   cinema: boolean;
 }) {
@@ -25,7 +27,9 @@ export default function Presentation({
   finish.current = done;
   useEffect(() => {
     const root = ref.current!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced =
+      cameraMode === 'still' ||
+      (cameraMode === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const controls = [
       map.dragPan,
       map.scrollZoom,
@@ -143,7 +147,7 @@ export default function Presentation({
       }
       if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     };
-  }, [map, score, cinema]);
+  }, [map, score, cinema, cameraMode]);
   return (
     <div
       ref={ref}

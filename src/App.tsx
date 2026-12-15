@@ -543,6 +543,7 @@ export default function App() {
           <Presentation
             map={globe}
             score={score}
+            cameraMode={studio.camera}
             cinema={cinema}
             done={() => {
               setScore(undefined);
