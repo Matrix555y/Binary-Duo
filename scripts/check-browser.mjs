@@ -241,6 +241,15 @@ try {
       await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
       assert.equal(await page.locator('.band-card').count(), 1);
       if (mobile) assert.equal(await page.locator('html.lightweight').count(), 1);
+      await page.getByRole('button', { name: 'Звук города' }).click();
+      await page
+        .getByText(/Браузер заблокировал звук|^В эфире$/)
+        .first()
+        .waitFor();
+      if (await page.getByText('Браузер заблокировал звук', { exact: false }).isVisible())
+        await page.getByRole('button', { name: 'Слушать', exact: true }).click();
+      await page.getByText('В эфире', { exact: true }).waitFor();
+      await page.getByRole('button', { name: 'Стоп', exact: true }).click();
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

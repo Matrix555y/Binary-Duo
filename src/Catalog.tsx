@@ -4,6 +4,8 @@ import BandCard from './BandCard';
 import { bands, byCity, cities, type Band } from './lib/data';
 
 interface Props {
+  playNearby(id: string): void;
+  canPlay: boolean;
   genre: string;
   cityId: string;
   region: string;
@@ -16,6 +18,8 @@ interface Props {
   clear(): void;
 }
 export default function Catalog({
+  playNearby,
+  canPlay,
   genre,
   cityId,
   region,
@@ -54,6 +58,12 @@ export default function Catalog({
             Все города
           </button>
           <h2>{city?.name || region}</h2>
+          {city && (
+            <button className="action" disabled={!canPlay} onClick={() => playNearby(city.id)}>
+              <Icon name="sound" />
+              Звук города
+            </button>
+          )}
           {city && <CatalogLink city={city.id} genre={genre} />}
           {city && (
             <button className="region-link" onClick={() => selectRegion(city.region)}>

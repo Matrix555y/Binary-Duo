@@ -501,6 +501,11 @@ export default function App() {
               />
             )}
             <Catalog
+              canPlay={radio.stations.length > 0}
+              playNearby={(id) => {
+                const station = nearestStation(id, radio.stations);
+                if (station) radio.play(station);
+              }}
               catalog={catalog}
               query={search.query}
               clearGenre={() => chooseGenre('')}
