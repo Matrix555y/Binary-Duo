@@ -6,3 +6,6 @@ preview
 AGENTS.md
 HANDOFF.md
 demo
+
+.vercel
+*.zip
