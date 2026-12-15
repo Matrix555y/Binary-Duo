@@ -23,12 +23,6 @@
   cursor: pointer;
   overflow: hidden;
 }
-.presentation h2 {
-  position: absolute;
-  bottom: 15%;
-  width: 100%;
-  text-align: center;
-}
 .show-controls {
   display: flex;
   position: absolute;
@@ -61,5 +55,111 @@
 @media (max-width: 440px) {
   .brand strong {
     display: none;
+  }
+}
+
+.hero:has(.presentation)::before,
+.hero:has(.presentation) .hero-dust {
+  display: none;
+}
+.hero:has(.presentation) {
+  background: radial-gradient(ellipse at 50% 50%, #251c44, #080819 70%);
+}
+.hero:has(.presentation) .globe {
+  transition: none;
+}
+.presentation {
+  background: linear-gradient(0deg, #050412d9, transparent 42%), rgba(0, 0, 0, var(--fade));
+}
+.presentation canvas,
+.presentation::before,
+.presentation::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.presentation::before,
+.presentation::after {
+  content: '';
+  height: var(--lid);
+  background: #04040b;
+  z-index: 2;
+}
+.presentation::after {
+  top: auto;
+}
+.show-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--lid) + 5%);
+  width: 100%;
+  text-align: center;
+  text-shadow:
+    0 2px 20px #080718,
+    0 1px 5px #080718;
+  padding: 0 16px;
+}
+.show-caption small {
+  font: 600 clamp(11px, 1vw, 15px)/1.4 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  color: var(--tone);
+}
+.show-caption h2 {
+  color: #fbf9ff;
+  margin: 8px 0;
+  font: 600 clamp(26px, 4vw, 70px)/1.15 var(--display);
+  letter-spacing: -0.05em;
+}
+.show-caption p {
+  font: 500 clamp(16px, 1.5vw, 25px)/1.35 var(--body);
+  margin: 0 auto;
+  color: #ebe6ff;
+  max-width: 90%;
+}
+.show-caption[data-scene='brand'] h2 {
+  letter-spacing: 0.055em;
+  font-size: clamp(23px, 5.3vw, 110px);
+}
+.show-caption[data-scene='city'] p {
+  font-family: var(--display);
+  font-size: clamp(15px, 1.5vw, 22px);
+}
+.show-caption[data-scene='genre'] h2 {
+  color: var(--tone);
+  transition: color 0.3s;
+}
+.show-caption[data-scene='genre'] p {
+  min-height: 2.7em;
+  font-size: clamp(14px, 1.3vw, 22px);
+}
+.show-controls button {
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-size: 13px;
+  background: #141329cb;
+}
+.presentation.exiting {
+  background: #080718;
+}
+.presentation.exiting > * {
+  opacity: 0 !important;
+  transition: opacity 0.3s;
+}
+@media (max-width: 710px) {
+  .show-caption {
+    bottom: calc(var(--lid) + 7%);
+  }
+  .show-caption small {
+    letter-spacing: 0.06em;
+  }
+  .show-caption p {
+    max-width: 100%;
+  }
+  .show-caption[data-scene='brand'] h2 {
+    font-size: 6.7vw;
   }
 }

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
-import { pose, story } from './camera';
+import { pose } from './camera';
 import { BAR, ticks } from './show.config';
 import type { Score } from './player';
+import { scenes } from './scenes';
 import Icon from '../Icon';
 import './show.css';
 export default function Presentation({
@@ -43,6 +44,9 @@ export default function Presentation({
     const previous = document.activeElement;
     root.querySelector('button')?.focus({ preventScroll: true });
     const hidden = [
+      'cities',
+      'glow',
+      'city-names',
       'radio',
       'radio-clusters',
       'radio-cluster-count',
@@ -62,6 +66,7 @@ export default function Presentation({
       exiting = false,
       completed = false,
       timeout = 0;
+    const stage = scenes(root, map, reduced);
     score.ready.then(setAudible);
     function draw() {
       const t = score.time(),
@@ -74,16 +79,14 @@ export default function Presentation({
       }
       last = ticks(last, t);
       const camera = pose(reduced ? Math.floor(bar / 4) * 4 * BAR : t);
+      const width = root.clientWidth;
+      const fit = Math.log2(
+        Math.max(0.52, Math.min(1.35, Math.min(width, root.clientHeight) / 670))
+      );
+      camera.zoom += fit;
       map.jumpTo(camera);
       root.dataset.bar = String(Math.floor(bar));
-      root.querySelector('h2')!.textContent =
-        bar < 4
-          ? 'Звукорбита'
-          : bar < 8
-            ? story.west.city.name
-            : bar < 12
-              ? story.east.city.name
-              : 'Звукорбита';
+      stage.frame(bar);
       frame = requestAnimationFrame(draw);
     }
     skip.current = () => {
@@ -109,6 +112,7 @@ export default function Presentation({
       window.removeEventListener('keydown', key);
       cancelAnimationFrame(frame);
       clearTimeout(timeout);
+      stage.close();
       score.finish(!completed);
       if (map.getCanvas()?.isConnected) {
         map.stop();
@@ -131,7 +135,12 @@ export default function Presentation({
       aria-label="Презентация"
       onClick={() => skip.current()}
     >
-      <h2 />
+      <canvas aria-hidden="true" />
+      <div className="show-caption">
+        <small />
+        <h2 />
+        <p />
+      </div>
       <div className="show-controls">
         <button
           className="action"
