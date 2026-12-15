@@ -25,7 +25,26 @@ export async function checkShow(browser, url, width) {
     if (offline) await page.context().setOffline(true);
     await page.goto(offline ? pathToFileURL(resolve('preview/index.html')).href : url);
     const show = page.locator('.presentation');
-    const muted = page.getByRole('button', { name: 'Без звука', exact: true });
+    await page.locator('.opening').waitFor();
+    if (mobile) {
+      const session = await page.context().newCDPSession(page);
+      const touch = (type, x, y) =>
+        session.send('Input.dispatchTouchEvent', {
+          type,
+          touchPoints: type === 'touchEnd' ? [] : [{ x, y }],
+        });
+      await touch('touchStart', 70, 340);
+      await touch('touchMove', 260, 365);
+      await touch('touchEnd', 260, 365);
+      assert.ok(await page.locator('.opening').isVisible());
+      await touch('touchStart', 160, 480);
+      await touch('touchMove', 160, 245);
+      await touch('touchEnd', 160, 245);
+    } else await page.mouse.wheel(0, 120);
+    await page.locator('.opening').waitFor({ state: 'detached', timeout: 3000 });
+    await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Быстрые команды' }).click();
+    const muted = page.getByRole('button', { name: 'Презентация без звука' });
     await muted.waitFor();
     await page.evaluate(() => {
       window.samples = [];

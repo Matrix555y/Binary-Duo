@@ -1,3 +1,4 @@
+import { gestures } from './gestures';
 import { useEffect, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { pose } from './camera';
@@ -10,10 +11,12 @@ export default function Presentation({
   map,
   score,
   done,
+  cinema,
 }: {
   map: LibreMap;
   score: Score;
   done: () => void;
+  cinema: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const skip = useRef(() => {});
@@ -42,7 +45,7 @@ export default function Presentation({
     map.setMaxPitch(40);
     map.resize();
     const previous = document.activeElement;
-    root.querySelector('button')?.focus({ preventScroll: true });
+    (cinema ? root : root.querySelector('button'))?.focus({ preventScroll: true });
     const hidden = [
       'major',
       'minor',
@@ -101,8 +104,19 @@ export default function Presentation({
       if (!reduced) map.easeTo({ ...snapshot, duration: 400 });
       timeout = window.setTimeout(() => finish.current(), 410);
     };
+    const off = cinema ? gestures(root, skip.current, skip.current) : undefined;
     function key(e: KeyboardEvent) {
+      if (cinema && !e.repeat && (e.code === 'Enter' || e.code === 'Space')) {
+        e.preventDefault();
+        skip.current();
+        return;
+      }
+      if (cinema && e.code === 'KeyM' && !e.repeat) root.querySelector('button')?.click();
       if (e.key === 'Escape') skip.current();
+      if (cinema && e.key === 'Tab') {
+        e.preventDefault();
+        return;
+      }
       if (e.key === 'Tab') {
         e.preventDefault();
         const buttons = root.querySelectorAll('button');
@@ -112,6 +126,7 @@ export default function Presentation({
     window.addEventListener('keydown', key);
     draw();
     return () => {
+      off?.();
       window.removeEventListener('keydown', key);
       cancelAnimationFrame(frame);
       clearTimeout(timeout);
@@ -128,15 +143,18 @@ export default function Presentation({
       }
       if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     };
-  }, [map, score]);
+  }, [map, score, cinema]);
   return (
     <div
       ref={ref}
-      className="presentation"
+      tabIndex={-1}
+      className={cinema ? 'presentation cinema' : 'presentation'}
       role="dialog"
       aria-modal="true"
-      aria-label="Презентация"
-      onClick={() => skip.current()}
+      aria-label={
+        cinema ? 'Презентация. Двойное нажатие или Escape — карта. M — музыка.' : 'Презентация'
+      }
+      onClick={cinema ? undefined : () => skip.current()}
     >
       <canvas aria-hidden="true" />
       <div className="show-caption">

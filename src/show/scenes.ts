@@ -34,6 +34,7 @@ const stars = Array.from({ length: 320 }, (_, i) => ({
   z: (i * 0.618034) % 1,
 }));
 export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
+  const cinema = root.classList.contains('cinema');
   const canvas = root.querySelector('canvas')!,
     g = canvas.getContext('2d')!;
   const caption = root.querySelector<HTMLElement>('.show-caption')!,
@@ -107,9 +108,12 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
     const bars = smooth(bar) * smooth(14 - bar);
     const gate = Math.max(0, Math.min(h * 0.18, (h - w / 2.39) / 2));
     root.style.setProperty('--lid', bars * (w < h ? h * 0.085 : gate) + 'px');
-    root.style.setProperty('--fade', String(1 - smooth(bar / 1.1)));
+    root.style.setProperty(
+      '--fade',
+      String(1 - smooth(bar / (cinema ? 0.42 : 1.1)) + (cinema ? smooth((bar - 13.8) * 5) : 0))
+    );
     const cut = reduced ? Math.min(...[4, 8, 12].map((b) => smooth(Math.abs(bar - b) * 4))) : 1;
-    globe.style.opacity = String(smooth((bar - 0.15) / 1.25) * cut);
+    globe.style.opacity = String(smooth(cinema ? bar / 0.65 : (bar - 0.15) / 1.25) * cut);
     g.clearRect(0, 0, w, h);
     if (bar < 3.5 || end) {
       const alpha = intro ? smooth(3.5 - bar) : smooth(bar - 13);

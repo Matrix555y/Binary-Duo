@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
+import Opening from './show/Opening';
 import Presentation from './show/Presentation';
 import { soundtrack, type Score } from './show/player';
 import Favorites from './Favorites';
@@ -65,7 +66,17 @@ export default function App() {
   const [cityIds, setCityIds] = useState(linked.ids);
   const [globe, setGlobe] = useState<LibreMap>();
   const [score, setScore] = useState<Score>();
+  const [opening, setOpening] = useState(() => {
+    if (location.hash) return location.hash === '#intro';
+    try {
+      return sessionStorage.getItem('orbit-galaxy') !== 'seen';
+    } catch {
+      return true;
+    }
+  });
+  const [cinema, setCinema] = useState(false);
   const [introDismissed, setIntroDismissed] = useState(() => {
+    if (opening) return true;
     try {
       return sessionStorage.getItem('orbit-intro-dismissed') === 'true';
     } catch {
@@ -259,7 +270,7 @@ export default function App() {
   }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (concertPopup || score) return;
+      if (concertPopup || score || opening) return;
       if (
         event.code === 'KeyP' &&
         !event.repeat &&
@@ -327,6 +338,37 @@ export default function App() {
   ];
   return (
     <>
+      {opening && (
+        <Opening
+          ready={!!globe}
+          unlock={() => {
+            try {
+              void studio
+                .audioContext()
+                .resume()
+                .catch(() => {});
+            } catch {
+              /* Silent fallback */
+            }
+          }}
+          done={(play) => {
+            setOpening(false);
+            try {
+              sessionStorage.setItem('orbit-galaxy', 'seen');
+            } catch {
+              /* Storage is optional */
+            }
+            dismissIntro();
+            if (play) {
+              setCinema(true);
+              present();
+            }
+          }}
+        />
+      )}
+      {!opening && (
+        <div key={score ? 'flight' : 'atlas'} className="orbit-curtain" aria-hidden="true" />
+      )}
       <MapHero
         showIntro={!introDismissed && !cityId && !region && mode === 'catalog'}
         present={globe ? present : undefined}
@@ -365,7 +407,15 @@ export default function App() {
           />
         </Suspense>
         {score && globe && (
-          <Presentation map={globe} score={score} done={() => setScore(undefined)} />
+          <Presentation
+            map={globe}
+            score={score}
+            cinema={cinema}
+            done={() => {
+              setScore(undefined);
+              setCinema(false);
+            }}
+          />
         )}
       </MapHero>
       <header>

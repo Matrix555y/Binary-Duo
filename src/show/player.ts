@@ -82,8 +82,8 @@ export function soundtrack(audio: () => AudioContext, silent: boolean) {
     finish(skip: boolean) {
       if (ended) return;
       ended = true;
-      if (skip || config.track || story.bars < 14) fade(0, skip ? 0.4 : 5);
-      timer = window.setTimeout(clear, skip ? 420 : 5100);
+      if (skip || config.track || story.bars < 14) fade(0, skip ? 1.65 : 5);
+      timer = window.setTimeout(clear, skip ? 1700 : 5100);
     },
   };
 }

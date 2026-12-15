@@ -53,7 +53,12 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, offline: true });
   page.on('pageerror', (e) => console.error(e.message));
   await page.goto(pathToFileURL(resolve('preview/index.html')).href);
-  const start = page.getByRole('button', { name: 'Без звука', exact: true });
+  await page.locator('.opening').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.opening').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Быстрые команды' }).click();
+  const start = page.getByRole('button', { name: 'Презентация без звука' });
   await start.waitFor();
   await page.addStyleTag({ content: '.show-controls{display:none!important}' });
   await page.evaluate(() => {

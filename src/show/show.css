@@ -166,3 +166,87 @@
     font-size: 6.7vw;
   }
 }
+
+dialog.opening {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  outline: none;
+  background: radial-gradient(ellipse at center, #1d123b 0%, #09091c 40%, #03040e 78%);
+}
+.opening::backdrop {
+  background: #03040e;
+}
+.opening,
+.presentation.cinema {
+  touch-action: none;
+  user-select: none;
+  outline: none;
+  cursor: pointer;
+}
+.opening canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 1.6s ease;
+}
+.opening.approach canvas {
+  transform: scale(1.6);
+}
+.opening.depart canvas {
+  transform: scale(2.4);
+  opacity: 0;
+  transition:
+    opacity 0.48s ease-in,
+    transform 0.6s cubic-bezier(0.45, 0, 0.9, 0.4);
+}
+.opening.depart {
+  background: #050412;
+}
+.hero:has(.cinema.exiting)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #050412;
+  z-index: 10;
+  animation: orbit-unveil 0.42s ease-in reverse both;
+}
+.presentation.cinema .show-controls,
+.cinema .show-caption :is(small, p),
+.cinema .show-caption:not([data-scene='city']) {
+  display: none;
+}
+.cinema .show-caption h2 {
+  font-size: clamp(18px, 2.4vw, 36px);
+  letter-spacing: 0.015em;
+}
+.orbit-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #050412;
+  animation: orbit-unveil 0.85s ease-out forwards;
+}
+@keyframes orbit-unveil {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-curtain {
+    display: none;
+  }
+  .opening.approach canvas,
+  .opening.depart canvas {
+    transform: none;
+  }
+}
