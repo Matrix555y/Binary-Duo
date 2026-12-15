@@ -2,6 +2,7 @@ import type { ConcertPeriod } from './concerts';
 import type { Station } from './radio';
 import { cities } from './data';
 export type Action =
+  | { type: 'radio'; command: 'top' | 'random' | 'next' | 'stop' | 'resume' }
   | { type: 'set_genre'; genre: string }
   | { type: 'show_bands'; bandIds: string[] }
   | { type: 'open_band'; bandId: string }

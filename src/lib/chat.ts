@@ -4,11 +4,19 @@ import { mentionedCities, keywordSearch } from './search';
 import { refusal, unrelated } from './topic.mjs';
 import type { MapContext, ResponsePlan } from './navigator';
 
+import { radioChat } from './radioChat';
+
 export type ChatPlan = ResponsePlan & {
   selection: Band[];
+  radio?: boolean;
   task?: 'recommend' | 'compare' | 'detail' | 'support';
 };
-export function chatPlan(text: string, context: MapContext, previous: Band[]): ChatPlan {
+export function chatPlan(
+  text: string,
+  context: MapContext,
+  previous: Band[],
+  radioContext = false
+): ChatPlan {
   const q = text.toLowerCase().replaceAll('ё', 'е').trim();
   const say = (reply: string, followups = examples.slice(0, 3)): ChatPlan => ({
     reply,
@@ -32,6 +40,18 @@ export function chatPlan(text: string, context: MapContext, previous: Band[]): C
       'Откройте «Мировое радио» внизу карты и выберите станцию. Или назовите город, чтобы найти эфир рядом.',
       ['Радио из Калининграда']
     );
+  const playback = radioChat(q, radioContext);
+  if (playback) return { ...playback, radio: true, selection: [] };
+  if (/^(выбери |покажи )?(любой|случайный) город/.test(q)) {
+    const city = cities[Math.floor(Math.random() * cities.length)];
+    return {
+      ...say(
+        'Давайте заглянем сюда — ' + city.name + '. Показать местные группы или включить радио?',
+        ['Группы из ' + city.name, 'Радио из ' + city.name]
+      ),
+      actions: [{ type: 'fly_to_city', cityIds: [city.id] }],
+    };
+  }
   const named = bands
     .filter((b) => q.includes(b.name.toLowerCase().replaceAll('ё', 'е')))
     .sort((a, b) => q.indexOf(a.name.toLowerCase()) - q.indexOf(b.name.toLowerCase()));

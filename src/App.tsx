@@ -124,6 +124,12 @@ export default function App() {
     };
   }
   function applyAction(action: Action) {
+    if (action.type === 'radio') {
+      if (action.command === 'stop') radio.stop();
+      else if (action.command === 'resume' && radio.station) radio.play(radio.station);
+      else radio.mix(action.command === 'resume' ? 'top' : action.command);
+      return;
+    }
     setGuide([]);
     setConcertCity('');
     if (action.type === 'show_bands' || action.type === 'open_band') {
@@ -532,6 +538,7 @@ export default function App() {
             tourCityIds: cityIds,
             concertDays: concertPeriod,
           }}
+          radio={radio}
           apply={applyAction}
           snapshot={saveMap}
           close={() => setNavigatorOpen(false)}

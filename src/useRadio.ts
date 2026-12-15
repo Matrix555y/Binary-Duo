@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   backupStation,
+  musicQueue,
   loadStations,
   normalizeStations,
   loadReserve,
@@ -86,7 +87,7 @@ export function useRadio() {
     };
   }, []);
 
-  function connect(chosen: Station, allowBackup: boolean) {
+  function connect(chosen: Station, allowBackup: boolean, queue?: Station[]) {
     release.current();
     setStation(chosen);
     setState(allowBackup ? 'connecting' : 'switching');
@@ -107,13 +108,14 @@ export function useRadio() {
       if (closed) return;
       cleanup();
       const spare =
-        reason === 'failed' && allowBackup && backupStation(chosen, latestStations.current);
-      if (spare) connect(spare, false);
+        reason === 'failed' &&
+        (queue ? queue[0] : allowBackup && backupStation(chosen, latestStations.current));
+      if (spare) connect(spare, false, queue?.slice(1));
       else setState(reason);
     }
     function watchdog() {
       clearTimeout(timer);
-      timer = setTimeout(() => failed('failed'), 9500);
+      timer = setTimeout(() => failed('failed'), queue?.length && !last ? 5500 : 9500);
     }
     release.current = cleanup;
     audio.preload = 'none';
@@ -134,6 +136,15 @@ export function useRadio() {
     audio.play().catch((error) => failed(error?.name === 'NotAllowedError' ? 'blocked' : 'failed'));
   }
 
+  function mix(mode: 'top' | 'random' | 'next') {
+    const [chosen, ...rest] = musicQueue(
+      stations,
+      mode === 'top' ? undefined : station,
+      mode === 'random'
+    );
+    if (chosen) connect(chosen, true, rest.slice(0, 2));
+    else if (stations[0]) play(stations[0]);
+  }
   function play(chosen: Station) {
     connect(chosen, true);
   }
@@ -153,6 +164,7 @@ export function useRadio() {
     status: stationStatus[state],
     active,
     playing: state === 'playing',
+    mix,
     play,
     stop,
     next,

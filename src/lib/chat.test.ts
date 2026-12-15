@@ -25,3 +25,37 @@ test('посторонний запрос не меняет карту и не �
     expect(result.actions).toEqual([]);
   }
 });
+
+test('музыка включается сразу, а выбор города можно доверить навигатору', () => {
+  expect(chatPlan('выбери любой город', context, []).actions[0]?.type).toBe('fly_to_city');
+  expect(chatPlan('концерты на следующей неделе', context, [], true).actions[0]?.type).toBe(
+    'show_concerts'
+  );
+  let active = false;
+  for (const [text, command] of [
+    ['привет, а ты можешь мне включить топовое радио пожалуйста', 'top'],
+    ['любой город на твое усмотрение', 'random'],
+    ['выбери любой город', 'random'],
+    ['включи музыку', 'top'],
+    ['следующая станция', 'next'],
+    ['стоп', 'stop'],
+    ['продолжи эфир', 'resume'],
+  ]) {
+    const result = chatPlan(text, context, [], active);
+    expect(result.actions).toEqual([{ type: 'radio', command }]);
+    expect(result.task).toBeUndefined();
+    active = !!result.radio;
+  }
+  expect(chatPlan('а из Казани?', context, [], active).actions).toEqual([
+    { type: 'play_radio_near', cityIds: ['kazan'] },
+  ]);
+  for (const q of [
+    'как включить радио?',
+    'не включай музыку',
+    'сделай промпт про радио',
+    'что сейчас играет?',
+    'не включай радио',
+  ]) {
+    expect(chatPlan(q, context, [], true).actions).toEqual([]);
+  }
+});

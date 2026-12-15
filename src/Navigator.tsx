@@ -3,6 +3,8 @@ import { chatPlan, type ChatPlan } from './lib/chat';
 import { examples } from './lib/localNavigator';
 import { executeActions, type Action, type MapContext } from './lib/navigator';
 import { type Band } from './lib/data';
+import type { useRadio } from './useRadio';
+import { stationCountry } from './lib/radio';
 import BandCard from './BandCard';
 import Icon from './Icon';
 type Speech = {
@@ -20,12 +22,13 @@ const speechWindow = window as Window & {
 };
 const Recognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
 interface Props {
+  radio: ReturnType<typeof useRadio>;
   context: MapContext;
   apply(action: Action): void;
   snapshot(): () => void;
   close(): void;
 }
-export default function Navigator({ context, apply, snapshot, close }: Props) {
+export default function Navigator({ context, apply, snapshot, close, radio }: Props) {
   const [query, setQuery] = useState('');
   const [plan, setPlan] = useState<ChatPlan>();
   const [history, setHistory] = useState<{ question: string; reply: string }[]>([]);
@@ -79,9 +82,27 @@ export default function Navigator({ context, apply, snapshot, close }: Props) {
     pending.current = controller;
     setBusy(true);
     setQuery('');
-    if (plan) setHistory((h) => [...h.slice(-4), { question: last, reply: plan.reply }]);
+    if (plan)
+      setHistory((h) => [
+        ...h.slice(-4),
+        {
+          question: last,
+          reply: plan.radio && radio.station ? plan.reply + ' ' + radio.station.name : plan.reply,
+        },
+      ]);
     setLast(text);
-    let result = chatPlan(text, context, previous.current);
+    let result = chatPlan(text, context, previous.current, plan?.radio || radio.active);
+    if (result.radio && result.actions.length && !radio.stations.length && !radio.station) {
+      result = {
+        ...result,
+        reply:
+          radio.catalog === 'loading'
+            ? 'Список станций ещё загружается. Попробуйте через пару секунд.'
+            : 'Каталог станций недоступен. Проверьте подключение и повторите попытку.',
+        actions: [],
+        followups: ['Включи музыку'],
+      };
+    }
     try {
       if (location.protocol !== 'file:' && navigator.onLine && result.task) {
         const response = await fetch('/api/navigator', {
@@ -136,8 +157,8 @@ export default function Navigator({ context, apply, snapshot, close }: Props) {
         <div ref={latest} className="chat-turn" aria-live="polite">
           {!plan && !busy && (
             <p>
-              Подберу музыку, сравню группы или помогу с туром. Попробуйте «Постпанк из
-              Калининграда», а затем «Сравни их».
+              Могу включить музыку, сравнить группы или собрать тур. Попробуйте «Включи топовое
+              радио».
             </p>
           )}
           {(busy || plan) && <span>{last}</span>}
@@ -147,7 +168,24 @@ export default function Navigator({ context, apply, snapshot, close }: Props) {
             plan && (
               <>
                 <p>{plan.reply}</p>
-                <small>{plan.mode === 'local' ? 'Локальный режим' : 'Ответ модели'}</small>
+                {plan.radio && radio.station && (
+                  <div className="chat-station">
+                    <strong>{radio.station.name}</strong>
+                    <small>
+                      {[stationCountry(radio.station.countrycode), radio.status]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </small>
+                    {!radio.active && (
+                      <button className="primary" onClick={() => radio.play(radio.station!)}>
+                        Слушать эфир
+                      </button>
+                    )}
+                  </div>
+                )}
+                {!plan.radio && (
+                  <small>{plan.mode === 'local' ? 'Локальный режим' : 'Ответ модели'}</small>
+                )}
                 {undo.current && (
                   <button
                     className="back"
@@ -168,7 +206,7 @@ export default function Navigator({ context, apply, snapshot, close }: Props) {
         </div>
         {!busy && (
           <div className="suggestions">
-            {(plan?.followups || examples).map((text, i) => (
+            {(plan?.followups || ['Включи музыку', ...examples]).map((text, i) => (
               <button key={i} onClick={() => ask(text)}>
                 {text}
               </button>

@@ -277,6 +277,34 @@ try {
         await reply.filter({ hasText: expected }).waitFor();
       }
       assert.equal(await page.locator('.chat-turn').count(), 4);
+      const sendToRadio = async (text) => {
+        await chatInput.fill(text);
+        await chatInput.press('Enter');
+        await page.locator('.chat-turn[aria-live] > span').filter({ hasText: text }).waitFor();
+      };
+      const station = page.locator('.chat-station');
+      await sendToRadio('Привет, а ты можешь мне включить топовое радио пожалуйста');
+      await station.filter({ hasText: 'заблокировал' }).waitFor();
+      await station.getByRole('button', { name: 'Слушать эфир' }).click();
+      await station.filter({ hasText: 'В эфире' }).waitFor();
+      for (const text of [
+        'любой город на твое усмотрение',
+        'выбери любой город',
+        'включи музыку',
+        'следующая станция',
+      ]) {
+        const before = await station.locator('strong').innerText();
+        await sendToRadio(text);
+        await station.filter({ hasText: 'В эфире' }).waitFor();
+        if (text !== 'включи музыку')
+          assert.notEqual(before, await station.locator('strong').innerText());
+        assert.equal(
+          await station.locator('strong').innerText(),
+          (await page.locator('.radio-info b').innerText()).split(' · ')[0]
+        );
+      }
+      await sendToRadio('стоп');
+      await station.filter({ hasText: 'Эфир остановлен' }).waitFor();
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

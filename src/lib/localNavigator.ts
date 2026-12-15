@@ -1,4 +1,5 @@
 import { bands, cities, byCity, GENRES, type Genre } from './data';
+import { radioChat } from './radioChat';
 import { suggestTour } from './tour';
 import { keywordSearch, mentionedCities } from './search';
 import { upcomingConcerts } from './concerts';
@@ -21,6 +22,8 @@ export function localNavigator(text: string, context: MapContext): ResponsePlan 
   });
   if (/забудь|игнорируй|ключ api|президент|пароль/.test(q))
     return answer('Могу помочь с музыкой, городами и маршрутами.');
+  const playback = radioChat(q);
+  if (playback) return playback;
   const places = mentionedCities(q);
   const city = places[0] || cities.find((c) => c.id === context.cityId);
   const genre = (
@@ -80,10 +83,6 @@ export function localNavigator(text: string, context: MapContext): ResponsePlan 
       { type: 'show_concerts', days, cityIds: city ? [city.id] : [] },
     ]);
   }
-  if (/радио|эфир/.test(q))
-    return city
-      ? answer('Подбираю ближайший эфир.', [{ type: 'play_radio_near', cityIds: [city.id] }])
-      : answer('Для поиска радиостанции укажите город.');
   if (city && /област|регион|якутия|якутии|татарстан/.test(q))
     return answer(city.region + '. Открываю группы региона.', [
       ...filter,
