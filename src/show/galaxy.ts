@@ -137,7 +137,8 @@ export function galaxy(canvas: HTMLCanvasElement) {
     frame = 0,
     last = 0;
   function draw(now: number) {
-    const blend = 1 - Math.exp(-Math.min(64, now - last) / 135);
+    frame = 0;
+    const blend = reduced ? 1 : 1 - Math.exp(-Math.min(64, now - last) / 135);
     last = now;
     x += (tx - x) * blend;
     y += (ty - y) * blend;
@@ -148,8 +149,11 @@ export function galaxy(canvas: HTMLCanvasElement) {
     if (!reduced) frame = requestAnimationFrame(draw);
   }
   function move(e: PointerEvent) {
-    tx = (e.clientX / innerWidth) * 2 - 1;
-    ty = 1 - (e.clientY / innerHeight) * 2;
+    const strength = reduced ? 0.3 : 1;
+    tx = ((e.clientX / innerWidth) * 2 - 1) * strength;
+    ty = (1 - (e.clientY / innerHeight) * 2) * strength;
+    // Keep the galaxy still between gestures when motion is reduced.
+    if (reduced && !frame) frame = requestAnimationFrame(draw);
   }
   const resize = new ResizeObserver(() => {
     const dpr = Math.min(devicePixelRatio, lightweight ? 1.25 : 1.75);

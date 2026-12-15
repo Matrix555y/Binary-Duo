@@ -68,10 +68,48 @@ try {
           value: { writeText: () => Promise.reject(new Error('Clipboard disabled in this test')) },
         });
       });
+      await page.addInitScript(() => {
+        const proto = WebGLRenderingContext.prototype;
+        const drawArrays = proto.drawArrays;
+        proto.drawArrays = function (...args) {
+          if (this.canvas instanceof HTMLCanvasElement && this.canvas.closest('.opening')) {
+            const program = this.getParameter(this.CURRENT_PROGRAM);
+            const pointer = this.getUniform(program, this.getUniformLocation(program, 'pointer'));
+            const time = this.getUniform(program, this.getUniformLocation(program, 'time'));
+            document.documentElement.dataset.galaxyFrame = JSON.stringify([[...pointer], time]);
+          }
+          return drawArrays.apply(this, args);
+        };
+      });
       await page.goto(url);
       const opening = page.locator('.opening');
       await opening.waitFor();
       assert.equal(await opening.innerText(), '');
+      const galaxyFrame = () => page.locator('html').getAttribute('data-galaxy-frame');
+      await page.waitForFunction(() => document.documentElement.dataset.galaxyFrame);
+      const initialFrame = await galaxyFrame();
+      if (mobile) {
+        const input = await context.newCDPSession(page);
+        await input.send('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ x: 70, y: 190 }],
+        });
+        await input.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x: 255, y: 200 }],
+        });
+        await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await input.detach();
+      } else {
+        await page.mouse.move(1100, 250);
+      }
+      await page.waitForFunction(
+        (initial) => document.documentElement.dataset.galaxyFrame !== initial,
+        initialFrame
+      );
+      const [pointer, elapsed] = JSON.parse(await galaxyFrame());
+      assert.ok(pointer.some((axis) => Math.abs(axis) > 0.05));
+      assert.equal(elapsed, 0);
       const tap = () => (mobile ? page.touchscreen.tap(155, 350) : page.mouse.click(655, 350));
       await tap();
       assert.ok(await opening.isVisible());
