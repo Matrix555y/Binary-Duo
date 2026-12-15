@@ -81,6 +81,20 @@ export default function Opening({
       }}
     >
       <canvas aria-hidden="true" />
+      <div className="welcome-hint">
+        <strong>Звукорбита</strong>
+        <span>Двойной клик</span>
+        <small>Прокрутите, чтобы перейти к радио</small>
+      </div>
+      <button
+        className="intro-skip"
+        onClick={(e) => {
+          e.stopPropagation();
+          done(false);
+        }}
+      >
+        Пропустить →
+      </button>
     </dialog>
   );
 }

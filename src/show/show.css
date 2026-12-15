@@ -218,9 +218,7 @@ dialog.opening {
   z-index: 10;
   animation: orbit-unveil 0.42s ease-in reverse both;
 }
-.presentation.cinema .show-controls,
-.cinema .show-caption :is(small, p),
-.cinema .show-caption:not([data-scene='city']) {
+.presentation.cinema .show-controls {
   display: none;
 }
 .cinema .show-caption h2 {

@@ -22,12 +22,54 @@ const stationStatus = {
 } as const;
 const refreshInterval = 180_000;
 
-export function useRadio(paused = false) {
+export function useRadio(paused = false, context?: () => AudioContext) {
+  const [volume, setVolume] = useState(0.72);
+  const player = useRef<HTMLAudioElement>();
+  const level = useRef(volume);
+  function changeVolume(value: number) {
+    level.current = value;
+    setVolume(value);
+    if (player.current) player.current.volume = value;
+  }
   const [stations, setStations] = useState<Station[]>([]);
   const [catalog, setCatalog] = useState<'cached' | 'loading' | 'online'>('loading');
   const [updated, setUpdated] = useState<Date>();
   const [station, setStation] = useState<Station>();
   const [state, setState] = useState<keyof typeof stationStatus>('idle');
+  const graph = useRef<{ audio: HTMLAudioElement; source: MediaElementAudioSourceNode }>();
+  const verified = useRef(new Set<string>());
+  const [signal, setSignal] = useState<MediaElementAudioSourceNode>();
+  const rhythm = useRef<import('./visualizer/audio').Analysis>();
+  useEffect(() => {
+    if (!signal || state !== 'playing') return;
+    let disposed = false,
+      frame = 0;
+    const meter = signal.context.createAnalyser();
+    meter.fftSize = 2048;
+    meter.smoothingTimeConstant = 0.48;
+    meter.maxDecibels = -12;
+    signal.connect(meter);
+    void import('./visualizer/audio').then(({ Analysis }) => {
+      if (disposed) return;
+      const current = new Analysis();
+      rhythm.current = current;
+      let last = 0;
+      function measure(now: number) {
+        if (now - last >= 12) {
+          current.read(Math.min(0.15, (now - last) / 1000), meter);
+          last = now;
+        }
+        frame = requestAnimationFrame(measure);
+      }
+      frame = requestAnimationFrame(measure);
+    });
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      signal.disconnect(meter);
+      rhythm.current = undefined;
+    };
+  }, [signal, state, station]);
   const release = useRef<() => void>(() => {});
   const refreshList = useRef<() => void>(() => {});
   const latestStations = useRef(stations);
@@ -39,6 +81,7 @@ export function useRadio(paused = false) {
     let reserve: Station[] = [];
     const fallback = loadReserve().then((list) => {
       reserve = list;
+      verified.current = new Set(list.filter((s) => s.analysable).map((s) => s.url_resolved));
       if (!controller.signal.aborted)
         setStations((current) => normalizeStations([...current, ...reserve]));
     });
@@ -89,11 +132,32 @@ export function useRadio(paused = false) {
     };
   }, [paused]);
 
-  function connect(chosen: Station, allowBackup: boolean, queue?: Station[]) {
+  function connect(chosen: Station, allowBackup: boolean, queue?: Station[], plain = false) {
     release.current();
     setStation(chosen);
     setState(allowBackup ? 'connecting' : 'switching');
-    const audio = new Audio();
+    let output;
+    if (!plain && context && chosen.analysable !== false && window.AudioContext) {
+      try {
+        const ctx = context();
+        void ctx.resume().catch(() => {});
+        if (!graph.current) {
+          const audio = new Audio();
+          audio.crossOrigin = 'anonymous';
+          const source = ctx.createMediaElementSource(audio);
+          source.connect(ctx.destination);
+          graph.current = { audio, source };
+        }
+        output = graph.current;
+      } catch {
+        /* Plain playback remains available. */
+      }
+    }
+    const audio = output?.audio ?? new Audio();
+    player.current = audio;
+    audio.volume = level.current;
+    const routed = !!output;
+    setSignal(output?.source);
     let closed = false;
     let last = 0;
     let timer: ReturnType<typeof setTimeout>;
@@ -109,6 +173,7 @@ export function useRadio(paused = false) {
     function failed(reason: 'failed' | 'blocked') {
       if (closed) return;
       cleanup();
+      if (routed && reason === 'failed') return connect(chosen, allowBackup, queue, true);
       const spare =
         reason === 'failed' &&
         (queue ? queue[0] : allowBackup && backupStation(chosen, latestStations.current));
@@ -166,10 +231,14 @@ export function useRadio(paused = false) {
   return {
     stations,
     track,
+    rhythm,
+    preferred: stations.find((s) => verified.current.has(s.url_resolved)),
     station,
     status: stationStatus[state],
     active,
     playing: state === 'playing',
+    volume,
+    changeVolume,
     mix,
     play,
     stop,

@@ -1792,3 +1792,16 @@ article .like {
 .catalog-reset:hover {
   border-color: var(--accent);
 }
+
+.space-launch b {
+  color: var(--accent);
+  font-size: 18px;
+}
+@media (max-width: 470px) {
+  .masthead .brand strong {
+    display: none;
+  }
+  .masthead .toolbar {
+    gap: 2px;
+  }
+}
