@@ -57,6 +57,7 @@ export function galaxy(s: Stage, hole = false): Animate {
     core.scale.setScalar(hole ? 1.86 - 0.12 * a.bass : 0.24);
     cloud.rotation.y = -s.time * (hole ? 0.24 : 0.13);
     halo.material.opacity = 1.2 + 0.49 * a.bass;
+    halo.scale.setScalar((hole ? 14 : 7) * (1 + 0.08 * a.bass));
     cloud.scale.setScalar(1 + 0.024 * a.beat);
     if (jets) jets.scale.y = 0.25 + 0.64 * a.beat;
     tracks.forEach((path, i) => {

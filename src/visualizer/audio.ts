@@ -24,7 +24,8 @@ export class Analysis implements AudioFeatures {
   waveform = new Float32Array(256);
   private bins = new Uint8Array(1024);
   private samples = new Uint8Array(2048);
-  private previous = new Uint8Array(12);
+  private previous = new Uint8Array(1024);
+  rms = 0;
   private threshold = 0;
   private elapsed = 0;
   private last = -1;
@@ -101,9 +102,17 @@ export class Analysis implements AudioFeatures {
       this.lastMeter = meter;
     }
     if (meter) {
+      if (this.samples.length !== meter.fftSize) {
+        this.samples = new Uint8Array(meter.fftSize);
+        this.bins = new Uint8Array(meter.frequencyBinCount);
+      }
       meter.getByteFrequencyData(this.bins);
       meter.getByteTimeDomainData(this.samples);
-      for (let i = 0; i < 256; i++) this.waveform[i] = (this.samples[i * 8] - 128) / 128;
+      let power = 0;
+      for (const sample of this.samples) power += ((sample - 128) / 128) ** 2;
+      this.rms = Math.sqrt(power / this.samples.length);
+      for (let i = 0; i < 256; i++)
+        this.waveform[i] = (this.samples[Math.floor((i * this.samples.length) / 256)] - 128) / 128;
     }
     return this.update(dt, meter ? this.bins : null, meter?.context.sampleRate ?? 48000);
   }
@@ -111,6 +120,8 @@ export class Analysis implements AudioFeatures {
     this.elapsed += dt;
     this.silent = bins?.some((x) => x > 1) ? 0 : this.silent + dt;
     const real = !!bins && this.silent < 2;
+    const binWidth = rate / (2 * (bins?.length || 1024));
+    if (bins && this.previous.length !== bins.length) this.previous = new Uint8Array(bins.length);
     if (this.live !== real) {
       this.history.fill(0);
       this.previous.fill(0);
@@ -123,12 +134,12 @@ export class Analysis implements AudioFeatures {
     const phase = ((this.elapsed * 112) / 60) % 1;
     let flux = 0;
     if (real && bins) {
-      for (let i = 1; i < Math.min(12, Math.ceil((200 * 2048) / rate)); i++) {
+      for (let i = 1; i < Math.min(bins.length, Math.ceil(200 / binWidth)); i++) {
         flux += Math.max(0, bins[i] - this.previous[i]) / 255;
         this.previous[i] = bins[i];
       }
       for (let i = 0; i < 64; i++) {
-        const start = (20 * 1000 ** (i / 64) * 2048) / rate,
+        const start = (20 * 1000 ** (i / 64)) / binWidth,
           end = Math.min(bins.length, Math.ceil(start * 1000 ** (1 / 64)));
         let peak = 0;
         for (let j = Math.max(1, Math.floor(start)); j < end; j++) peak = Math.max(peak, bins[j]);
@@ -173,16 +184,18 @@ export class Analysis implements AudioFeatures {
       else if (Math.abs(offset) < 0.26) this.beatPhase = (1 + this.beatPhase + 0.45 * offset) % 1;
     }
     if (!real) this.beatPhase = phase;
-    const band = (start: number, end: number, old: number) => {
-      let total = 0;
-      for (let i = start; i < end; i++) total += this.spectrum[i];
-      const value = total / (end - start);
+    const band = (low: number, high: number, old: number) => {
+      const first = Math.max(1, Math.ceil(low / binWidth));
+      const last = Math.min(bins?.length ?? 0, Math.ceil(high / binWidth));
+      let power = 0;
+      if (real && bins) for (let i = first; i < last; i++) power += (bins[i] / 255) ** 2;
+      const value = Math.sqrt(power / Math.max(1, last - first));
       return old + (value - old) * (1 - Math.exp(-dt * (value > old ? 36 : 6)));
     };
-    this.bass = band(0, 20, this.bass);
-    this.mid = band(20, 46, this.mid);
-    this.treble = band(46, 64, this.treble);
-    this.energy = (this.bass + this.mid + this.treble) / 3;
+    this.bass = band(40, 160, this.bass);
+    this.mid = band(160, 2000, this.mid);
+    this.treble = band(2000, 8000, this.treble);
+    this.energy = real ? this.rms : 0;
     return this;
   }
 }

@@ -90,3 +90,22 @@ it('сохраняет пульс при акценте на каждом вто
   }
   expect(a.bpm).toBe(120);
 });
+
+it.each([44100, 48000, 96000])('границы частот и затухание при %i Гц', (rate) => {
+  for (const [hz, key] of [
+    [100, 'bass'],
+    [880, 'mid'],
+    [4200, 'treble'],
+  ] as const) {
+    const analysis = new Analysis();
+    const bins = new Uint8Array(2048);
+    bins[Math.round((hz * 4096) / rate)] = 255;
+    analysis.update(0.1, bins, rate);
+    const level = analysis[key];
+    expect(level).toBeGreaterThan(0);
+    for (const other of ['bass', 'mid', 'treble'] as const)
+      if (other !== key) expect(analysis[other]).toBe(0);
+    analysis.update(0.2, null, rate);
+    expect(analysis[key]).toBeLessThan(level);
+  }
+});

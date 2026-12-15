@@ -159,11 +159,7 @@ export class Stage {
     u.mid.value = a.mid;
     u.high.value = a.treble;
     const portrait = Math.min(1, this.camera.aspect);
-    const d =
-      this.distance *
-      (1 + 0.58 * (1 / portrait - 1)) *
-      zoom *
-      (1 - 0.025 * a.beat - 0.035 * a.bass);
+    const d = this.distance * (1 + 0.58 * (1 / portrait - 1)) * zoom;
     const yaw = x * 0.29 + 0.075 * Math.sin(this.time * 0.18);
     const angle = this.cameraY + y * 0.17 + 0.03 * Math.sin(this.time * 0.36);
     this.camera.position.set(

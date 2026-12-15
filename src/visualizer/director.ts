@@ -69,10 +69,10 @@ export function direct(
       node = source();
     const input = node
       ? local.read(dt, node)
-      : station.active
+      : station.playing
         ? station.rhythm.current
-        : local.read(dt);
-    const a = input && (!station.active || input.live) ? input : silence;
+        : undefined;
+    const a = input?.live ? input : silence;
     const bpm = a.bpm ?? 0;
     const detected = a.beat > 0.65 && age - lastPulse > 0.326;
     if (detected) lastPulse = age;
@@ -99,7 +99,11 @@ export function direct(
     const motion = dt * rate * (calm ? 0.21 : 0.73 + 0.34 * data.bass + 0.66 * data.beat);
     view.draw(motion, data, calm ? x * 0.14 : x, calm ? y * 0.14 : y, dt);
     const mode = station.active ? (a.live ? 'radio' : 'ambient') : node ? 'local' : 'simulation';
-    if (canvas.dataset.source !== mode) canvas.dataset.source = mode;
+    if (canvas.dataset.source !== mode) {
+      canvas.dataset.source = mode;
+      const notice = canvas.parentElement?.querySelector<HTMLElement>('.ambient-notice');
+      if (notice) notice.hidden = mode !== 'ambient';
+    }
     if (canvas.dataset.bpm !== String(bpm)) canvas.dataset.bpm = String(bpm);
     if (age > (calm ? 24 : 13) || (!calm && age >= 7 && beats >= 16 && (detected || grid > 0.86)))
       next();

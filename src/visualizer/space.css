@@ -30,3 +30,17 @@ dialog.space-view {
   touch-action: none;
   cursor: none;
 }
+
+.ambient-notice {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #050b19dc;
+  border-radius: 20px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  font: 500 13px var(--body);
+  pointer-events: none;
+}

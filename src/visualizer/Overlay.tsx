@@ -150,6 +150,7 @@ export default function Overlay(props: Props) {
       onClick={props.close}
     >
       <canvas ref={canvas} />
+      <span className="ambient-notice" hidden role="status">Атмосферный режим</span>
     </dialog>
   );
 }
