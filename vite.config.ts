@@ -21,8 +21,14 @@ export default defineConfig(({ mode }) => ({
         },
       },
       configureServer(server) {
-        const env = loadEnv(mode, process.cwd(), 'GEMINI_');
-        for (const field of ['GEMINI_MODEL', 'GEMINI_API_KEY']) {
+        const env = loadEnv(mode, process.cwd(), [
+          'GEMINI_',
+          'GIGACHAT_',
+          'LLM_',
+          'NAVIGATOR_',
+          'OPENROUTER_',
+        ]);
+        for (const field of Object.keys(env)) {
           if (!process.env[field] && env[field]) process.env[field] = env[field];
         }
         server.middlewares.use('/api/ai-search', async (req, res) => {

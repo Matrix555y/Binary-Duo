@@ -9,6 +9,7 @@ test('без модели возвращает управление локаль
   expect(await search('панк')).toEqual({ mode: 'local' });
 });
 test('очищает ответ модели от чужих id и повторов', async () => {
+  vi.stubEnv('LLM_PROVIDER', 'gemini');
   vi.stubEnv('GEMINI_MODEL', 'fixture');
   vi.stubEnv('GEMINI_API_KEY', 'fixture');
   vi.stubGlobal('fetch', async () =>
