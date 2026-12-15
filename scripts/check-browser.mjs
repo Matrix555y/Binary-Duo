@@ -231,6 +231,11 @@ try {
       const bytes = await readFile(png);
       assert.equal(bytes.readUInt32BE(16), 1080);
       assert.equal(bytes.readUInt32BE(20), 1350);
+      await page.goto(url + '#city=yakutsk&genre=jazz');
+      await page.getByText('Здесь пока нет групп выбранного жанра.').waitFor();
+      await page.goto(url + '#band=neriberry');
+      await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
+      assert.equal(await page.locator('.band-card').count(), 1);
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

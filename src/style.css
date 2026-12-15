@@ -1582,3 +1582,19 @@ footer .radio-title {
   resize: vertical;
   font: 13px var(--body);
 }
+
+.catalog-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+.catalog-link button {
+  color: var(--accent);
+  font-size: 12px;
+  padding: 5px 0;
+}
+.catalog-link input {
+  min-width: 0;
+  max-width: 100%;
+}

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { bands } from './lib/data';
 import { keywordSearch } from './lib/search';
-export function useSearch() {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState(bands);
+export function useSearch(initial?: (typeof bands)[number]) {
+  const [query, setQuery] = useState(initial?.name || '');
+  const [results, setResults] = useState(initial ? [initial] : bands);
   const current = useRef<AbortController>();
   useEffect(() => () => current.current?.abort(), []);
   async function submit(value: string) {

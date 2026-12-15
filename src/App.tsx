@@ -37,8 +37,16 @@ const Globe = lazy(() =>
 );
 export default function App() {
   const [linked] = useState(() => readTourLink(location.hash));
-  const [genre, setGenre] = useState(linked.genre);
-  const [cityId, setCity] = useState('');
+  const [initial] = useState(() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const band = bands.find((b) => b.id === params.get('band'));
+    const city = cities.find((c) => c.id === params.get('city'));
+    return linked.ids.length
+      ? { city: '', band: undefined }
+      : { city: band?.cityId || city?.id || '', band };
+  });
+  const [genre, setGenre] = useState(initial.band?.genre || linked.genre);
+  const [cityId, setCity] = useState(initial.city);
   const [region, setRegion] = useState('');
   const [mode, setMode] = useState<Mode>(linked.ids.length ? 'tour' : 'catalog');
   const tourMode = mode === 'tour';
@@ -91,7 +99,7 @@ export default function App() {
     setConcertCity(id);
   }
   const radio = useRadio(),
-    search = useSearch();
+    search = useSearch(initial.band);
   const route = useMemo(
     () => (tourMode && autoDays ? orderedTour(cityIds) : planTour(tourMode ? cityIds : [])),
     [tourMode, cityIds, autoDays]
@@ -184,6 +192,10 @@ export default function App() {
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
   function selectCity(id: string) {
+    if (initial.band && search.query === initial.band.name) {
+      search.restore('', bands);
+      setGenre('');
+    }
     if (id) {
       studio.tone();
       search.cancelRefinement();

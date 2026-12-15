@@ -1,3 +1,4 @@
+import CatalogLink from './CatalogLink';
 import Icon from './Icon';
 import BandCard from './BandCard';
 import { bands, byCity, cities, type Band } from './lib/data';
@@ -53,6 +54,7 @@ export default function Catalog({
             Все города
           </button>
           <h2>{city?.name || region}</h2>
+          {city && <CatalogLink city={city.id} genre={genre} />}
           {city && (
             <button className="region-link" onClick={() => selectRegion(city.region)}>
               {city.region} ↗

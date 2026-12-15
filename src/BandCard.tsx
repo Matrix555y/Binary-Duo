@@ -1,4 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
+import CatalogLink from './CatalogLink';
 import Icon from './Icon';
 import { contactHref } from './lib/contact';
 import { GENRES, type Band } from './lib/data';
@@ -80,6 +81,7 @@ export default function BandCard({ band }: { band: Band }) {
           Источник
         </a>
       )}
+      <CatalogLink band={band.id} />
     </article>
   );
 }
