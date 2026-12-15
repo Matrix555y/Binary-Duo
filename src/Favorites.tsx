@@ -72,7 +72,10 @@ export function SearchLinks({ name }: { name: string }) {
     </div>
   );
 }
-export default function Favorites() {
+export default function Favorites({
+  page = false,
+  play,
+}: { page?: boolean; play?: (id: string) => void } = {}) {
   const list = useList();
   const dialog = useRef<HTMLDialogElement>(null);
   const [copy, setCopy] = useState('');
@@ -85,30 +88,41 @@ export default function Favorites() {
       setCopy('Скопируйте список вручную');
     }
   }
+  const Wrapper = page ? 'section' : 'dialog';
   return (
     <>
-      <button
-        className="action icon-button library-open"
-        title="Моя подборка"
-        aria-label="Моя подборка"
-        aria-haspopup="dialog"
-        onClick={() => {
-          setCopy('');
-          dialog.current?.showModal();
-        }}
+      {!page && (
+        <button
+          className="action icon-button library-open"
+          title="Моя подборка"
+          aria-label="Моя подборка"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setCopy('');
+            dialog.current?.showModal();
+          }}
+        >
+          <Icon name="heart" fill={list.length ? 'currentColor' : 'none'} />
+        </button>
+      )}
+      <Wrapper
+        ref={dialog}
+        className={page ? 'saved-page favorites' : 'dialog favorites'}
+        aria-labelledby={page ? 'saved-heading' : 'likes-heading'}
       >
-        <Icon name="heart" fill={list.length ? 'currentColor' : 'none'} />
-      </button>
-      <dialog ref={dialog} className="dialog favorites" aria-labelledby="likes-heading">
         <div className="dialog-title">
-          <h2 id="likes-heading">Моя подборка</h2>
-          <button
-            className="action icon-button"
-            aria-label="Закрыть подборку"
-            onClick={() => dialog.current?.close()}
-          >
-            <Icon name="close" />
-          </button>
+          <h2 id={page ? 'saved-heading' : 'likes-heading'}>
+            {page ? 'Избранное' : 'Моя подборка'}
+          </h2>
+          {!page && (
+            <button
+              className="action icon-button"
+              aria-label="Закрыть подборку"
+              onClick={() => dialog.current?.close()}
+            >
+              <Icon name="close" />
+            </button>
+          )}
         </div>
         {temporary && (
           <p role="status">Браузер запретил сохранение. Подборка доступна до перезагрузки.</p>
@@ -150,6 +164,11 @@ export default function Favorites() {
                     {item.station && ' · ' + item.station}
                   </small>
                   <h3>{item.name}</h3>
+                  {play && item.kind === 'station' && (
+                    <button className="action" onClick={() => play(item.id.slice(8))}>
+                      Слушать
+                    </button>
+                  )}
                   {direct && (
                     <a href={direct} target="_blank" rel="noreferrer">
                       Слушать группу ↗
@@ -161,7 +180,7 @@ export default function Favorites() {
             })}
           </>
         )}
-      </dialog>
+      </Wrapper>
     </>
   );
 }

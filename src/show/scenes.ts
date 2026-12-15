@@ -44,6 +44,7 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
   const globe = map.getContainer();
   const oldVisibility = map.getLayoutProperty('regions', 'visibility') || 'visible';
   map.setLayoutProperty('regions', 'visibility', 'visible');
+  const oldOpacity = map.getPaintProperty('regions', 'fill-opacity');
   const oldColor = map.getPaintProperty('regions', 'fill-color');
   let phase = -1,
     brightness = -1;
@@ -255,7 +256,7 @@ export function scenes(root: HTMLElement, map: LibreMap, reduced: boolean) {
       globe.style.removeProperty('opacity');
       if (map.getCanvas()?.isConnected) {
         map.setPaintProperty('regions', 'fill-color', oldColor);
-        map.setPaintProperty('regions', 'fill-opacity', 0.94);
+        map.setPaintProperty('regions', 'fill-opacity', oldOpacity);
         map.setLayoutProperty('regions', 'visibility', oldVisibility);
       }
     },

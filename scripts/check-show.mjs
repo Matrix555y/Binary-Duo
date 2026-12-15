@@ -42,6 +42,7 @@ export async function checkShow(browser, url, width) {
       await touch('touchEnd', 160, 245);
     } else await page.mouse.wheel(0, 120);
     await page.locator('.opening').waitFor({ state: 'detached', timeout: 3000 });
+    await page.getByRole('button', { name: 'Карта', exact: true }).click();
     await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Быстрые команды' }).click();
     const muted = page.getByRole('button', { name: 'Презентация без звука' });

@@ -5,6 +5,7 @@ import '@fontsource-variable/inter';
 import { lightweight } from './lib/device';
 import App from './App';
 import './style.css';
+import './tune.css';
 import icon from './assets/favicon.svg?inline';
 document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
 if (lightweight) document.documentElement.classList.add('lightweight');
@@ -12,5 +13,8 @@ const root = createRoot(document.getElementById('root')!);
 function renderLocation() {
   root.render(<App key={location.hash} />);
 }
-window.addEventListener('hashchange', renderLocation);
+window.addEventListener('hashchange', () => {
+  if (location.hash && !/^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash))
+    renderLocation();
+});
 renderLocation();

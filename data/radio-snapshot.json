@@ -6,7 +6,8 @@
     "countrycode": "US",
     "geo_lat": 40.75166,
     "geo_long": -73.97538,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b1201e74-2979-44d8-866e-02f74347a8d0",
@@ -15,7 +16,8 @@
     "countrycode": "IT",
     "geo_lat": 46.332278,
     "geo_long": 10.235862,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "12e68964-5928-4623-b82e-4bf9a4963780",
@@ -24,7 +26,8 @@
     "countrycode": "FR",
     "geo_lat": 47.27922900257085,
     "geo_long": 3.1640625000000004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1c3e8be2-5b14-4933-bad3-87cbc227cba4",
@@ -33,7 +36,8 @@
     "countrycode": "DE",
     "geo_lat": 52.4802578,
     "geo_long": 13.3347639,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7afae7e3-8d06-42f5-b59e-a52d6e09e60e",
@@ -42,7 +46,8 @@
     "countrycode": "CA",
     "geo_lat": 43.63789777781491,
     "geo_long": -79.38755268995014,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e723f7f8-0db1-4bc5-a64c-64d8377f9f9a",
@@ -51,7 +56,8 @@
     "countrycode": "AT",
     "geo_lat": 48.1776994,
     "geo_long": 16.2877707,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "af6f51b1-0ca9-11ea-a87e-52543be04c81",
@@ -60,7 +66,8 @@
     "countrycode": "NL",
     "geo_lat": 52.00352,
     "geo_long": 4.16072,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c1792128-4c6a-4fd6-8f16-4115607c0f1b",
@@ -69,7 +76,8 @@
     "countrycode": "JP",
     "geo_lat": 35.70754338092083,
     "geo_long": 139.66593861579898,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "98b22cd2-0ec8-4bb1-a5f6-f168de7548b5",
@@ -78,7 +86,8 @@
     "countrycode": "HU",
     "geo_lat": 47.4888558,
     "geo_long": 19.0335664,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d792c407-26af-4bd4-9ad5-6a9c23c704f7",
@@ -87,7 +96,8 @@
     "countrycode": "EG",
     "geo_lat": 30.0444,
     "geo_long": 31.2357,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6f865173-8dc8-48e7-bbb8-c30a0261c074",
@@ -96,7 +106,8 @@
     "countrycode": "ES",
     "geo_lat": 40.43450940700059,
     "geo_long": -3.815431594848633,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "00bc4f1d-050c-49ae-bc42-a8aaa5d0ff5b",
@@ -105,7 +116,8 @@
     "countrycode": "BR",
     "geo_lat": -21.18133855976679,
     "geo_long": -47.80872344970704,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "de7b0868-91ab-4b25-a8dc-9d5f82314212",
@@ -114,7 +126,8 @@
     "countrycode": "IN",
     "geo_lat": 28.6776442,
     "geo_long": 77.1802111,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "df56ca27-8782-439f-bc91-806800aae834",
@@ -123,7 +136,8 @@
     "countrycode": "TH",
     "geo_lat": 18.74279420049168,
     "geo_long": 98.9402961730957,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "7b03996e-6ea0-4db5-8168-ddd1463faec2",
@@ -132,7 +146,8 @@
     "countrycode": "AR",
     "geo_lat": -34.60169564406928,
     "geo_long": -58.43730926513672,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e75c8795-d8e6-456e-a0b2-6f5992966969",
@@ -141,7 +156,8 @@
     "countrycode": "UA",
     "geo_lat": 50.45583580067931,
     "geo_long": 30.520463999273993,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "bc1e8eb3-a94e-48d7-892a-e790a1599b60",
@@ -150,7 +166,8 @@
     "countrycode": "IQ",
     "geo_lat": 33.305273314646655,
     "geo_long": 44.38600074200708,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a754b1cb-4a13-47ab-9215-10473d5a13c8",
@@ -159,7 +176,8 @@
     "countrycode": "PK",
     "geo_lat": 24.795206860749147,
     "geo_long": 67.0706943424193,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "595687e1-9fa0-49d7-8cb7-d6ed63f6d8b3",
@@ -168,7 +186,8 @@
     "countrycode": "FI",
     "geo_lat": 66.5039,
     "geo_long": 25.7294,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d39ab442-6c34-4097-afd0-e298ac21e50c",
@@ -177,7 +196,8 @@
     "countrycode": "FR",
     "geo_lat": 48.84586945997229,
     "geo_long": 2.2645542025566106,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "64bb1467-2585-4454-a96f-34cfbc864d41",
@@ -186,7 +206,8 @@
     "countrycode": "US",
     "geo_lat": 40.75166,
     "geo_long": -73.97538,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "36eba167-5c51-4421-98f0-d2cda24be928",
@@ -195,7 +216,8 @@
     "countrycode": "FR",
     "geo_lat": 47.94283990095758,
     "geo_long": 2.9882812500000004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "960cf833-0601-11e8-ae97-52543be04c81",
@@ -204,7 +226,8 @@
     "countrycode": "US",
     "geo_lat": 37.809784,
     "geo_long": -121.286316,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "4ad5bdc7-01e5-47c9-a1f9-751671b4707e",
@@ -213,7 +236,8 @@
     "countrycode": "GB",
     "geo_lat": 51.50890605912723,
     "geo_long": -0.12720108032226565,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b2cbd1fd-275d-432a-8b20-37dcb3572315",
@@ -222,7 +246,8 @@
     "countrycode": "DE",
     "geo_lat": 50.94043090224256,
     "geo_long": 6.957092285156251,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "5bc44bcd-7481-40e1-b503-bb92b936f4cf",
@@ -231,7 +256,8 @@
     "countrycode": "DE",
     "geo_lat": 50.8987747227523,
     "geo_long": 6.9770839527419435,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6ce8da92-859f-4f96-a5e4-503c1ddfbfbf",
@@ -240,7 +266,8 @@
     "countrycode": "US",
     "geo_lat": 40.75166,
     "geo_long": -73.97538,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f1d7a979-b94d-4929-a4ca-758901029ecb",
@@ -249,7 +276,8 @@
     "countrycode": "IN",
     "geo_lat": 28.63274679922588,
     "geo_long": 77.36572265625001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "717e3749-b9e8-4497-bd6a-61ccec935922",
@@ -258,7 +286,8 @@
     "countrycode": "DE",
     "geo_lat": 52.4802578,
     "geo_long": 13.3347639,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1e13ed4e-daa9-4728-8550-e08d89c1c8e7",
@@ -267,7 +296,8 @@
     "countrycode": "AT",
     "geo_lat": 48.1776994,
     "geo_long": 16.2877707,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a781a6da-a41f-498d-92f5-aede46952d54",
@@ -276,7 +306,8 @@
     "countrycode": "FR",
     "geo_lat": 48.695889852818134,
     "geo_long": 2.5933421008698736,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4c66701a-2486-421e-87c7-a53879b069c1",
@@ -285,7 +316,8 @@
     "countrycode": "BR",
     "geo_lat": -15.75491900492763,
     "geo_long": -47.801513671875,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f4aea998-df4a-437b-ad2d-d160c821f91b",
@@ -294,7 +326,8 @@
     "countrycode": "NL",
     "geo_lat": 52.22406608366762,
     "geo_long": 5.162195563316345,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d0df2a51-9cd3-4f3e-977d-aab92ddef7a3",
@@ -303,7 +336,8 @@
     "countrycode": "CA",
     "geo_lat": 43.63271325620439,
     "geo_long": -79.38144930752816,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cf14b5ee-f03e-4468-8ce1-379f171fd8c4",
@@ -312,7 +346,8 @@
     "countrycode": "CA",
     "geo_lat": 43.62887189047809,
     "geo_long": -79.40116589602019,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4a3bd909-1245-43bd-b77d-58053ad16f50",
@@ -321,7 +356,8 @@
     "countrycode": "ES",
     "geo_lat": 40.414903107605824,
     "geo_long": -3.704710006713867,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6cb69b95-72d9-4ea6-859f-52546a85c1fe",
@@ -330,7 +366,8 @@
     "countrycode": "CA",
     "geo_lat": 43.639442304264115,
     "geo_long": -79.37886240880593,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1bbb4664-d187-49f1-b328-b2f3888fef36",
@@ -339,7 +376,8 @@
     "countrycode": "IN",
     "geo_lat": 19.07429620176593,
     "geo_long": 72.8767776489258,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6e36299b-6a91-4022-9db4-f72a2c8e9fef",
@@ -348,7 +386,8 @@
     "countrycode": "ES",
     "geo_lat": 41.392553003933905,
     "geo_long": 2.145788669586182,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0f1a8621-d35a-4073-83d3-7ee14207a9a9",
@@ -357,7 +396,8 @@
     "countrycode": "GB",
     "geo_lat": 51.50783763823964,
     "geo_long": -0.12651443481445315,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "63bb901a-e09a-478b-9c5e-b7f6a1f9efc4",
@@ -366,7 +406,8 @@
     "countrycode": "AT",
     "geo_lat": 48.1776994,
     "geo_long": 16.2877707,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dec031e0-4419-45d2-9f3e-76e91d876c40",
@@ -375,7 +416,8 @@
     "countrycode": "GB",
     "geo_lat": 51.50854213107604,
     "geo_long": -0.12840270996093753,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c064c241-a2c2-4dd9-b889-b292535397fe",
@@ -384,7 +426,8 @@
     "countrycode": "BR",
     "geo_lat": -16.37329010814244,
     "geo_long": -46.90634823958624,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "69e0eaa8-a386-4cd6-872e-8a4c8b13be66",
@@ -393,7 +436,8 @@
     "countrycode": "IN",
     "geo_lat": 12.938674020124166,
     "geo_long": 77.62162417173387,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1bca74bf-82e7-4631-87b6-1e96be3bae43",
@@ -402,7 +446,8 @@
     "countrycode": "JP",
     "geo_lat": 34.6391674026098,
     "geo_long": 135.50172060728076,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "29a68b7f-f573-4b19-b3ba-cdbb0979e348",
@@ -411,7 +456,8 @@
     "countrycode": "RU",
     "geo_lat": 55.78740639294666,
     "geo_long": 37.578799724578865,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "854b217a-2d13-466e-bbee-dcd24304c274",
@@ -420,7 +466,8 @@
     "countrycode": "TR",
     "geo_lat": 39.88521855516845,
     "geo_long": 32.85551419806426,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "195f2990-e0d3-4b34-8aab-5b173ddb6c6e",
@@ -429,7 +476,8 @@
     "countrycode": "BR",
     "geo_lat": -16.371878573305015,
     "geo_long": -46.90248144877856,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "05fb8b90-3826-4719-b309-0ea5112a4921",
@@ -438,7 +486,8 @@
     "countrycode": "DZ",
     "geo_lat": 36.7480711471143,
     "geo_long": 3.0678485570492553,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ed186ea7-ac3e-47f5-bf33-99fbb15ffc86",
@@ -447,7 +496,8 @@
     "countrycode": "DZ",
     "geo_lat": 36.74050737217589,
     "geo_long": 3.0002058864127084,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1653b791-7005-4e95-be20-4e7b626a4a20",
@@ -456,7 +506,8 @@
     "countrycode": "AU",
     "geo_lat": -33.94153531741429,
     "geo_long": 151.0341758204815,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "85e0f258-1f07-4dcb-a776-20287579d460",
@@ -465,7 +516,8 @@
     "countrycode": "MX",
     "geo_lat": 19.433857594870233,
     "geo_long": -99.13212776184083,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3a386176-7b44-46eb-9461-75fc96121c99",
@@ -474,7 +526,8 @@
     "countrycode": "RU",
     "geo_lat": 55.80587217238998,
     "geo_long": 37.58911550045014,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ee83c0ba-99cf-430f-80a3-c0f7a1957d81",
@@ -483,7 +536,8 @@
     "countrycode": "TH",
     "geo_lat": 13.726410185220876,
     "geo_long": 100.50750017166138,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "701b70e7-2126-4b4b-b1db-ea5295b43bfe",
@@ -492,7 +546,8 @@
     "countrycode": "MA",
     "geo_lat": 30.42307791561479,
     "geo_long": -9.584541320800785,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6a436cad-5aa9-4a8d-a879-7f8328749b3e",
@@ -501,7 +556,8 @@
     "countrycode": "CO",
     "geo_lat": 4.6544085813455025,
     "geo_long": -74.08432960510255,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6a11c952-ea0c-4887-99a3-96b0139ee3fc",
@@ -510,7 +566,8 @@
     "countrycode": "MA",
     "geo_lat": 33.79312909288509,
     "geo_long": -7.415771484375001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "723e042f-3c2f-4562-b8fa-3f9a8d31cf3e",
@@ -519,7 +576,8 @@
     "countrycode": "GB",
     "geo_lat": 51.50719657368086,
     "geo_long": -0.1268577575683594,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "6b77cd64-68ef-4984-91ec-9b7e77a26eda",
@@ -528,7 +586,8 @@
     "countrycode": "LB",
     "geo_lat": 33.95504910606795,
     "geo_long": 35.6132259964943,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0f5f1741-70a5-4075-8995-836d059fff8e",
@@ -537,7 +596,8 @@
     "countrycode": "MX",
     "geo_lat": 19.433533832191916,
     "geo_long": -99.13212776184083,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d9fefee-774a-469c-9610-af4cf2615a38",
@@ -546,7 +606,8 @@
     "countrycode": "AU",
     "geo_lat": -32.97549066584426,
     "geo_long": 146.42578125000003,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0772676d-9fe4-4945-b63f-3e88e5aeb374",
@@ -555,7 +616,8 @@
     "countrycode": "SE",
     "geo_lat": 59.32715197400692,
     "geo_long": 18.015351891517643,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "14b795df-4210-49e2-b491-189523b49f4d",
@@ -564,7 +626,8 @@
     "countrycode": "PL",
     "geo_lat": 50.28933925329178,
     "geo_long": 18.61785862486835,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "206f93c5-5f3c-4ba1-82c2-19a42582fcc2",
@@ -573,7 +636,8 @@
     "countrycode": "AT",
     "geo_lat": 48.1776994,
     "geo_long": 16.2877707,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "98688060-6cbe-4f73-be94-da8d8efc2ead",
@@ -582,7 +646,8 @@
     "countrycode": "QA",
     "geo_lat": 25.387707746417775,
     "geo_long": 51.52176439762116,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "22f064ab-be27-4e6e-8f34-8d6509c97007",
@@ -591,7 +656,8 @@
     "countrycode": "DZ",
     "geo_lat": 36.76947233753456,
     "geo_long": 3.0437216877803275,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "17e85b1e-1eaf-465e-8753-4178e605f7b9",
@@ -600,7 +666,8 @@
     "countrycode": "EG",
     "geo_lat": 17.214264312027566,
     "geo_long": 29.531250000000004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dc3592d3-3ada-4aae-ae41-0e4a1f5096ef",
@@ -609,7 +676,8 @@
     "countrycode": "RU",
     "geo_lat": 55.654037503529246,
     "geo_long": 37.534144577087,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f758776d-230e-4237-a426-93005a478ca0",
@@ -618,7 +686,8 @@
     "countrycode": "TH",
     "geo_lat": 7.543435254790085,
     "geo_long": 99.06166076660158,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "238b318c-0d7d-4f3b-98e6-b9f29bac7888",
@@ -627,7 +696,8 @@
     "countrycode": "TR",
     "geo_lat": 41.191881591881526,
     "geo_long": 40.99049985408784,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cc461784-3150-4a34-81c5-2116fe024740",
@@ -636,7 +706,8 @@
     "countrycode": "PT",
     "geo_lat": 38.73940977968836,
     "geo_long": -9.065093994140629,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9e077bed-f46f-4506-8237-c26be0538fdc",
@@ -645,7 +716,8 @@
     "countrycode": "HU",
     "geo_lat": 47.486028093177474,
     "geo_long": 19.055786132812504,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "da7c8174-3e94-4fa7-966a-cf9907a4b0d1",
@@ -654,7 +726,8 @@
     "countrycode": "RO",
     "geo_lat": 44.40160686488045,
     "geo_long": 26.114501953125004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d468016-910f-497f-b75e-26aed21086e9",
@@ -663,7 +736,8 @@
     "countrycode": "KW",
     "geo_lat": 29.35036940428836,
     "geo_long": 47.9657506942749,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7a2f5726-23ff-4cce-a3ab-14e64bbce8ce",
@@ -672,7 +746,8 @@
     "countrycode": "PL",
     "geo_lat": 52.240660499558146,
     "geo_long": 21.029603344314747,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d074385f-1061-486d-95ab-aeaa51b7778d",
@@ -681,7 +756,8 @@
     "countrycode": "AL",
     "geo_lat": 41.31853896909704,
     "geo_long": 19.807110428810123,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "da5d71d1-d8cc-4301-9f86-b6abaa1201bd",
@@ -690,7 +766,8 @@
     "countrycode": "NL",
     "geo_lat": 52.348556083081114,
     "geo_long": 4.917610287666321,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "9536cb64-9345-4ddb-b84c-cc34f511a965",
@@ -699,7 +776,8 @@
     "countrycode": "IT",
     "geo_lat": 45.473999403745474,
     "geo_long": 9.173583984375002,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "30ba9673-6034-40ff-966d-b8a8b3da2536",
@@ -708,7 +786,8 @@
     "countrycode": "ID",
     "geo_lat": -6.202298736337668,
     "geo_long": 106.82148523628712,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "29e75334-77df-4a21-bce3-258197bfbb18",
@@ -717,7 +796,8 @@
     "countrycode": "DZ",
     "geo_lat": 36.78146219768309,
     "geo_long": 3.0573844103186607,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8fae0da6-d485-4e98-8860-d71720a49dcc",
@@ -726,7 +806,8 @@
     "countrycode": "UA",
     "geo_lat": 50.482840660446655,
     "geo_long": 30.485866806375277,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "f837704e-40df-4302-b546-c8401348e51c",
@@ -735,7 +816,8 @@
     "countrycode": "PL",
     "geo_lat": 52.229819389893976,
     "geo_long": 21.011725366115577,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f0ab0c5c-7125-476c-97a4-2eabc14f5f05",
@@ -744,7 +826,8 @@
     "countrycode": "NL",
     "geo_lat": 52.224302736473845,
     "geo_long": 5.17516728416617,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f28d16cd-4515-43ed-9cc8-c25e56190e23",
@@ -753,7 +836,8 @@
     "countrycode": "GR",
     "geo_lat": 37.977113045155235,
     "geo_long": 23.733215332031257,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0409886e-e429-43b0-b7a1-a969cec9323e",
@@ -762,7 +846,8 @@
     "countrycode": "TR",
     "geo_lat": 38.9637,
     "geo_long": 35.2433,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f11a1158-1ee0-4772-bcb0-110522be1e18",
@@ -771,7 +856,8 @@
     "countrycode": "JO",
     "geo_lat": 31.998182513109327,
     "geo_long": 35.87960958480836,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "39094c88-fc5d-4628-b5e7-5884b58ba8a5",
@@ -780,7 +866,8 @@
     "countrycode": "RU",
     "geo_lat": 55.74530369880979,
     "geo_long": 37.61306762695313,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "088c2b87-4c3d-4fb0-ba51-f80690de89b0",
@@ -789,7 +876,8 @@
     "countrycode": "TR",
     "geo_lat": 37.31737642114842,
     "geo_long": 40.72880744934083,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "daa9dfac-9b2a-41ff-b65e-3090a2b26cee",
@@ -798,7 +886,8 @@
     "countrycode": "MX",
     "geo_lat": 19.43349589121079,
     "geo_long": -99.1318702697754,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9c62a188-6155-486c-adb9-6b1744b32cc0",
@@ -807,7 +896,8 @@
     "countrycode": "MX",
     "geo_lat": 19.434990759161124,
     "geo_long": -99.13281440734865,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "2784dd11-fa5a-450e-93a6-6d246504c8ee",
@@ -816,7 +906,8 @@
     "countrycode": "RU",
     "geo_lat": 48.495,
     "geo_long": 135.099,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9f5946d9-301f-4cf7-a1e8-7bdf7280d924",
@@ -825,7 +916,8 @@
     "countrycode": "BG",
     "geo_lat": 42.6977,
     "geo_long": 23.3219,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0a010e69-30ae-4b26-a3a8-b57b105d16ca",
@@ -834,7 +926,8 @@
     "countrycode": "UA",
     "geo_lat": 50.4830296035931,
     "geo_long": 30.482822656631473,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "5e063320-07d6-4d99-a434-f34e7e2a7431",
@@ -843,7 +936,8 @@
     "countrycode": "RO",
     "geo_lat": 46.773496848889735,
     "geo_long": 23.628080526503624,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ba71845c-3ceb-4278-9bb7-7b2e3cc6bc41",
@@ -852,7 +946,8 @@
     "countrycode": "ES",
     "geo_lat": 41.39255286564529,
     "geo_long": 2.1638613939285283,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8153ae5a-0cb6-4ed2-b54d-6e24ca5be5b6",
@@ -861,7 +956,8 @@
     "countrycode": "SG",
     "geo_lat": 1.295374248016841,
     "geo_long": 103.79224330186848,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9850c239-fce3-4c0d-aa7e-b58592dd0d13",
@@ -870,7 +966,8 @@
     "countrycode": "RU",
     "geo_lat": 56.302887365716,
     "geo_long": 44.06443297863006,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "68c4dc06-824c-4a00-9f76-a13e181c6f2d",
@@ -879,7 +976,8 @@
     "countrycode": "PL",
     "geo_lat": 52.11683649275654,
     "geo_long": 20.676269531250004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a6c8c797-e8b5-4a82-b5eb-756062a17c90",
@@ -888,7 +986,8 @@
     "countrycode": "TN",
     "geo_lat": 35.01312680454406,
     "geo_long": 9.711914062500002,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "6ee52ee9-95c0-4e19-95fd-d9a9c345b7b3",
@@ -897,7 +996,8 @@
     "countrycode": "MY",
     "geo_lat": 3.1333457105560716,
     "geo_long": 101.64083617757768,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "24163c48-89c6-4d34-99b7-a3c2e9d4cadd",
@@ -906,7 +1006,8 @@
     "countrycode": "KR",
     "geo_lat": 37.738,
     "geo_long": 127.034,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cb031493-2f67-4dd7-ba4a-1e9d413b22a0",
@@ -915,7 +1016,8 @@
     "countrycode": "ID",
     "geo_lat": -7.432475023114795,
     "geo_long": 112.70269067958,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bc36c5f0-7b45-479f-aa41-3caf3a912377",
@@ -924,7 +1026,8 @@
     "countrycode": "CO",
     "geo_lat": 4.657106000267011,
     "geo_long": -74.08510208129884,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "961a681b-0601-11e8-ae97-52543be04c81",
@@ -933,7 +1036,8 @@
     "countrycode": "MU",
     "geo_lat": -20.172583203502946,
     "geo_long": 57.500985174432216,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d3a2fd0-4c71-46ee-8700-2686fb699307",
@@ -942,7 +1046,8 @@
     "countrycode": "SE",
     "geo_lat": 59.309904959381754,
     "geo_long": 18.059187233448032,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "62fbaf9d-c5ef-4b18-9e6a-cf9239ace46b",
@@ -951,7 +1056,8 @@
     "countrycode": "YE",
     "geo_lat": 13.144093946514309,
     "geo_long": 44.00230407714844,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "578e6499-4519-4015-9dbc-0584e98c457f",
@@ -960,7 +1066,8 @@
     "countrycode": "JP",
     "geo_lat": 36.2048,
     "geo_long": 138.2529,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4cc6b1aa-5bf4-4fa6-87d2-9c687a854f8a",
@@ -969,7 +1076,8 @@
     "countrycode": "ET",
     "geo_lat": 9.016616271939526,
     "geo_long": 38.7762451171875,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "395c7b09-6311-44d2-9593-61185e2c6b7a",
@@ -978,7 +1086,8 @@
     "countrycode": "IE",
     "geo_lat": 52.98213663041763,
     "geo_long": -7.492675781250001,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "448ba0a5-0c40-4f53-adc6-9d7f8b6e5f6a",
@@ -987,7 +1096,8 @@
     "countrycode": "IQ",
     "geo_lat": 33.276047737429806,
     "geo_long": 44.36561258856347,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1f066f01-284d-41fd-8073-d19449ecf2c5",
@@ -996,7 +1106,8 @@
     "countrycode": "GH",
     "geo_lat": 6.594760977509223,
     "geo_long": -1.40625,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "77eaf32d-241f-4f25-b7d6-347783cd4471",
@@ -1005,7 +1116,8 @@
     "countrycode": "IT",
     "geo_lat": 41.81837822191691,
     "geo_long": 12.932367324829103,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "894f73d0-647d-461b-845c-95d8e14a1e32",
@@ -1014,7 +1126,8 @@
     "countrycode": "IQ",
     "geo_lat": 32.604926105203255,
     "geo_long": 44.01991023965726,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d50affa9-3feb-4d4e-8b8c-68edd727ad40",
@@ -1023,7 +1136,8 @@
     "countrycode": "MD",
     "geo_lat": 47.4116,
     "geo_long": 28.3699,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "17be0284-0ab4-453f-9e98-f674df46a919",
@@ -1032,7 +1146,8 @@
     "countrycode": "NO",
     "geo_lat": 59.91327938264513,
     "geo_long": 10.740079879760744,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "58940095-dc8b-477f-a7e1-cbac01932f5c",
@@ -1041,7 +1156,8 @@
     "countrycode": "BD",
     "geo_lat": 23.753532023215765,
     "geo_long": 90.384521484375,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8ee0a50f-7043-477a-b859-7c10fbb2da7d",
@@ -1050,7 +1166,8 @@
     "countrycode": "RO",
     "geo_lat": 43.962673383661915,
     "geo_long": 26.5969827586207,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d2f8ffd6-48ff-48da-a1c2-bd3fabd5f61d",
@@ -1059,7 +1176,8 @@
     "countrycode": "IT",
     "geo_lat": 45.60296255811368,
     "geo_long": 8.91085576947814,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "2e54641f-9bab-4dcd-b56c-a66c71fbc3ff",
@@ -1068,7 +1186,8 @@
     "countrycode": "RU",
     "geo_lat": 60.50880816826635,
     "geo_long": 88.03344726562501,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3bdf2126-b792-46f6-b0bd-9c991411e373",
@@ -1077,7 +1196,8 @@
     "countrycode": "ZA",
     "geo_lat": -23.8704547763316,
     "geo_long": 29.432373046875004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "eef37dac-e2b2-4f37-bb86-81ac3fe65135",
@@ -1086,7 +1206,8 @@
     "countrycode": "SG",
     "geo_lat": 1.295374248016841,
     "geo_long": 103.79223793745042,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bb03737b-2116-42c3-ae23-81de72bbf729",
@@ -1095,7 +1216,8 @@
     "countrycode": "CO",
     "geo_lat": 4.657448189440479,
     "geo_long": -74.08338546752931,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ebdd105b-6d6d-41df-b783-20d32d6dc281",
@@ -1104,7 +1226,8 @@
     "countrycode": "ID",
     "geo_lat": -7.921905808955437,
     "geo_long": 110.32784622162582,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "78525119-ac0d-48ad-bd5d-bae5ed512dba",
@@ -1113,7 +1236,8 @@
     "countrycode": "JM",
     "geo_lat": 16.88796169044702,
     "geo_long": -76.89290004833386,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0e309df5-eebb-4fed-a5eb-61d0ac70012c",
@@ -1122,7 +1246,8 @@
     "countrycode": "LK",
     "geo_lat": 6.931974619929592,
     "geo_long": 79.84370559453966,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "374d77e9-db83-4d60-98cd-191405c6d810",
@@ -1131,7 +1256,8 @@
     "countrycode": "RU",
     "geo_lat": 55.68920353168824,
     "geo_long": 37.35351562500001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "66d55788-6e57-4755-ac58-aa85bfb7cf94",
@@ -1140,7 +1266,8 @@
     "countrycode": "ID",
     "geo_lat": -8.215047618823062,
     "geo_long": 114.3735122680664,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0a97035a-bd76-46da-acbb-894f0876da1f",
@@ -1149,7 +1276,8 @@
     "countrycode": "KW",
     "geo_lat": 29.347047640104552,
     "geo_long": 47.970428466796875,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b45a16d3-4fa9-4ebe-8b91-cd9260c63a8f",
@@ -1158,7 +1286,8 @@
     "countrycode": "EG",
     "geo_lat": 26.8206,
     "geo_long": 30.8025,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "20164ed9-c400-4aa1-8e73-ebb8dd5d8401",
@@ -1167,7 +1296,8 @@
     "countrycode": "JM",
     "geo_lat": 18.002034581843397,
     "geo_long": -76.80078506469728,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ccf9fb9f-e1e9-4093-9f7e-f8a484de1c26",
@@ -1176,7 +1306,8 @@
     "countrycode": "YE",
     "geo_lat": 15.5527,
     "geo_long": 48.5164,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ae02c913-009a-4260-9a37-177e0a70cb66",
@@ -1185,7 +1316,8 @@
     "countrycode": "RU",
     "geo_lat": 55.752,
     "geo_long": 37.618,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1e9d4d45-2239-4052-ab6f-e428845329e0",
@@ -1194,7 +1326,8 @@
     "countrycode": "LK",
     "geo_lat": 6.882217070841797,
     "geo_long": 79.91987228393556,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3702ba9c-e1fa-446e-9afe-dfdd1d16b42e",
@@ -1203,7 +1336,8 @@
     "countrycode": "PH",
     "geo_lat": 13.878365168137464,
     "geo_long": 121.10383722375624,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a29da81b-602e-4d1f-b27a-44823d94e1ed",
@@ -1212,7 +1346,8 @@
     "countrycode": "PE",
     "geo_lat": -6.772278120397479,
     "geo_long": -79.83970773972351,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "64457ff3-73b7-473f-a79a-1985219fa221",
@@ -1221,7 +1356,8 @@
     "countrycode": "RU",
     "geo_lat": 55.72216003954069,
     "geo_long": 37.55126953125001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "57edf0e2-6f3b-4103-981a-2e9d1e4294a2",
@@ -1230,7 +1366,8 @@
     "countrycode": "RO",
     "geo_lat": 44.568189432692904,
     "geo_long": 27.3851251016944,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e7fa0b65-8f5e-41dc-ad7e-b0697166475d",
@@ -1239,7 +1376,8 @@
     "countrycode": "RU",
     "geo_lat": 54.11416300731598,
     "geo_long": 38.14453125000001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f0d6b0a0-a6b7-4574-8921-f581357ea998",
@@ -1248,7 +1386,8 @@
     "countrycode": "LB",
     "geo_lat": 33.8938,
     "geo_long": 35.5018,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bd9f56b0-1bb3-4f93-b681-a93ba7035f66",
@@ -1257,7 +1396,8 @@
     "countrycode": "RU",
     "geo_lat": 55.73875690759414,
     "geo_long": 37.59246826171876,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ebbd977c-e0a9-4650-8c3b-9d97b37988a8",
@@ -1266,7 +1406,8 @@
     "countrycode": "SA",
     "geo_lat": 24.49891830109451,
     "geo_long": 46.69189453125001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a0357a8d-b426-4e35-8d34-3fdd1f17115b",
@@ -1275,7 +1416,8 @@
     "countrycode": "MA",
     "geo_lat": 30.55782643859176,
     "geo_long": -9.481201171875002,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b9f1682b-2d8a-414f-93b0-ef6e58e78ae3",
@@ -1284,7 +1426,8 @@
     "countrycode": "RU",
     "geo_lat": 55.700217910188606,
     "geo_long": 37.623748183250434,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "faffcf97-8f7b-439e-9922-5f8213305b0e",
@@ -1293,7 +1436,8 @@
     "countrycode": "RU",
     "geo_lat": 55.78510151401968,
     "geo_long": 37.60590076446534,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "53f8aadb-cb61-4132-9240-dac5b76e0095",
@@ -1302,7 +1446,8 @@
     "countrycode": "RU",
     "geo_lat": 53.75714147102629,
     "geo_long": 87.14046478271486,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "5bc3eec7-dd48-4b4b-831a-795f9179b14a",
@@ -1311,7 +1456,8 @@
     "countrycode": "RU",
     "geo_lat": 55.75049686624561,
     "geo_long": 37.62817382812501,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "7c1ac933-86fa-45f9-a48f-3f5b9de19944",
@@ -1320,7 +1466,8 @@
     "countrycode": "RU",
     "geo_lat": 59.855960128432145,
     "geo_long": 30.2393573944292,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8a9768fa-c4f6-4be3-b449-b87dd9856606",
@@ -1329,7 +1476,8 @@
     "countrycode": "RU",
     "geo_lat": 38.83685582290299,
     "geo_long": 54.5861298684415,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4e711ede-606d-43ea-859e-80ed5f7755e3",
@@ -1338,7 +1486,8 @@
     "countrycode": "PE",
     "geo_lat": -9.19,
     "geo_long": -75.0152,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "92c6e10a-7844-4153-8c21-e05f6d57df71",
@@ -1347,7 +1496,8 @@
     "countrycode": "GT",
     "geo_lat": 14.651939755839036,
     "geo_long": -90.73956012725831,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f8b786b4-6b77-46dc-99db-f32614f1e46e",
@@ -1356,7 +1506,8 @@
     "countrycode": "PE",
     "geo_lat": -9.19,
     "geo_long": -75.0152,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "390a353d-68ec-4611-831c-7692b748d556",
@@ -1365,7 +1516,8 @@
     "countrycode": "CO",
     "geo_lat": 4.347412605399798,
     "geo_long": -74.36111211776735,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4e7789e4-9d26-48b7-afe3-d016027a3af0",
@@ -1374,7 +1526,8 @@
     "countrycode": "TZ",
     "geo_lat": -6.369,
     "geo_long": 34.8888,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b993d28b-32f2-4eb3-9748-005f4fe5d82a",
@@ -1383,7 +1536,8 @@
     "countrycode": "BE",
     "geo_lat": 50.5039,
     "geo_long": 4.4699,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "2fe423fd-39cd-49ff-a07c-6f757c89c3c4",
@@ -1392,7 +1546,8 @@
     "countrycode": "AR",
     "geo_lat": -34.65309282127709,
     "geo_long": -58.42529296875001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "24dfaba5-695e-4d0c-b054-0827c5568923",
@@ -1401,7 +1556,8 @@
     "countrycode": "AR",
     "geo_lat": -38.4161,
     "geo_long": -63.6167,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "fb8f6c9c-25d8-4dbb-8e75-763bff6f6e81",
@@ -1410,7 +1566,8 @@
     "countrycode": "UG",
     "geo_lat": 1.3733,
     "geo_long": 32.2903,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7ddf070e-7828-486e-81d3-1cba68ba3ef3",
@@ -1419,7 +1576,8 @@
     "countrycode": "GP",
     "geo_lat": 16.265,
     "geo_long": -61.551,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8f2b2fe8-ba3d-4d0c-a758-aa729bc230d0",
@@ -1428,7 +1586,8 @@
     "countrycode": "VE",
     "geo_lat": 10.482752402640465,
     "geo_long": -66.84213459491731,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e87442e4-7768-45e2-9222-2bc799b937a2",
@@ -1437,7 +1596,8 @@
     "countrycode": "HU",
     "geo_lat": 47.1625,
     "geo_long": 19.5033,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7194c06c-da6e-4710-8332-77fa16534fc1",
@@ -1446,7 +1606,8 @@
     "countrycode": "GH",
     "geo_lat": 7.9465,
     "geo_long": -1.0232,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9da2ee3d-647e-4bd5-b8f7-3de3265bb1cd",
@@ -1455,7 +1616,8 @@
     "countrycode": "HU",
     "geo_lat": 47.1625,
     "geo_long": 19.5033,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d5aeb737-345f-4392-a63d-6164c5753ecc",
@@ -1464,7 +1626,8 @@
     "countrycode": "UG",
     "geo_lat": 1.3733,
     "geo_long": 32.2903,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f3e630ca-5a72-40c0-9f4c-5e36dfa0677e",
@@ -1473,7 +1636,8 @@
     "countrycode": "JM",
     "geo_lat": 18.1096,
     "geo_long": -77.2975,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "3caf5b8e-86a4-4ac7-8e4c-f1617304a6c1",
@@ -1482,7 +1646,8 @@
     "countrycode": "AR",
     "geo_lat": -38.4161,
     "geo_long": -63.6167,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7614fcf2-9167-456a-bfd6-cf49e4fa0866",
@@ -1491,7 +1656,8 @@
     "countrycode": "NG",
     "geo_lat": 9.082,
     "geo_long": 8.6753,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d8ee1147-f6b0-4ba4-8afa-f1e2d38151c2",
@@ -1500,7 +1666,8 @@
     "countrycode": "PE",
     "geo_lat": -9.19,
     "geo_long": -75.0152,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "10e27347-546c-4d40-8c23-3794fce7c354",
@@ -1509,7 +1676,8 @@
     "countrycode": "CL",
     "geo_lat": -35.6751,
     "geo_long": -71.543,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "e63482bc-f704-41ec-8890-67ece72578d2",
@@ -1518,7 +1686,8 @@
     "countrycode": "SE",
     "geo_lat": 60.66842500859742,
     "geo_long": 17.0838930237189,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "657e0945-109c-4cd2-8f27-fc2e7345a764",
@@ -1527,7 +1696,8 @@
     "countrycode": "CL",
     "geo_lat": -35.6751,
     "geo_long": -71.543,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "714a06e6-5ae3-4bc2-8f0f-00946c0aafa3",
@@ -1536,7 +1706,8 @@
     "countrycode": "PK",
     "geo_lat": 30.3753,
     "geo_long": 69.3451,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "66c2f244-76b6-40d4-b679-f8b46c33e53f",
@@ -1545,7 +1716,8 @@
     "countrycode": "CL",
     "geo_lat": -35.6751,
     "geo_long": -71.543,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f06cc08f-ce2c-4e7e-9024-6ee0d04d85e6",
@@ -1554,7 +1726,8 @@
     "countrycode": "VE",
     "geo_lat": 10.04331725516796,
     "geo_long": -69.30999755859376,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "eadf30cf-583e-4060-a8c9-0efe17bed0c2",
@@ -1563,7 +1736,8 @@
     "countrycode": "BE",
     "geo_lat": 51.357802223741736,
     "geo_long": 4.307123182684852,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "143259f6-7bfb-4a3c-ada0-7e5864ee49f6",
@@ -1572,7 +1746,8 @@
     "countrycode": "BG",
     "geo_lat": 42.7339,
     "geo_long": 25.4858,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "0026ee6f-f7b9-406a-8a3b-652c6404e4e0",
@@ -1581,7 +1756,8 @@
     "countrycode": "VE",
     "geo_lat": 10.470085580264112,
     "geo_long": -66.54758512973787,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d53fe71a-30a9-49bd-99bb-688bce2dd16d",
@@ -1590,7 +1766,8 @@
     "countrycode": "KY",
     "geo_lat": 19.29344355510806,
     "geo_long": -81.37232065200806,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c799252e-6427-4649-b1a6-4f12e4098022",
@@ -1599,7 +1776,8 @@
     "countrycode": "CL",
     "geo_lat": -35.6751,
     "geo_long": -71.543,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3a3931dd-ccd2-43cd-a167-08275fe9e142",
@@ -1608,7 +1786,8 @@
     "countrycode": "SK",
     "geo_lat": 48.669,
     "geo_long": 19.699,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "4630bc19-e408-460f-bf76-aa4113e3483b",
@@ -1617,7 +1796,8 @@
     "countrycode": "SV",
     "geo_lat": 13.7942,
     "geo_long": -88.8965,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6ddb4d29-6f18-4a60-a659-6b9e5b981590",
@@ -1626,7 +1806,8 @@
     "countrycode": "GH",
     "geo_lat": 5.117146967520472,
     "geo_long": -1.4007568359375002,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8c8cadf5-d19b-4000-9549-77589db25f9e",
@@ -1635,7 +1816,8 @@
     "countrycode": "GU",
     "geo_lat": 13.4443,
     "geo_long": 144.7937,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c8b5a4ba-0fa1-4b58-845f-f7038dfae82a",
@@ -1644,7 +1826,8 @@
     "countrycode": "BO",
     "geo_lat": -16.2902,
     "geo_long": -63.5887,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f0cc7925-c005-465b-bfb8-20c17ccca2a6",
@@ -1653,7 +1836,8 @@
     "countrycode": "VE",
     "geo_lat": 6.4238,
     "geo_long": -66.5897,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "14ab8562-dad7-47eb-8c29-00fcc8e11f7e",
@@ -1662,7 +1846,8 @@
     "countrycode": "GR",
     "geo_lat": 39.0742,
     "geo_long": 21.8243,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "ce27f2dc-7da9-4048-b0d0-013a115552f2",
@@ -1671,7 +1856,8 @@
     "countrycode": "NO",
     "geo_lat": 61.120930879735546,
     "geo_long": 10.462401226998631,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0f878f8b-3554-4a9b-a912-a0b78e135345",
@@ -1680,7 +1866,8 @@
     "countrycode": "GR",
     "geo_lat": 38.0390332960034,
     "geo_long": 23.80333095788956,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1c4580fd-2784-46a4-aa76-dc66346d9919",
@@ -1689,7 +1876,8 @@
     "countrycode": "UY",
     "geo_lat": -34.906834538894415,
     "geo_long": -56.20450973510743,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c7e4019b-f3ac-4167-a1e7-f7e5438ae218",
@@ -1698,7 +1886,8 @@
     "countrycode": "LU",
     "geo_lat": 49.60973107490682,
     "geo_long": 6.130371093750001,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "d392171e-9688-4cc0-a38c-8fb7e3f88a6d",
@@ -1707,7 +1896,8 @@
     "countrycode": "KE",
     "geo_lat": -0.0236,
     "geo_long": 37.9062,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1eaa7a2e-8fbe-4936-b71c-18190cfb25e8",
@@ -1716,7 +1906,8 @@
     "countrycode": "CH",
     "geo_lat": 47.37487215764654,
     "geo_long": 8.542213439941408,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c5df1376-b2e8-44d0-bca7-9cc4637c39fc",
@@ -1725,7 +1916,8 @@
     "countrycode": "GR",
     "geo_lat": 38.02267239225365,
     "geo_long": 23.840332031250004,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "34302034-8a2e-401b-a2fb-92e21cb19fc7",
@@ -1734,7 +1926,8 @@
     "countrycode": "BE",
     "geo_lat": 51.049641988801255,
     "geo_long": 5.147770643234254,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "5c1f3120-a550-41be-affa-79c2d5135262",
@@ -1743,7 +1936,8 @@
     "countrycode": "EC",
     "geo_lat": -1.8312,
     "geo_long": -78.1834,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "131ddca6-c93f-4d98-ae11-2d6b909eaf7e",
@@ -1752,7 +1946,8 @@
     "countrycode": "NI",
     "geo_lat": 12.8654,
     "geo_long": -85.2072,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "0c0366de-b2ed-422d-9efe-a602a1e9d2b1",
@@ -1761,7 +1956,8 @@
     "countrycode": "UG",
     "geo_lat": 1.3733,
     "geo_long": 32.2903,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7acbb5af-da76-445e-82da-5f6b5443791d",
@@ -1770,7 +1966,8 @@
     "countrycode": "ZA",
     "geo_lat": -30.5595,
     "geo_long": 22.9375,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f83eacb7-ea9e-4be1-a896-05ce37f2b8dd",
@@ -1779,7 +1976,8 @@
     "countrycode": "UY",
     "geo_lat": -32.5228,
     "geo_long": -55.7658,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4d5e8076-26f3-4a85-ac1a-f07971598722",
@@ -1788,7 +1986,8 @@
     "countrycode": "DK",
     "geo_lat": 56.2639,
     "geo_long": 9.5018,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b1ac8464-f63b-41c8-be00-db7ecf37b189",
@@ -1797,7 +1996,8 @@
     "countrycode": "BO",
     "geo_lat": -16.2902,
     "geo_long": -63.5887,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3a2d3421-034b-46f0-9db8-879116b0cbe5",
@@ -1806,7 +2006,8 @@
     "countrycode": "UG",
     "geo_lat": 1.3733,
     "geo_long": 32.2903,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b0ae5a04-0913-4cef-b162-a43535f567b9",
@@ -1815,7 +2016,8 @@
     "countrycode": "EC",
     "geo_lat": -1.8312,
     "geo_long": -78.1834,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "de3c5d03-22fc-4e81-81ea-97b422791bee",
@@ -1824,7 +2026,8 @@
     "countrycode": "BO",
     "geo_lat": -22.086439886312743,
     "geo_long": -65.59845328330995,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "022ee200-6337-418d-b497-530fb365191e",
@@ -1833,7 +2036,8 @@
     "countrycode": "AU",
     "geo_lat": -27.47,
     "geo_long": 153.03,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "093f6e5e-d871-4c78-97d6-5dfc72b59ec8",
@@ -1842,7 +2046,8 @@
     "countrycode": "BE",
     "geo_lat": 50.5039,
     "geo_long": 4.4699,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6faeb80f-8437-4145-b0fd-33704d0e4849",
@@ -1851,7 +2056,8 @@
     "countrycode": "AL",
     "geo_lat": 41.1533,
     "geo_long": 20.1683,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "da4dcda4-f94b-4ae5-adc7-d92161c0577b",
@@ -1860,7 +2066,8 @@
     "countrycode": "HN",
     "geo_lat": 15.2,
     "geo_long": -86.2419,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "8b4559bc-2c92-4d13-8184-8493d9dcd166",
@@ -1869,7 +2076,8 @@
     "countrycode": "PY",
     "geo_lat": -23.4425,
     "geo_long": -58.4438,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dab902c5-3eb9-4091-bfd1-7f8736efe8a1",
@@ -1878,7 +2086,8 @@
     "countrycode": "CV",
     "geo_lat": 16.87987991753247,
     "geo_long": -24.985967005729687,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "450a9b4b-4901-49fb-b0ef-a6e02d3269b8",
@@ -1887,7 +2096,8 @@
     "countrycode": "NP",
     "geo_lat": 28.3949,
     "geo_long": 84.124,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d1c3563-ffd0-4cb4-a89e-f1e4de7e01be",
@@ -1896,7 +2106,8 @@
     "countrycode": "PA",
     "geo_lat": 8.538,
     "geo_long": -80.7821,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d39f1673-199a-416c-9882-8e15a3ac068a",
@@ -1905,7 +2116,8 @@
     "countrycode": "IQ",
     "geo_lat": 33.2232,
     "geo_long": 43.6793,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7929ddcc-1e24-4109-a03e-efb5a5c8594d",
@@ -1914,7 +2126,8 @@
     "countrycode": "KE",
     "geo_lat": -0.0236,
     "geo_long": 37.9062,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a79c1e00-b6a1-4988-b104-2179a53f40b5",
@@ -1923,7 +2136,8 @@
     "countrycode": "TZ",
     "geo_lat": -6.369,
     "geo_long": 34.8888,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "dd8632d5-abb1-411a-8e86-8e2ab6c4c223",
@@ -1932,7 +2146,8 @@
     "countrycode": "NO",
     "geo_lat": 69.05516125087631,
     "geo_long": 18.53548049926758,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c0dccbae-c3c0-4d19-b82c-d6803c4cc045",
@@ -1941,7 +2156,8 @@
     "countrycode": "RE",
     "geo_lat": -21.15940013659246,
     "geo_long": 55.54000854492188,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d6c1f593-0b37-4319-ad19-96c66c5ffed7",
@@ -1950,7 +2166,8 @@
     "countrycode": "EC",
     "geo_lat": -1.8312,
     "geo_long": -78.1834,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bf74c1bf-ad1e-4018-bc02-4c90d6f5d4e9",
@@ -1959,7 +2176,8 @@
     "countrycode": "PA",
     "geo_lat": 6.664607562172573,
     "geo_long": -79.45312500000001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "852c1ebc-1871-473e-9282-54c1071f93cf",
@@ -1968,7 +2186,8 @@
     "countrycode": "SI",
     "geo_lat": 46.033711989724935,
     "geo_long": 14.482727050781252,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "98ddb516-db19-4915-90b2-b5580344a142",
@@ -1977,7 +2196,8 @@
     "countrycode": "SV",
     "geo_lat": 13.697698003762744,
     "geo_long": -89.19181019067766,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "70889bc5-9593-458e-8f0f-c52ce58baf8e",
@@ -1986,7 +2206,8 @@
     "countrycode": "PA",
     "geo_lat": 8.474770531496883,
     "geo_long": -82.46063232421876,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "31d7f6df-f7ba-4a3f-b95c-67dc330c8fbb",
@@ -1995,7 +2216,8 @@
     "countrycode": "AE",
     "geo_lat": 23.4241,
     "geo_long": 53.8478,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "33f477c9-e948-4daf-af37-17495d97820c",
@@ -2004,7 +2226,8 @@
     "countrycode": "IS",
     "geo_lat": 64.9631,
     "geo_long": -19.0208,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "da958a95-99bb-4a47-9754-3dbaa900d522",
@@ -2013,7 +2236,8 @@
     "countrycode": "NO",
     "geo_lat": 59.913613657803744,
     "geo_long": 10.735710504592223,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ffedda2a-6297-4e60-be3e-4e67bc220db6",
@@ -2022,7 +2246,8 @@
     "countrycode": "EC",
     "geo_lat": -1.8312,
     "geo_long": -78.1834,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8207a7a8-9644-4088-9949-05a98709f159",
@@ -2031,7 +2256,8 @@
     "countrycode": "IE",
     "geo_lat": 53.327797422792976,
     "geo_long": -6.251220703125001,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "8a4afabd-a6f3-4bae-8c1a-1ffb781b9835",
@@ -2040,7 +2266,8 @@
     "countrycode": "IE",
     "geo_lat": 53.33907339299762,
     "geo_long": -6.256713867187481,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "82202d8c-a482-45e5-883c-62a98c8beb95",
@@ -2049,7 +2276,8 @@
     "countrycode": "KE",
     "geo_lat": -0.0236,
     "geo_long": 37.9062,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f87ab66a-bce4-4b55-910b-ab21f4474f8e",
@@ -2058,7 +2286,8 @@
     "countrycode": "TZ",
     "geo_lat": -6.369,
     "geo_long": 34.8888,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e707cfc1-6d40-45ab-95dd-8b780de207b8",
@@ -2067,7 +2296,8 @@
     "countrycode": "MK",
     "geo_lat": 41.99611843423953,
     "geo_long": 21.43178343772888,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6a329c2f-af42-4224-83b4-13358dbe5db5",
@@ -2076,7 +2306,8 @@
     "countrycode": "SA",
     "geo_lat": 24.20966866224859,
     "geo_long": 46.57592788338662,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f80d8f29-56a7-4c5b-83c2-b9d21c0c5d99",
@@ -2085,7 +2316,8 @@
     "countrycode": "KE",
     "geo_lat": -1.2874892576924624,
     "geo_long": 36.81518554687501,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ed210695-c5ea-496a-a0a7-cc54fcd94995",
@@ -2094,7 +2326,8 @@
     "countrycode": "GP",
     "geo_lat": 16.265,
     "geo_long": -61.551,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b50fea42-9c22-45c3-a7d5-afc772cab87d",
@@ -2103,7 +2336,8 @@
     "countrycode": "PT",
     "geo_lat": 38.70896374660365,
     "geo_long": -9.145088195800785,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "63ad7d01-298c-4297-9ebd-d4924cb83000",
@@ -2112,7 +2346,8 @@
     "countrycode": "AW",
     "geo_lat": 12.5211,
     "geo_long": -69.9683,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "74bace66-83e5-49ae-9551-d9efa56b9d81",
@@ -2121,7 +2356,8 @@
     "countrycode": "MQ",
     "geo_lat": 14.6415,
     "geo_long": -61.0008,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "587ab7f1-5f9b-48bd-9f4b-49a27aded65d",
@@ -2130,7 +2366,8 @@
     "countrycode": "DO",
     "geo_lat": 18.7357,
     "geo_long": -70.1627,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f7ffb656-e66a-4778-bfd9-551125090a37",
@@ -2139,7 +2376,8 @@
     "countrycode": "ME",
     "geo_lat": 42.7087,
     "geo_long": 19.3744,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8e0b9719-fef0-4eee-903f-e35cd3293514",
@@ -2148,7 +2386,8 @@
     "countrycode": "SE",
     "geo_lat": 60.1282,
     "geo_long": 18.6435,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a33493fc-77b0-4d92-9bf7-756e20ef98d7",
@@ -2157,7 +2396,8 @@
     "countrycode": "IE",
     "geo_lat": 53.34917673497719,
     "geo_long": -6.257770657539368,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a3fa1510-b4ce-4766-9104-cc6b26a42e5a",
@@ -2166,7 +2406,8 @@
     "countrycode": "CH",
     "geo_lat": 46.973571443675574,
     "geo_long": 8.422851562500014,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "c71f6771-1962-478c-b373-668d418fe08f",
@@ -2175,7 +2416,8 @@
     "countrycode": "CY",
     "geo_lat": 35.173457523649255,
     "geo_long": 33.36059421300889,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cc56839d-d646-4747-bc50-16f2797e922c",
@@ -2184,7 +2426,8 @@
     "countrycode": "HN",
     "geo_lat": 15.2,
     "geo_long": -86.2419,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "17b54d6e-8e12-41e5-a3f7-9fd4c5f15e88",
@@ -2193,7 +2436,8 @@
     "countrycode": "CZ",
     "geo_lat": 50.08814190112151,
     "geo_long": 14.424531161785128,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "851ecd9f-c3b2-4932-8572-484293fc05b7",
@@ -2202,7 +2446,8 @@
     "countrycode": "FJ",
     "geo_lat": -17.7134,
     "geo_long": 178.065,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "b67b9c30-7f40-46c5-8e1c-01b97dae17a5",
@@ -2211,7 +2456,8 @@
     "countrycode": "RW",
     "geo_lat": -1.9403,
     "geo_long": 29.8739,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "050966be-de77-49f0-bad9-6ef200d219f3",
@@ -2220,7 +2466,8 @@
     "countrycode": "TN",
     "geo_lat": 35.42123787922118,
     "geo_long": 10.995714157441713,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cd389a2f-49de-4e8d-895d-fe5122bd1414",
@@ -2229,7 +2476,8 @@
     "countrycode": "AE",
     "geo_lat": 25.13732832126364,
     "geo_long": 55.342500668870656,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "23fdb8bc-4d1d-44e3-8691-22161229d4ac",
@@ -2238,7 +2486,8 @@
     "countrycode": "GT",
     "geo_lat": 15.7835,
     "geo_long": -90.2308,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "36948a23-9766-4678-8c73-01eed2fb3010",
@@ -2247,7 +2496,8 @@
     "countrycode": "RS",
     "geo_lat": 44.0165,
     "geo_long": 21.0059,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "1da07b18-c858-4ac1-ac5c-97340cd194c8",
@@ -2256,7 +2506,8 @@
     "countrycode": "AZ",
     "geo_lat": 40.1431,
     "geo_long": 47.5769,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "558890a6-946f-4cfd-b920-68ad80e3e846",
@@ -2265,7 +2516,8 @@
     "countrycode": "EG",
     "geo_lat": 26.8206,
     "geo_long": 30.8025,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "a32dfa66-c8d0-47c4-a0e7-fc205c976fd3",
@@ -2274,7 +2526,8 @@
     "countrycode": "PT",
     "geo_lat": 38.731840088892895,
     "geo_long": -9.105327129364015,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "f9792c60-0675-49a7-ac4f-19cda98c0110",
@@ -2283,7 +2536,8 @@
     "countrycode": "HN",
     "geo_lat": 15.2,
     "geo_long": -86.2419,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "26db92f7-6eb5-44f1-a5a6-8e90244e54a4",
@@ -2292,7 +2546,8 @@
     "countrycode": "NZ",
     "geo_lat": -36.84843,
     "geo_long": 174.7622,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b3a76436-fbcd-4c01-99b5-75ae38fe1917",
@@ -2301,7 +2556,8 @@
     "countrycode": "PT",
     "geo_lat": 39.3999,
     "geo_long": -8.2245,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a22fc28c-a5f1-4c9a-a619-841efca71902",
@@ -2310,7 +2566,8 @@
     "countrycode": "DK",
     "geo_lat": 56.2639,
     "geo_long": 9.5018,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e8c19fc3-7409-4999-a9dd-b3d81cf934ed",
@@ -2319,7 +2576,8 @@
     "countrycode": "IL",
     "geo_lat": 32.16418177750705,
     "geo_long": 35.02990722656251,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8a59d92f-e5ed-48fd-855a-055837a285bd",
@@ -2328,7 +2586,8 @@
     "countrycode": "ZA",
     "geo_lat": -25.70939175005946,
     "geo_long": 28.198851943016056,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "64124c98-bcd4-4a6a-a5c3-089c0b0f512d",
@@ -2337,7 +2596,8 @@
     "countrycode": "CN",
     "geo_lat": 35.8617,
     "geo_long": 104.1954,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "64a42b19-ae52-4167-b091-3e9373a507eb",
@@ -2346,7 +2606,8 @@
     "countrycode": "GU",
     "geo_lat": 13.44806291063788,
     "geo_long": 144.7562348164976,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "214f0330-2483-478f-91ca-3fc99df7e0d8",
@@ -2355,7 +2616,8 @@
     "countrycode": "DK",
     "geo_lat": 56.2639,
     "geo_long": 9.5018,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "2fe10198-a391-4413-b3d2-5fbb2c4fb8c8",
@@ -2364,7 +2626,8 @@
     "countrycode": "KZ",
     "geo_lat": 48.0196,
     "geo_long": 66.9237,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "89804a29-d338-4d0e-8f7f-af63061b82eb",
@@ -2373,7 +2636,8 @@
     "countrycode": "ZA",
     "geo_lat": -25.9692,
     "geo_long": 32.5732,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "be7a7521-7e2c-4f3d-8cb8-fcb99f34d4fb",
@@ -2382,7 +2646,8 @@
     "countrycode": "PA",
     "geo_lat": 8.538,
     "geo_long": -80.7821,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a6b7289f-9bcc-4767-b00e-534644099c83",
@@ -2391,7 +2656,8 @@
     "countrycode": "BO",
     "geo_lat": -17.393496559281857,
     "geo_long": -66.17413043975831,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "79faaa2b-9edb-44c6-a265-09cd7758306f",
@@ -2400,7 +2666,8 @@
     "countrycode": "BD",
     "geo_lat": 23.68312353301968,
     "geo_long": 90.41748046875,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "4bd56283-27d1-4940-a307-bf63fb9e7e41",
@@ -2409,7 +2676,8 @@
     "countrycode": "NA",
     "geo_lat": -22.593840966842645,
     "geo_long": 17.075261771678928,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "21b4d1bd-3119-4215-b8f7-87dc38fbf783",
@@ -2418,7 +2686,8 @@
     "countrycode": "DK",
     "geo_lat": 56.13560269465829,
     "geo_long": 8.968963623046877,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e4df1ea1-b0c6-43b1-a0fb-fa685a42d72f",
@@ -2427,7 +2696,8 @@
     "countrycode": "KW",
     "geo_lat": 29.350294592051576,
     "geo_long": 47.96566486358643,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0867f945-ce8d-423f-b4b4-52030b28ad6e",
@@ -2436,7 +2706,8 @@
     "countrycode": "MA",
     "geo_lat": 34.0198034242645,
     "geo_long": -6.831055283546449,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9312ae29-0319-486a-854f-78e57493f2f9",
@@ -2445,7 +2716,8 @@
     "countrycode": "SK",
     "geo_lat": 49.20676583610274,
     "geo_long": 18.75824085017243,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "be312587-8433-4e0e-af19-b2ea09f4559e",
@@ -2454,7 +2726,8 @@
     "countrycode": "IL",
     "geo_lat": 31.0461,
     "geo_long": 34.8516,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c948ef44-10f7-49a9-a188-cac6f27220e4",
@@ -2463,7 +2736,8 @@
     "countrycode": "VI",
     "geo_lat": 33.880783515062205,
     "geo_long": -83.11019514966783,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f927ac2d-6b32-42f5-b8da-82f388537ef3",
@@ -2472,7 +2746,8 @@
     "countrycode": "CH",
     "geo_lat": 46.207,
     "geo_long": 6.156,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "568e7719-083f-4cb1-9788-0a305a22677a",
@@ -2481,7 +2756,8 @@
     "countrycode": "RS",
     "geo_lat": 44.0165,
     "geo_long": 21.0059,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "fa7018f2-7460-4228-9514-3426bfae13ee",
@@ -2490,7 +2766,8 @@
     "countrycode": "DO",
     "geo_lat": 18.7357,
     "geo_long": -70.1627,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cfe6595d-308e-45c9-8917-5cd76b73a607",
@@ -2499,7 +2776,8 @@
     "countrycode": "UA",
     "geo_lat": 50.449811258815025,
     "geo_long": 30.52603713145126,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "eec9aee1-4bd0-4ad7-8c75-add44bc92ef7",
@@ -2508,7 +2786,8 @@
     "countrycode": "LK",
     "geo_lat": 5.946569968017562,
     "geo_long": 80.54875832770695,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7df509fe-a56e-4278-bf2b-1918c4b6b30b",
@@ -2517,7 +2796,8 @@
     "countrycode": "JM",
     "geo_lat": 18.1096,
     "geo_long": -77.2975,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "484be130-ca5d-4375-9c44-5866f34b6230",
@@ -2526,7 +2806,8 @@
     "countrycode": "MQ",
     "geo_lat": 14.6415,
     "geo_long": -61.0008,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "c1304c99-ffe1-40f0-b80d-dd6b9ce94537",
@@ -2535,7 +2816,8 @@
     "countrycode": "UY",
     "geo_lat": -34.903981123628526,
     "geo_long": -56.18828773498536,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "a9fa4a88-50f4-4d66-a3e2-25bda2b2607a",
@@ -2544,7 +2826,8 @@
     "countrycode": "KW",
     "geo_lat": 29.3117,
     "geo_long": 47.4818,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bc0c5bfb-7efa-4e61-bd4e-a48ad34aa5eb",
@@ -2553,7 +2836,8 @@
     "countrycode": "SK",
     "geo_lat": 48.669,
     "geo_long": 19.699,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ddc30c44-c123-4564-b25e-5f34c1101245",
@@ -2562,7 +2846,8 @@
     "countrycode": "TH",
     "geo_lat": 15.87,
     "geo_long": 100.9925,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9f2d0bd8-689a-425f-8456-7ed239d6990e",
@@ -2571,7 +2856,8 @@
     "countrycode": "SA",
     "geo_lat": 24.558020641377357,
     "geo_long": 46.71035449951887,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "5381ad60-c7ec-42a6-ad41-e458fcb08c11",
@@ -2580,7 +2866,8 @@
     "countrycode": "GH",
     "geo_lat": 0.4050354898245666,
     "geo_long": 9.438943917524226,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4d548e92-325f-4f5a-ab85-6dcf7b63ba79",
@@ -2589,7 +2876,8 @@
     "countrycode": "CH",
     "geo_lat": 47.144874076132865,
     "geo_long": 8.434310853481295,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9352713e-1a08-4f4a-b49c-9c6ed81c3439",
@@ -2598,7 +2886,8 @@
     "countrycode": "LU",
     "geo_lat": 49.8153,
     "geo_long": 6.1296,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8e486586-7c30-4071-a000-112bec4e3387",
@@ -2607,7 +2896,8 @@
     "countrycode": "RS",
     "geo_lat": 45.24121973044229,
     "geo_long": 19.838905334472656,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "65fca3a8-9996-4b35-a05b-3521edb502f3",
@@ -2616,7 +2906,8 @@
     "countrycode": "AU",
     "geo_lat": -19.260538578805495,
     "geo_long": 146.81396194873952,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "09a2a73b-232b-46e3-8efe-64f8749816b8",
@@ -2625,7 +2916,8 @@
     "countrycode": "LU",
     "geo_lat": 49.52210698423876,
     "geo_long": 5.900401175022125,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dbbee4e3-a0ee-4405-9d70-2a558233dcc4",
@@ -2634,7 +2926,8 @@
     "countrycode": "ET",
     "geo_lat": 9.367772770859636,
     "geo_long": 38.67187500000001,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0931e7a3-a729-4bed-9cc8-e5c15c5eea11",
@@ -2643,7 +2936,8 @@
     "countrycode": "AM",
     "geo_lat": 40.0691,
     "geo_long": 45.0382,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "4aab5013-b53f-4010-b6f5-54b80da1ff0d",
@@ -2652,7 +2946,8 @@
     "countrycode": "PY",
     "geo_lat": -23.4425,
     "geo_long": -58.4438,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "17d8fdef-c658-4d5a-bbbe-d19ec6e82982",
@@ -2661,7 +2956,8 @@
     "countrycode": "FI",
     "geo_lat": 61.49806881772859,
     "geo_long": 23.773958086967472,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e8c9361b-0dd0-4c08-902b-362168a549ec",
@@ -2670,7 +2966,8 @@
     "countrycode": "CG",
     "geo_lat": -0.228,
     "geo_long": 15.8277,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ebe474a2-6aea-4c92-9ea7-fac42daff4ad",
@@ -2679,7 +2976,8 @@
     "countrycode": "CZ",
     "geo_lat": 49.8175,
     "geo_long": 15.473,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e7adaae3-2916-4f67-8da2-8b870db180d4",
@@ -2688,7 +2986,8 @@
     "countrycode": "CY",
     "geo_lat": 35.1264,
     "geo_long": 33.4299,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "8b99281f-5cc6-4a2e-85db-012e4ca685ce",
@@ -2697,7 +2996,8 @@
     "countrycode": "MU",
     "geo_lat": -20.22338198031523,
     "geo_long": 57.62329101562501,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "da060c55-8724-41fa-b4bd-55c46b342561",
@@ -2706,7 +3006,8 @@
     "countrycode": "NG",
     "geo_lat": 9.082,
     "geo_long": 8.6753,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7af263a9-494e-482b-aaa9-97daaafc3245",
@@ -2715,7 +3016,8 @@
     "countrycode": "PK",
     "geo_lat": 30.3753,
     "geo_long": 69.3451,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "797cb64e-ed39-41db-ae74-c28ce3bb81a0",
@@ -2724,7 +3026,8 @@
     "countrycode": "UY",
     "geo_lat": -32.5228,
     "geo_long": -55.7658,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "ee8e545f-1f1f-4128-b861-b67b071fc85b",
@@ -2733,7 +3036,8 @@
     "countrycode": "TZ",
     "geo_lat": -6.369,
     "geo_long": 34.8888,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d17a57f-3940-41d5-95e6-fefc800aa5bb",
@@ -2742,7 +3046,8 @@
     "countrycode": "AE",
     "geo_lat": 25.79676391611557,
     "geo_long": 55.96555709838868,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "721b72d8-4f71-469d-a965-b715a1332c50",
@@ -2751,7 +3056,8 @@
     "countrycode": "PH",
     "geo_lat": 14.662495255417468,
     "geo_long": 121.05999264986256,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "e6503a5b-8ec7-480f-b1e4-86edeb2d9e28",
@@ -2760,7 +3066,8 @@
     "countrycode": "CN",
     "geo_lat": 35.8617,
     "geo_long": 104.1954,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "b3fb8f62-8364-4b02-9a37-ab38348bcbef",
@@ -2769,7 +3076,8 @@
     "countrycode": "LB",
     "geo_lat": 33.8547,
     "geo_long": 35.8623,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dc813b4f-756a-4ff0-87ad-b08c58e94ffc",
@@ -2778,7 +3086,8 @@
     "countrycode": "MW",
     "geo_lat": -13.2543,
     "geo_long": 34.3015,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ce8d5af4-8bbc-4571-994c-86edb1905cc8",
@@ -2787,7 +3096,8 @@
     "countrycode": "RS",
     "geo_lat": 44.0165,
     "geo_long": 21.0059,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "a8c23db0-cde0-4e39-9f6e-f79ae07e4f1c",
@@ -2796,7 +3106,8 @@
     "countrycode": "MN",
     "geo_lat": 46.8625,
     "geo_long": 103.8467,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "80cf7a66-748f-4538-8de4-893e57827d8c",
@@ -2805,7 +3116,8 @@
     "countrycode": "NZ",
     "geo_lat": -37.80028223408415,
     "geo_long": 174.87002849578855,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9c69a400-cc27-4d7f-9c37-389e446b10f0",
@@ -2814,7 +3126,8 @@
     "countrycode": "NZ",
     "geo_lat": -36.86317362230059,
     "geo_long": 174.7324848175049,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cf4db42d-2d5c-4e0d-99eb-222fa0634a4f",
@@ -2823,7 +3136,8 @@
     "countrycode": "YE",
     "geo_lat": 15.5527,
     "geo_long": 48.5164,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "73e9c84f-87cd-4c11-bb8d-492caa909c11",
@@ -2832,7 +3146,8 @@
     "countrycode": "CY",
     "geo_lat": 35.0063709756592,
     "geo_long": 34.04813289642335,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f852a2af-53b8-4ab0-a632-be3c2d9a6c8d",
@@ -2841,7 +3156,8 @@
     "countrycode": "BJ",
     "geo_lat": 9.3077,
     "geo_long": 2.3158,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "050dc5e9-70ee-4060-9f04-8cffe99ee001",
@@ -2850,7 +3166,8 @@
     "countrycode": "VU",
     "geo_lat": -15.3767,
     "geo_long": 166.9592,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "a8286e03-d0c5-4be1-b363-7d051cbc6f52",
@@ -2859,7 +3176,8 @@
     "countrycode": "IL",
     "geo_lat": 31.0461,
     "geo_long": 34.8516,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cebdc9cd-f8a5-42cf-a6b5-1a0d7d794a8a",
@@ -2868,7 +3186,8 @@
     "countrycode": "PH",
     "geo_lat": 55.24536239496808,
     "geo_long": -2.667808635513556,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "9bf0e56f-7e9d-44c6-983e-288262e84d5b",
@@ -2877,7 +3196,8 @@
     "countrycode": "PY",
     "geo_lat": -23.4425,
     "geo_long": -58.4438,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3cff0326-297e-4557-95a7-07fca14e5162",
@@ -2886,7 +3206,8 @@
     "countrycode": "HT",
     "geo_lat": 18.9712,
     "geo_long": -72.2852,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "856543c4-4418-41ef-869a-e8f43e8082fd",
@@ -2895,7 +3216,8 @@
     "countrycode": "BA",
     "geo_lat": 44.5249,
     "geo_long": 18.7,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "bf97435c-1b44-45dc-9806-d072f80936c4",
@@ -2904,7 +3226,8 @@
     "countrycode": "NA",
     "geo_lat": -22.577844758525924,
     "geo_long": 17.075157155049965,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "75d9da0e-6024-4c11-83a4-04104db9189f",
@@ -2913,7 +3236,8 @@
     "countrycode": "AE",
     "geo_lat": 25.65671219973472,
     "geo_long": 55.87515500609619,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "41c97014-b24a-42f2-9b5a-5e697c235a0e",
@@ -2922,7 +3246,8 @@
     "countrycode": "CG",
     "geo_lat": -0.228,
     "geo_long": 15.8277,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "a5a06790-3481-4e6a-85f5-1a86797eb5ca",
@@ -2931,7 +3256,8 @@
     "countrycode": "MT",
     "geo_lat": 35.9548462570664,
     "geo_long": 14.366252124309542,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "b7b12be9-bf46-46d8-bcfc-234872f1c79c",
@@ -2940,7 +3266,8 @@
     "countrycode": "BM",
     "geo_lat": 32.3078,
     "geo_long": -64.7505,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "e2595cb9-5c46-4e3e-81a5-a3cf2ba0ec6c",
@@ -2949,7 +3276,8 @@
     "countrycode": "IR",
     "geo_lat": 35.677805596699734,
     "geo_long": 51.39232635498048,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d25614ef-d56a-485d-8e50-d9b0fdd934d8",
@@ -2958,7 +3286,8 @@
     "countrycode": "MZ",
     "geo_lat": -25.947507710131532,
     "geo_long": 32.498066647646276,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "04602093-2633-4f1a-9e22-c0007e9436af",
@@ -2967,7 +3296,8 @@
     "countrycode": "CZ",
     "geo_lat": 50.07854160442121,
     "geo_long": 14.43458676338196,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "6b568749-1fc9-4bb9-a5f7-891f07a859de",
@@ -2976,7 +3306,8 @@
     "countrycode": "PH",
     "geo_lat": 12.8797,
     "geo_long": 121.774,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "d3b0f0b2-0574-4b7c-993c-355058e32be1",
@@ -2985,7 +3316,8 @@
     "countrycode": "BB",
     "geo_lat": 13.1939,
     "geo_long": -59.5432,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b8c4053b-f0fe-480a-8c6d-1a10c48cfa02",
@@ -2994,7 +3326,8 @@
     "countrycode": "MN",
     "geo_lat": 46.8625,
     "geo_long": 103.8467,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "5e5546ea-e811-4351-bb90-1cef3ed5be71",
@@ -3003,7 +3336,8 @@
     "countrycode": "VA",
     "geo_lat": 41.90341413845876,
     "geo_long": 12.452917098999023,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "90500d15-a351-4bd0-9db1-92bb81d81bc3",
@@ -3012,7 +3346,8 @@
     "countrycode": "BG",
     "geo_lat": 42.7339,
     "geo_long": 25.4858,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "27e6afcb-99be-413c-88fe-fdb6b8bee19e",
@@ -3021,7 +3356,8 @@
     "countrycode": "TJ",
     "geo_lat": 38.861,
     "geo_long": 71.2761,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "da6370af-4112-422a-b267-73e869ee6445",
@@ -3030,7 +3366,8 @@
     "countrycode": "PY",
     "geo_lat": -23.4425,
     "geo_long": -58.4438,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4bfb61d1-7061-419b-9e6a-4f495078b27e",
@@ -3039,7 +3376,8 @@
     "countrycode": "HT",
     "geo_lat": 18.9712,
     "geo_long": -72.2852,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "cb8ffd72-997e-4967-8b05-c0f7756db2fd",
@@ -3048,7 +3386,8 @@
     "countrycode": "VN",
     "geo_lat": 14.0583,
     "geo_long": 108.2772,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "99e72877-1318-4375-8c4a-ddbdafe0e53c",
@@ -3057,7 +3396,8 @@
     "countrycode": "MD",
     "geo_lat": 47.4116,
     "geo_long": 28.3699,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ae39ceee-3130-4129-b4f8-2d571387c882",
@@ -3066,7 +3406,8 @@
     "countrycode": "HR",
     "geo_lat": 45.1,
     "geo_long": 15.2,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bfe4ba5c-8049-4095-9242-c55715f454a3",
@@ -3075,7 +3416,8 @@
     "countrycode": "FI",
     "geo_lat": 62.248617230243376,
     "geo_long": 25.774706304073337,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "7fd6f545-eb50-4cbf-8485-2d6f965786e5",
@@ -3084,7 +3426,8 @@
     "countrycode": "EE",
     "geo_lat": 59.4276609548228,
     "geo_long": 24.776916503906257,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3637f651-b76a-49f3-87f0-086043ee2f60",
@@ -3093,7 +3436,8 @@
     "countrycode": "IS",
     "geo_lat": 64.9631,
     "geo_long": -19.0208,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "4b59466c-4b49-4aae-b9c7-64f856338b5c",
@@ -3102,7 +3446,8 @@
     "countrycode": "SI",
     "geo_lat": 45.88373420818209,
     "geo_long": 14.438685178756716,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "dacbc0bf-151e-4312-b87d-a8991bbe2a78",
@@ -3111,7 +3456,8 @@
     "countrycode": "BG",
     "geo_lat": 42.7339,
     "geo_long": 25.4858,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "b0e6dd00-5909-4b82-aa43-9355f2ab05e0",
@@ -3120,7 +3466,8 @@
     "countrycode": "AO",
     "geo_lat": -8.82981718021374,
     "geo_long": 13.227281570434572,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "bd9b6e95-1e09-4f34-8e26-d6bbb6013a98",
@@ -3129,7 +3476,8 @@
     "countrycode": "LU",
     "geo_lat": 49.8153,
     "geo_long": 6.1296,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "4f59a48c-449e-4425-90c2-86507e89a727",
@@ -3138,7 +3486,8 @@
     "countrycode": "GT",
     "geo_lat": 15.7835,
     "geo_long": -90.2308,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "ff8c13e5-22b3-49e8-9e28-c561361b6176",
@@ -3147,7 +3496,8 @@
     "countrycode": "SI",
     "geo_lat": 46.1512,
     "geo_long": 14.9955,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "3ce7f445-c310-41be-ae07-ae8f702b3dd9",
@@ -3156,7 +3506,8 @@
     "countrycode": "MD",
     "geo_lat": 47.4116,
     "geo_long": 28.3699,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "61a1c5f3-a9d9-404d-8a7a-cb24b3dc3af9",
@@ -3165,7 +3516,8 @@
     "countrycode": "DO",
     "geo_lat": 18.7357,
     "geo_long": -70.1627,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "f126f3fe-d0dd-4bfb-8c81-940f1e0422dc",
@@ -3174,7 +3526,8 @@
     "countrycode": "DO",
     "geo_lat": 18.7357,
     "geo_long": -70.1627,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "5306033e-8ae2-4e29-82a5-70045a0994ed",
@@ -3183,7 +3536,8 @@
     "countrycode": "MD",
     "geo_lat": 47.01284752246169,
     "geo_long": 28.843928306568447,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "665345e6-55b0-40aa-b70d-0959fe47c099",
@@ -3192,7 +3546,8 @@
     "countrycode": "NI",
     "geo_lat": 12.8654,
     "geo_long": -85.2072,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "265c620b-e758-4d2b-9678-841fed353075",
@@ -3201,7 +3556,8 @@
     "countrycode": "CN",
     "geo_lat": 35.8617,
     "geo_long": 104.1954,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "d73f1d38-4803-4cba-9143-6e96495defed",
@@ -3210,7 +3566,8 @@
     "countrycode": "GP",
     "geo_lat": 16.265,
     "geo_long": -61.551,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "eb4a11a5-88ca-4207-a63a-0e6097c7127c",
@@ -3219,7 +3576,8 @@
     "countrycode": "HR",
     "geo_lat": 45.1,
     "geo_long": 15.2,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "b6437b94-cbd3-4817-a420-96ebb484e8c0",
@@ -3228,7 +3586,8 @@
     "countrycode": "SI",
     "geo_lat": 46.13102429975627,
     "geo_long": 13.987851440906525,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "efcec878-55b0-438d-9964-0315f8d1f342",
@@ -3237,7 +3596,8 @@
     "countrycode": "ET",
     "geo_lat": 9.145,
     "geo_long": 40.4897,
-    "hls": 0
+    "hls": 0,
+    "analysable": true
   },
   {
     "stationuuid": "0d0f2e8e-1019-4fd1-9b94-65f3f625a222",
@@ -3246,7 +3606,8 @@
     "countrycode": "HN",
     "geo_lat": 15.2,
     "geo_long": -86.2419,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   },
   {
     "stationuuid": "c3ccfb01-d0e4-41e0-af53-2ce1f02a568c",
@@ -3255,6 +3616,7 @@
     "countrycode": "NI",
     "geo_lat": 73.56182757395119,
     "geo_long": -53.14890033792993,
-    "hls": 0
+    "hls": 0,
+    "analysable": false
   }
 ]

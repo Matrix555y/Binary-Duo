@@ -85,12 +85,12 @@ function labelLayer(
 }
 export function addLayers(m: LibreMap) {
   m.addSource('land', { type: 'geojson', data: land });
-  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#343052' } });
+  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#241751' } });
   m.addLayer({
     id: 'borders',
     type: 'line',
     source: 'land',
-    paint: { 'line-color': '#8172a7', 'line-opacity': 0.55, 'line-width': 0.6 },
+    paint: { 'line-color': '#a58bfb', 'line-opacity': 0.55, 'line-width': 0.6 },
   });
   m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
   m.addLayer({
@@ -114,7 +114,7 @@ export function addLayers(m: LibreMap) {
           '#917ac7',
         ],
       ],
-      'fill-opacity': 0.94,
+      'fill-opacity': 0.55,
     },
   });
   m.addLayer({
@@ -162,9 +162,9 @@ export function addLayers(m: LibreMap) {
     source: 'radio',
     filter: ['has', 'point_count'],
     paint: {
-      'circle-color': '#282438',
-      'circle-radius': ['step', ['get', 'point_count'], 6, 15, 8, 50, 10],
-      'circle-opacity': 0.88,
+      'circle-color': '#b3cd23',
+      'circle-radius': ['step', ['get', 'point_count'], 4, 15, 6, 50, 8],
+      'circle-opacity': 0.57,
       'circle-stroke-width': 1,
       'circle-stroke-color': '#d7e47e',
     },
@@ -218,6 +218,21 @@ export function addLayers(m: LibreMap) {
       'circle-stroke-width': 1.2,
     },
   });
+  m.addSource('lights', { type: 'geojson', data: collection([]) });
+  m.addLayer(
+    {
+      id: 'night-lights',
+      type: 'circle',
+      source: 'lights',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 0.55, 3, 1.1, 6, 2.1],
+        'circle-color': '#ffd593',
+        'circle-blur': 0.56,
+        'circle-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.86, 4, 0.63, 7, 0],
+      },
+    },
+    'selection'
+  );
   m.addSource('names', { type: 'geojson', data: countryLabels() });
   for (const [id, min, large] of [
     ['major', 0, true],

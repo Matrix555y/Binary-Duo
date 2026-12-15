@@ -1,3 +1,4 @@
+import { checkSpace } from './check-space.mjs';
 import { checkShow } from './check-show.mjs';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -16,6 +17,8 @@ try {
     args: ['--enable-unsafe-swiftshader'],
   });
   for (const width of [1440, 375]) {
+    await checkSpace(browser, url, width);
+    if (process.env.SPACE_ONLY) continue;
     const mobile = width === 375;
     const context = await browser.newContext({
       viewport: { width, height: mobile ? 812 : 900 },
@@ -71,7 +74,7 @@ try {
       await page.goto(url);
       const opening = page.locator('.opening');
       await opening.waitFor();
-      assert.equal(await opening.innerText(), '');
+      assert.match(await opening.innerText(), /Двойной клик/);
       const tap = () => (mobile ? page.touchscreen.tap(155, 350) : page.mouse.click(655, 350));
       await tap();
       assert.ok(await opening.isVisible());
@@ -83,6 +86,8 @@ try {
       assert.ok(await cinema.isVisible());
       await tap();
       await cinema.waitFor({ state: 'detached' });
+      await page.locator('.tune .night-planet').waitFor();
+      await page.getByRole('button', { name: 'Карта', exact: true }).click();
       await page.getByRole('button', { name: 'Приблизить' }).click();
       await page.reload();
       await page.getByRole('button', { name: 'Хип-хоп', exact: true }).click();
@@ -267,7 +272,7 @@ try {
         await page.getByRole('button', { name: 'Слушать', exact: true }).click();
       await page.getByText('В эфире', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Стоп', exact: true }).click();
-      await page.goto(url);
+      await page.goto(url + '#map');
       await page.getByText('Добавить группу', { exact: true }).click();
       const form = page.locator('.add-band form');
       await form.locator('[name=name]').fill('TEST BAND 1');
@@ -278,7 +283,8 @@ try {
       const draft = new URL(await form.locator('a').getAttribute('href'));
       assert.equal(draft.pathname, '/Matrix555y/Binary-Duo/issues/new');
       assert.match(draft.searchParams.get('body'), /"false"/);
-      await page.goto(url);
+      // In-page navigation keeps radio state. Reset the mock playback counter for the chat.
+      await page.reload();
       await page.getByRole('button', { name: 'Навигатор', exact: true }).click();
       const chatInput = page.getByLabel('Запрос навигатору');
       const reply = page.locator('.chat-turn[aria-live] p:not(.loading)');

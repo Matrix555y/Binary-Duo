@@ -1,5 +1,44 @@
 import type { SVGProps } from 'react';
 const paths = {
+  radio: (
+    <>
+      <circle cx="12" cy="8" r="1.6" fill="currentColor" />
+      <path d="M8.5 4.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M6 2a8.6 8.6 0 0 0 0 12M18 2a8.6 8.6 0 0 1 0 12M6 22l6-14 6 14m-10-4h8" />
+    </>
+  ),
+  music: (
+    <>
+      <path d="M9 17V6l12-3v12M9 9l12-3" />
+      <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+      <ellipse cx="18" cy="16" rx="3" ry="2.5" />
+    </>
+  ),
+  ticket: (
+    <path d="m2 14 12-12 3 3a2.83 2.83 0 0 0 4 4l1 1-12 12-3-3a2.83 2.83 0 0 0-4-4zm8-6 2 2m2 2 2 2" />
+  ),
+  wave: <path strokeWidth="2.7" d="M3 11v2m4.5-6v10M12 2v20m4.5-16v12M21 10v4" />,
+  star: <path d="m12 2 3.2 6.4 7.1 1-5.15 5 1.22 7.1L12 18.1l-6.37 3.4 1.22-7.1-5.15-5 7.1-1z" />,
+  user: (
+    <>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4 21a8 7 0 0 1 16 0z" />
+    </>
+  ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m17 7-3 7-7 3 3-7z" />
+    </>
+  ),
+  shuffle: (
+    <path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 2-3 5-3h2m-3-3 3 3-3 3" />
+  ),
+  pin: (
+    <>
+      <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.4" />
+    </>
+  ),
   heart: <path d="M12 20.5 3.8 12A5.5 5.5 0 0 1 12 4.8 5.5 5.5 0 0 1 20.2 12Z" />,
   search: (
     <>

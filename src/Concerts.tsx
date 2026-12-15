@@ -114,6 +114,17 @@ export function ConcertPopup({ listing, close }: { listing: ConcertCity; close()
                 <h3>{event.title}</h3>
                 <p>{event.venue}</p>
                 <a
+                  className="venue-map"
+                  href={
+                    'https://yandex.ru/maps/?text=' +
+                    encodeURIComponent(listing.city.name + ', ' + event.venue)
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Найти площадку на карте ↗
+                </a>
+                <a
                   href={event.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"

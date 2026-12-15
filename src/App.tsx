@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
+import { watchIdle } from './visualizer/idle';
 import Opening from './show/Opening';
 import Presentation from './show/Presentation';
 import { soundtrack, type Score } from './show/player';
@@ -18,7 +19,7 @@ import Icon from './Icon';
 import ControlsDialog, { type DialogMode } from './ControlsDialog';
 import { useStudioPreferences } from './useStudioPreferences';
 import MapHero from './MapHero';
-import logo from './assets/favicon.svg?inline';
+import RadioHome, { Sections, TuneLogo, currentPage, type Page } from './RadioHome';
 import TourPanel from './TourPanel';
 import { readTourLink } from './lib/tourLink';
 import { ConcertPanel, ConcertPopup } from './Concerts';
@@ -26,6 +27,7 @@ import { upcomingConcerts, type ConcertPeriod } from './lib/concerts';
 
 type Mode = 'catalog' | 'tour' | 'concerts';
 
+const Space = lazy(() => import('./visualizer/Overlay'));
 const Globe = lazy(() =>
   import('./Globe').catch(() => ({
     default: () => (
@@ -41,6 +43,8 @@ const Globe = lazy(() =>
   }))
 );
 export default function App() {
+  const [page, setPage] = useState(currentPage);
+  const home = ['radio', 'favorites', 'profile'].includes(page);
   const [linked] = useState(() => readTourLink(location.hash));
   const [initial] = useState(() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -53,7 +57,9 @@ export default function App() {
   const [genre, setGenre] = useState(initial.band?.genre || linked.genre);
   const [cityId, setCity] = useState(initial.city);
   const [region, setRegion] = useState('');
-  const [mode, setMode] = useState<Mode>(linked.ids.length ? 'tour' : 'catalog');
+  const [mode, setMode] = useState<Mode>(
+    linked.ids.length ? 'tour' : page === 'concerts' ? 'concerts' : 'catalog'
+  );
   const tourMode = mode === 'tour';
   const concertMode = mode === 'concerts';
   const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
@@ -95,7 +101,7 @@ export default function App() {
     if (panel.current) panel.current.scrollTop = 0;
   }, [cityId, region, mode]);
   useEffect(() => {
-    if (!concertMode) return;
+    if (!concertMode && page !== 'radio') return;
     const update = () => setConcertNow(Date.now());
     const timer = window.setInterval(update, 60_000);
     document.addEventListener('visibilitychange', update);
@@ -103,10 +109,13 @@ export default function App() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [concertMode]);
+  }, [concertMode, page]);
   const concertListing = useMemo(
-    () => (concertMode ? upcomingConcerts(concertNow, concertPeriod) : []),
-    [concertMode, concertNow, concertPeriod]
+    () =>
+      concertMode || page === 'radio'
+        ? upcomingConcerts(concertNow, page === 'radio' ? 14 : concertPeriod)
+        : [],
+    [concertMode, concertNow, concertPeriod, page]
   );
   const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
 
@@ -114,7 +123,7 @@ export default function App() {
     studio.tone();
     setConcertCity(id);
   }
-  const radio = useRadio(!!score),
+  const radio = useRadio(!!score, studio.audioContext),
     search = useSearch(initial.band);
   const route = useMemo(
     () => (tourMode && autoDays ? orderedTour(cityIds) : planTour(tourMode ? cityIds : [])),
@@ -123,8 +132,63 @@ export default function App() {
   const catalog = tourMode ? bands : search.results;
 
   const [navigatorOpen, setNavigatorOpen] = useState(false);
+  const [space, setSpace] = useState<false | 'manual' | 'idle'>(false);
+  const [disabled, disable] = useState(() => {
+    try {
+      return localStorage.getItem('orbit-space') === 'off';
+    } catch {
+      return false;
+    }
+  });
+  function toggleSpace() {
+    try {
+      localStorage.setItem('orbit-space', disabled ? 'on' : 'off');
+    } catch {
+      /* optional */
+    }
+    disable(!disabled);
+  }
+  function navigate(next: Page) {
+    if (next !== currentPage()) history.pushState({ page: next }, '', '#' + next);
+    setPage(next);
+  }
+  function visit(next: Page) {
+    navigate(next);
+    setConcertCity('');
+    setExpanded(next === 'music' || next === 'concerts');
+    setMode(next === 'concerts' ? 'concerts' : 'catalog');
+    setCity('');
+    setRegion('');
+    setConcertNow(Date.now());
+    dismissIntro();
+  }
+  useEffect(() => {
+    function back() {
+      if (!location.hash || /^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash))
+        visit(currentPage());
+    }
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
+  const blocked = !!(
+    page === 'profile' ||
+    page === 'favorites' ||
+    score ||
+    opening ||
+    concertPopup ||
+    navigatorOpen ||
+    dialog
+  );
+  useEffect(() => {
+    if (space || blocked || disabled) return;
+    return watchIdle(
+      () => setSpace('idle'),
+      () => matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }, [space, blocked, disabled]);
   function saveMap() {
     return () => {
+      navigate(page);
       setMode(mode);
       setCity(cityId);
       setRegion(region);
@@ -147,6 +211,14 @@ export default function App() {
       return;
     }
 
+    if (action.type !== 'play_radio_near' || !home)
+      navigate(
+        action.type === 'show_concerts'
+          ? 'concerts'
+          : action.type === 'show_bands' || action.type === 'open_band'
+            ? 'music'
+            : 'map'
+      );
     setConcertCity('');
     if (action.type === 'show_bands' || action.type === 'open_band') {
       const ids = action.type === 'show_bands' ? action.bandIds : [action.bandId];
@@ -200,19 +272,33 @@ export default function App() {
       }
     }
   }
+  useEffect(() => {
+    if (
+      !home &&
+      radio.playing &&
+      radio.station &&
+      !concertMode &&
+      !tourMode &&
+      !cityId &&
+      !region
+    ) {
+      setRevealStation(radio.station);
+    }
+  }, [radio.station, radio.playing, home]);
   function openStations(ids?: string[]) {
     setStationGroup(ids ? new Set(ids) : undefined);
     setDialog('stations');
   }
   function playFromList(station: Station) {
     radio.play(station);
-    if (mode === 'catalog') setRevealStation({ ...station });
+    if (mode === 'catalog' && !home) setRevealStation({ ...station });
   }
   function toggleTourCity(id: string) {
     setAutoDays(undefined);
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
   function selectCity(id: string) {
+    if (home) navigate('map');
     if (initial.band && search.query === initial.band.name) {
       search.restore('', bands);
       setGenre('');
@@ -242,6 +328,7 @@ export default function App() {
     setGenre(id);
   }
   function changeMode(next: Mode) {
+    navigate(next === 'concerts' ? 'concerts' : next === 'catalog' ? 'music' : 'map');
     if (next === mode) return;
 
     setCity('');
@@ -270,7 +357,22 @@ export default function App() {
   }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (concertPopup || score || opening) return;
+      if (concertPopup || score || opening || space) return;
+      if (
+        !blocked &&
+        event.code === 'KeyV' &&
+        !event.repeat &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !document.querySelector(
+          'dialog[open],input:focus,textarea:focus,select:focus,[contenteditable]:focus'
+        )
+      ) {
+        event.preventDefault();
+        setSpace('manual');
+        return;
+      }
       if (
         event.code === 'KeyP' &&
         !event.repeat &&
@@ -307,6 +409,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [secret]);
   const commands = [
+    { label: 'Космос', hint: 'V', action: () => setSpace('manual') },
     { label: 'Спросить навигатора…', action: () => setNavigatorOpen(true) },
     ...cities.map((city) => ({
       label: city.name,
@@ -338,6 +441,16 @@ export default function App() {
   ];
   return (
     <>
+      {space && (
+        <Suspense fallback={null}>
+          <Space
+            radio={radio}
+            context={studio.audioContext}
+            accent={genre ? GENRES[genre as keyof typeof GENRES][1] : '#b89aff'}
+            close={() => setSpace(false)}
+          />
+        </Suspense>
+      )}
       {opening && (
         <Opening
           ready={!!globe}
@@ -369,8 +482,26 @@ export default function App() {
       {!opening && (
         <div key={score ? 'flight' : 'atlas'} className="orbit-curtain" aria-hidden="true" />
       )}
+      {home && !opening && !score && (
+        <RadioHome
+          page={page}
+          go={visit}
+          radio={radio}
+          studio={studio}
+          listing={concertListing}
+          openCity={openConcertCity}
+          openStations={() => openStations()}
+          openSpace={() => setSpace('manual')}
+          openHelp={() => setDialog('help')}
+          openNavigator={() => setNavigatorOpen(true)}
+          show={() => present()}
+          paused={!!space || !!dialog || !!concertPopup}
+          toggleSpace={toggleSpace}
+          disabled={disabled}
+        />
+      )}
       <MapHero
-        showIntro={!introDismissed && !cityId && !region && mode === 'catalog'}
+        showIntro={!home && !introDismissed && !cityId && !region && mode === 'catalog'}
         present={globe ? present : undefined}
         onSkip={dismissIntro}
         secret={secret}
@@ -393,6 +524,8 @@ export default function App() {
             route={route}
             onReady={setGlobe}
             showing={!!score}
+            paused={!!space || (home && !score)}
+            rhythm={radio.rhythm}
             onRegion={selectRegion}
             onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
             planning={tourMode}
@@ -418,7 +551,7 @@ export default function App() {
           />
         )}
       </MapHero>
-      <header>
+      <header data-page={page}>
         <div className="masthead">
           <a
             className="brand"
@@ -431,12 +564,29 @@ export default function App() {
             }}
             aria-label="Звукорбита — обзор"
           >
-            <img src={logo} width="36" height="36" alt="" />
+            <TuneLogo />
             <strong>
               Звукорбита<span>.</span>
             </strong>
           </a>
+          <Sections page={page} go={visit} />
           <div className="toolbar">
+            <button
+              className="action back-home"
+              aria-label="На главную"
+              onClick={() => visit('radio')}
+            >
+              <Icon name="home" />
+            </button>
+            <button
+              className="action space-launch"
+              aria-label="Космос"
+              title="Космос (V)"
+              onClick={() => setSpace('manual')}
+            >
+              <b aria-hidden="true">✦</b>
+              <span>Космос</span>
+            </button>
             {globe && (
               <button
                 className="action icon-button"
@@ -515,6 +665,17 @@ export default function App() {
       <aside
         aria-label="Каталог, афиша и план тура"
         ref={panel}
+        onTouchStart={(e) => {
+          if (e.currentTarget.scrollTop <= 0)
+            e.currentTarget.dataset.start = String(e.touches[0].clientY);
+        }}
+        onTouchEnd={(e) => {
+          const start = Number(e.currentTarget.dataset.start);
+          delete e.currentTarget.dataset.start;
+          const dy = e.changedTouches[0].clientY - start;
+          if (dy < -55) setExpanded(true);
+          if (dy > 55 && e.currentTarget.scrollTop <= 0) setExpanded(false);
+        }}
         className={expanded ? 'expanded' : ''}
       >
         <button
@@ -612,6 +773,8 @@ export default function App() {
       {concertPopup && <ConcertPopup listing={concertPopup} close={() => setConcertCity('')} />}
       {dialog && (
         <ControlsDialog
+          disabledSpace={disabled}
+          toggleSpace={toggleSpace}
           key={dialog}
           mode={dialog}
           stationCatalog={

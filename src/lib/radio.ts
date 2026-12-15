@@ -6,6 +6,7 @@ export interface Station {
   geo_lat: number;
   geo_long: number;
   hls: number;
+  analysable?: boolean;
   clickcount?: number;
   tags?: string;
 }
@@ -62,6 +63,7 @@ export function normalizeStations(value: unknown): Station[] {
       geo_lat: row.geo_lat,
       geo_long: row.geo_long,
       hls: 0,
+      ...(typeof row.analysable === 'boolean' && { analysable: row.analysable }),
       ...(Number.isFinite(row.clickcount) && { clickcount: row.clickcount }),
       ...(typeof row.tags === 'string' && { tags: row.tags }),
     });
