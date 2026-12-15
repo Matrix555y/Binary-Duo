@@ -237,6 +237,7 @@ try {
       assert.equal(bytes.readUInt32BE(20), 1350);
       await page.goto(url + '#city=yakutsk&genre=jazz');
       await page.getByText('Здесь пока нет групп выбранного жанра.').waitFor();
+      await page.getByText('Ближайшие регионы с группами').waitFor();
       await page.goto(url + '#band=neriberry');
       await page.getByRole('heading', { name: 'Neriberry' }).waitFor();
       assert.equal(await page.locator('.band-card').count(), 1);

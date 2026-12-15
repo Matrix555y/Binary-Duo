@@ -5,6 +5,7 @@ import BandCard from './BandCard';
 import { bands, byCity, cities, type Band } from './lib/data';
 
 interface Props {
+  regionPoint?: { lat: number; lon: number };
   playNearby(id: string): void;
   canPlay: boolean;
   genre: string;
@@ -19,6 +20,7 @@ interface Props {
   clear(): void;
 }
 export default function Catalog({
+  regionPoint,
   playNearby,
   canPlay,
   genre,
@@ -36,6 +38,23 @@ export default function Catalog({
   const ranking = byCity(catalog, genre);
   const groups = ranking.filter((x) => (city ? x.city.id === cityId : x.city.region === region));
   const count = ranking.reduce((sum, x) => sum + x.bands.length, 0);
+  const origin = city || cities.find((c) => c.region === region) || regionPoint;
+  const nearby: string[] = [];
+  if (!groups.length && origin) {
+    const rad = Math.PI / 180;
+    const distance = (c: (typeof cities)[number]) =>
+      Math.sin(((c.lat - origin.lat) * rad) / 2) ** 2 +
+      Math.cos(c.lat * rad) *
+        Math.cos(origin.lat * rad) *
+        Math.sin(((c.lon - origin.lon) * rad) / 2) ** 2;
+    for (const { city: other } of [...ranking].sort(
+      (a, b) => distance(a.city) - distance(b.city)
+    )) {
+      if (other.region !== (city?.region || region) && !nearby.includes(other.region))
+        nearby.push(other.region);
+      if (nearby.length === 3) break;
+    }
+  }
   const reset =
     genre || query ? (
       <div className="filter-recovery">
@@ -78,6 +97,16 @@ export default function Catalog({
                 ? 'Здесь пока нет групп выбранного жанра.'
                 : 'В этой части карты пока нет записей по вашему выбору.'}
               {reset}
+              {nearby.length > 0 && (
+                <div className="suggestions">
+                  <p>Ближайшие регионы с группами</p>
+                  {nearby.map((name) => (
+                    <button key={name} onClick={() => selectRegion(name)}>
+                      {name} ↗
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
           {groups.map((x) => (

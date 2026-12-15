@@ -22,7 +22,7 @@ interface Props {
   stations: Station[];
   focus: string;
   region: string;
-  onRegion(name: string): void;
+  onRegion(name: string, point: { lat: number; lon: number }): void;
   onCity(id: string): void;
   onStation(s: Station): void;
   onStationGroup(ids: string[]): void;
@@ -122,7 +122,8 @@ export default function Globe(p: Props) {
         hideTip();
         if (hit.layer.id === 'concerts') callbacks.current.onConcertCity(hit.properties.id);
         else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
-        else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
+        else if (hit.layer.id === 'regions')
+          callbacks.current.onRegion(hit.properties.name, { lat: e.lngLat.lat, lon: e.lngLat.lng });
         else if (hit.layer.id === 'radio-clusters') {
           const source = m.getSource('radio') as GeoJSONSource;
           try {

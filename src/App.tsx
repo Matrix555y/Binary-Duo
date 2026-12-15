@@ -205,7 +205,9 @@ export default function App() {
     setRegion('');
     setMode('catalog');
   }
-  function selectRegion(name: string) {
+  const [regionPoint, setRegionPoint] = useState<{ lat: number; lon: number }>();
+  function selectRegion(name: string, point?: { lat: number; lon: number }) {
+    setRegionPoint(point);
     studio.tone();
     search.cancelRefinement();
     setGuide([]);
@@ -501,6 +503,7 @@ export default function App() {
               />
             )}
             <Catalog
+              regionPoint={regionPoint}
               canPlay={radio.stations.length > 0}
               playNearby={(id) => {
                 const station = nearestStation(id, radio.stations);
