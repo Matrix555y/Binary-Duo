@@ -494,7 +494,7 @@ export default function App() {
           openSpace={() => setSpace('manual')}
           openHelp={() => setDialog('help')}
           openNavigator={() => setNavigatorOpen(true)}
-          show={() => present()}
+          show={globe ? () => present() : undefined}
           paused={!!space || !!dialog || !!concertPopup}
           toggleSpace={toggleSpace}
           disabled={disabled}

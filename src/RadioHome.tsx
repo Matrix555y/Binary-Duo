@@ -29,7 +29,7 @@ type Props = {
   openSpace: () => void;
   openHelp: () => void;
   openNavigator: () => void;
-  show: () => void;
+  show?: () => void;
   paused: boolean;
   toggleSpace: () => void;
   disabled: boolean;
@@ -367,9 +367,9 @@ export default function RadioHome(p: Props) {
                     <option value="still">Смена кадров</option>
                   </select>
                 </label>
-                <button onClick={p.show}>
+                <button onClick={p.show} disabled={!p.show}>
                   <Icon name="play" />
-                  Презентация
+                  {p.show ? 'Презентация' : 'Презентация · ожидание карты'}
                 </button>
                 <button onClick={studio.toggleTheme}>
                   <Icon name={studio.light ? 'moon' : 'sun'} />
