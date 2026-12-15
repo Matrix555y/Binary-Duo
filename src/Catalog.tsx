@@ -1,4 +1,5 @@
 import CatalogLink from './CatalogLink';
+import AddBand from './AddBand';
 import Icon from './Icon';
 import BandCard from './BandCard';
 import { bands, byCity, cities, type Band } from './lib/data';
@@ -112,6 +113,7 @@ export default function Catalog({
               {reset}
             </div>
           )}
+          <AddBand />
           {ranking.map((x) => (
             <div className="city-result" key={x.city.id}>
               <button className="row" onClick={() => selectCity(x.city.id)}>

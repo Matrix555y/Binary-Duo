@@ -250,6 +250,17 @@ try {
         await page.getByRole('button', { name: 'Слушать', exact: true }).click();
       await page.getByText('В эфире', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Стоп', exact: true }).click();
+      await page.goto(url);
+      await page.getByText('Добавить группу', { exact: true }).click();
+      const form = page.locator('.add-band form');
+      await form.locator('[name=name]').fill('TEST BAND 1');
+      await form.locator('[name=id]').fill('test-band-1');
+      await form.locator('[name=description]').fill('Проверка, "текст"');
+      await form.locator('[name=source]').fill('https://example.test/');
+      await form.getByRole('button').click();
+      const draft = new URL(await form.locator('a').getAttribute('href'));
+      assert.equal(draft.pathname, '/Matrix555y/Binary-Duo/issues/new');
+      assert.match(draft.searchParams.get('body'), /"false"/);
       assert.deepEqual(errors, []);
       console.log(
         `${width} px: поиск, город, полигон, радио, экскурсия, ссылка на тур и афиша — пройдены`

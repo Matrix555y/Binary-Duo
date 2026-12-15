@@ -1612,3 +1612,29 @@ footer .radio-title {
 .lightweight .selected-dot::after {
   animation: none;
 }
+
+.add-band {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.add-band summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding: 7px;
+}
+.add-band form {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+.add-band input,
+.add-band select {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--text);
+}
