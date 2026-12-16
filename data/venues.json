@@ -1,0 +1,128 @@
+[
+  {
+    "cityId": "moscow",
+    "name": "Зарядье",
+    "confidence": "high",
+    "coordinates": [
+      37.631287,
+      55.7511289
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/relation/7555555"
+  },
+  {
+    "cityId": "moscow",
+    "name": "Дом музыки",
+    "confidence": "high",
+    "coordinates": [
+      37.6465841,
+      55.7332091
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/35983847"
+  },
+  {
+    "cityId": "spb",
+    "name": "Газпром Арена",
+    "confidence": "high",
+    "coordinates": [
+      30.2210608,
+      59.9723766
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/relation/8841754"
+  },
+  {
+    "cityId": "spb",
+    "name": "Factory 3",
+    "confidence": "high",
+    "coordinates": [
+      30.2410048,
+      59.9251179
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/node/5995693785"
+  },
+  {
+    "cityId": "spb",
+    "name": "БКЗ «Октябрьский»",
+    "confidence": "high",
+    "coordinates": [
+      30.365549,
+      59.9355233
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/30324279"
+  },
+  {
+    "cityId": "spb",
+    "name": "Money Honey",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=Money+Honey%2C+%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "kaliningrad",
+    "name": "Кафедральный собор",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%9A%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9+%D1%81%D0%BE%D0%B1%D0%BE%D1%80%2C+%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "kaliningrad",
+    "name": "Калининградская областная филармония",
+    "confidence": "high",
+    "coordinates": [20.5096743,54.6978146],
+    "sourceUrl": "https://www.openstreetmap.org/node/9244231025"
+  },
+  {
+    "cityId": "kazan",
+    "name": "ГБКЗ имени Салиха Сайдашева",
+    "confidence": "high",
+    "coordinates": [
+      49.1265197,
+      55.796904
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/89917229"
+  },
+  {
+    "cityId": "ekb",
+    "name": "Свердловская филармония",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%A1%D0%B2%D0%B5%D1%80%D0%B4%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F+%D0%B3%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F+%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F+%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F%2C+%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "novosibirsk",
+    "name": "Новосибирская филармония",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D1%8F%2C+%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "yakutsk",
+    "name": "Государственный театр эстрады Республики Саха (Якутия)",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9+%D1%82%D0%B5%D0%B0%D1%82%D1%80+%D1%8D%D1%81%D1%82%D1%80%D0%B0%D0%B4%D1%8B+%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8+%D0%A1%D0%B0%D1%85%D0%B0+%28%D0%AF%D0%BA%D1%83%D1%82%D0%B8%D1%8F%29%2C+%D0%AF%D0%BA%D1%83%D1%82%D1%81%D0%BA&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "yakutsk",
+    "name": "Центр культуры «Тускул»",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%A6%D0%B5%D0%BD%D1%82%D1%80+%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B+%C2%AB%D0%A2%D1%83%D1%81%D0%BA%D1%83%D0%BB%C2%BB%2C+%D0%AF%D0%BA%D1%83%D1%82%D1%81%D0%BA&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  },
+  {
+    "cityId": "vladivostok",
+    "name": "Приморская краевая филармония",
+    "confidence": "high",
+    "coordinates": [
+      131.8829952,
+      43.1164369
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/node/8373688118"
+  },
+  {
+    "cityId": "vladivostok",
+    "name": "Концерт Холл",
+    "confidence": "unknown",
+    "coordinates": null,
+    "sourceUrl": "https://nominatim.openstreetmap.org/search?q=%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82+%D0%A5%D0%BE%D0%BB%D0%BB%2C+%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA&format=jsonv2&countrycodes=ru&limit=5&accept-language=ru&namedetails=1"
+  }
+]
