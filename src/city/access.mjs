@@ -1,3 +1,4 @@
+import { postORS } from './ors.mjs';
 import venues from '../../data/venues.json' with { type: 'json' };
 const cache = new Map();
 export function knownVenue(cityId, name) {
@@ -10,20 +11,16 @@ export async function walkingAreas(venue, key = process.env.ORS_API_KEY) {
   const hit = cache.get(venue.sourceUrl);
   if (hit && Date.now() < hit.expiry) return hit.data;
   try {
-    const r = await fetch('https://api.openrouteservice.org/v2/isochrones/foot-walking', {
-      method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(8000),
-      headers: { Authorization: key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+    const { features } = await postORS(
+      'isochrones/foot-walking',
+      {
         locations: [venue.coordinates],
         range_type: 'time',
         range: [600, 1200, 1800],
         location_type: 'start',
-      }),
-    });
-    if (!r.ok) return null;
-    const { features } = await r.json();
+      },
+      key
+    );
     const data = {
       type: 'FeatureCollection',
       features: [1800, 1200, 600].map((seconds) => {

@@ -84,6 +84,10 @@ it('caches ORS directions without leaking credentials, skips cache for geolocati
     expect(JSON.stringify(route)).not.toContain('test-only');
   }
   expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fetch.mock.calls[0][0]).toBe(
+    'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson'
+  );
+  expect(fetch.mock.calls[0][1].redirect).toBe('error');
   expect(JSON.parse(fetch.mock.calls[0][1].body).language).toBe('ru');
 });
 it('rejects malformed posts and rate limits requests', async () => {

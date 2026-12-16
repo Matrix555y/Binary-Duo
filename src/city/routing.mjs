@@ -1,3 +1,4 @@
+import { postORS } from './ors.mjs';
 export const profiles = ['foot-walking', 'cycling-regular', 'driving-car'];
 export function validPoint(p) {
   return (
@@ -97,13 +98,10 @@ export function normalize(json) {
   return route;
 }
 export async function directions(profile, coordinates, key) {
-  const r = await fetch('https://api.openrouteservice.org/v2/directions/' + profile + '/geojson', {
-    method: 'POST',
-    redirect: 'error',
-    signal: AbortSignal.timeout(8000),
-    headers: { Authorization: key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ coordinates, language: 'ru', instructions: true }),
-  });
-  if (!r.ok) throw Error('Directions unavailable');
-  return normalize(await r.json());
+  const result = await postORS(
+    'directions/' + profile + '/geojson',
+    { coordinates, language: 'ru', instructions: true },
+    key
+  );
+  return normalize(result);
 }

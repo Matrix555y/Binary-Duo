@@ -77,5 +77,9 @@ it('accepts only three ORS walking contours and caches valid data', async () => 
   expect(areas.features.map((f) => f.properties.minutes)).toEqual([30, 20, 10]);
   expect(await walkingAreas(venue, 'test-only')).toBe(areas);
   expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fetch.mock.calls[0][0]).toBe(
+    'https://api.heigit.org/openrouteservice/v2/isochrones/foot-walking'
+  );
+  expect(fetch.mock.calls[0][1].redirect).toBe('error');
   expect(JSON.parse(fetch.mock.calls[0][1].body).range).toEqual([600, 1200, 1800]);
 });
