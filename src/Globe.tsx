@@ -1,3 +1,4 @@
+import { WorldSearch, PlaceInfo, type Place } from './World';
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -47,6 +48,8 @@ export default function Globe(p: Props) {
   const regionIds = useRef<string[]>([]);
   const callbacks = useRef(p);
   callbacks.current = p;
+  const [world, setWorld] = useState(false);
+  const [place, setPlace] = useState<Place>();
   const [ready, setReady] = useState(false);
   const [painted, setPainted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -149,6 +152,7 @@ export default function Globe(p: Props) {
       m.on('click', async (e) => {
         const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
         if (!hit) return;
+        setPlace(undefined);
         hideTip();
         if (hit.layer.id === 'concerts') callbacks.current.onConcertCity(hit.properties.id);
         else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
@@ -504,7 +508,23 @@ export default function Globe(p: Props) {
       markers.forEach((marker) => marker.remove());
     };
   }, [painted, p.paused, p.showing, p.playingStation, p.bands, p.genre, p.concertMode, p.rhythm]);
+  useEffect(
+    () => setPlace(undefined),
+    [p.focus, p.region, p.concertMode, p.planning, p.paused, p.revealStation]
+  );
+  useEffect(() => {
+    if (!place || !ready) return;
+    const node = document.createElement('div');
+    node.className = 'selected-dot';
+    const marker = new maplibregl.Marker({ element: node, opacityWhenCovered: '0' })
+      .setLngLat([place.lon, place.lat])
+      .addTo(map.current!);
+    return () => {
+      marker.remove();
+    };
+  }, [place, ready]);
   function reset() {
+    setPlace(undefined);
     setSpin(false);
     if (!p.concertMode) p.onCity('');
     map.current?.flyTo({
@@ -552,6 +572,46 @@ export default function Globe(p: Props) {
                 Радио <b>{p.stations.length}</b>
               </button>
             </div>
+          )}
+          {import.meta.env.MODE !== 'single' && !p.showing && !p.planning && !p.concertMode && (
+            <>
+              <button className="world-open" aria-haspopup="dialog" onClick={() => setWorld(true)}>
+                <Icon name="orbit" />
+                Города мира
+              </button>
+              {world && (
+                <WorldSearch
+                  close={() => setWorld(false)}
+                  select={(choice, localId) => {
+                    setWorld(false);
+                    setSpin(false);
+                    if (localId) {
+                      setPlace(undefined);
+                      p.onCity(localId);
+                      return;
+                    }
+                    p.onCity('');
+                    requestAnimationFrame(() => {
+                      setPlace(choice);
+                      map.current?.flyTo({
+                        center: [choice.lon, choice.lat],
+                        zoom: 5,
+                        ...northUp,
+                        duration: reduced() ? 0 : 1300,
+                      });
+                    });
+                  }}
+                />
+              )}
+              {place && (
+                <PlaceInfo
+                  place={place}
+                  stations={p.stations}
+                  listen={p.onStation}
+                  close={() => setPlace(undefined)}
+                />
+              )}
+            </>
           )}
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">

@@ -52,6 +52,17 @@ try {
       await button('Закрепить каталог').click();
       await shown('aside:not(.tucked)');
     }
+    await button('Города мира').click();
+    await page.getByLabel('Страна или территория').selectOption('JP');
+    await page.getByLabel('Поиск города').fill('Токио');
+    await page.locator('.world-list button').filter({ hasText: 'Tokyo' }).first().click();
+    await shown('.place-info');
+    assert.match(await page.locator('.place-info').innerText(), /Tokyo · Япония/);
+    await button('Закрыть город').click();
+    await button('Города мира').click();
+    await page.getByLabel('Поиск города').fill('Калининград');
+    await page.locator('.world-list button').filter({ hasText: 'Группы' }).first().click();
+    await shown('.catalog .region-link');
     await button('Афиша').click();
     await page.locator('.event-filter').fill('нетсовпадений');
     await shown('.concert-panel .empty');
