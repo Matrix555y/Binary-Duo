@@ -21,6 +21,7 @@ try {
     await p.goto(pathToFileURL('preview/index.html').href);
     const opening = p.locator('.opening[open]');
     await opening.waitFor();
+    assert.match(await opening.innerText(), /перейти на главную/);
     await p.locator('.intro-skip').click();
     await p.locator('.atlas-home h1').waitFor();
     await p.reload();

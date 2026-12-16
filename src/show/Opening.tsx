@@ -74,7 +74,7 @@ export default function Opening({
     <dialog
       ref={ref}
       className="opening"
-      aria-label="Двойное нажатие или Enter — презентация с музыкой. Прокрутка или Escape — открыть радио."
+      aria-label="Двойное нажатие или Enter — презентация с музыкой. Прокрутка или Escape — перейти на главную."
       onCancel={(e) => {
         e.preventDefault();
         done(false);
@@ -83,8 +83,8 @@ export default function Opening({
       <canvas aria-hidden="true" />
       <div className="welcome-hint">
         <strong>Звукорбита</strong>
-        <span>Двойной клик</span>
-        <small>Прокрутите, чтобы перейти к радио</small>
+        <span>Двойной клик — презентация</span>
+        <small>Прокрутите, чтобы перейти на главную</small>
       </div>
       <button
         className="intro-skip"
