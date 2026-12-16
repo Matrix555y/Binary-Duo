@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { cities } from '../lib/data';
+import Icon from '../Icon';
 import { getRoute } from './client';
 import { validPoint, distance, type Route, type Point, type Profile } from './routing.mjs';
 import { venues, type Destination } from './venues';
@@ -23,13 +25,27 @@ const modes: [Profile, string, string][] = [
   ['driving-car', 'Авто', 'M3 11l3-7h12l3 7v8H3zM3 11h18M6 15h2m8 0h2M5 19v2m14-2v2'],
   ['air', 'По воздуху', 'M10 10l-8 5v2l8-2v4l-2 2h8l-2-2v-4l8 2v-2l-8-5V4Q12 0 10 4Z'],
 ];
-export default function CityMap({
+type CityProps = Destination & { initialMode: Profile; close: () => void };
+export default function CityMap(props: CityProps) {
+  const [destination, setDestination] = useState<Destination>(props);
+  return (
+    <RouteView
+      key={destination.city.id}
+      {...destination}
+      initialMode={props.initialMode}
+      close={props.close}
+      changeCity={(city) => setDestination({ city })}
+    />
+  );
+}
+function RouteView({
   city,
   venue,
   initialMode,
   close,
-}: Destination & { initialMode: Profile; close: () => void }) {
-  const options = venues.filter((v) => v.cityId === city.id);
+  changeCity,
+}: CityProps & { changeCity: (city: Destination['city']) => void }) {
+  const options = useMemo(() => venues.filter((v) => v.cityId === city.id), [city.id]);
   const [target, setTarget] = useState(venue);
   const [center] = useState<Point>([city.lon, city.lat]);
   const [start, setStart] = useState(center);
@@ -134,13 +150,32 @@ export default function CityMap({
               ← Назад
             </button>
             <div>
-              <small>Город на карте</small>
-              <h2>{city.name}</h2>
+              <small>
+                <Icon name="route" /> Навигатор
+              </small>
+              <select
+                aria-label="Город маршрута"
+                value={city.id}
+                onChange={(e) => {
+                  const next = cities.find((c) => c.id === e.target.value);
+                  if (next) changeCity(next);
+                }}
+              >
+                {cities
+                  .filter((c) => city.id === c.id || venues.some((v) => v.cityId === c.id))
+                  .map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+              </select>
             </div>
           </header>
         )}
         <StreetView
           start={start}
+          venues={options}
+          selectVenue={setTarget}
           end={target?.coordinates}
           journey={nav.journey}
           route={nav.journey ? nav.journey.route : route}
@@ -250,6 +285,24 @@ export default function CityMap({
                   <p role="status">{picking ? 'Нажмите на карту в точке старта.' : message}</p>
                 )}
               </>
+            )}
+            {!target && options.length > 0 && (
+              <div className="venue-list">
+                <h3>Музыкальные площадки</h3>
+                {options.map((v) => (
+                  <button
+                    key={v.name}
+                    onClick={() => {
+                      setPicking(false);
+                      setTarget(v);
+                    }}
+                  >
+                    <Icon name="ticket" />
+                    <span>{v.name}</span>
+                    <Icon name="arrow" />
+                  </button>
+                ))}
+              </div>
             )}
             {target && (
               <>

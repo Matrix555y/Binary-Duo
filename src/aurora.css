@@ -1376,3 +1376,21 @@
     height: 76px;
   }
 }
+
+@media (max-width: 710px) {
+  #root .masthead .toolbar .action.space-launch {
+    position: fixed;
+    z-index: 3;
+    right: 14px;
+    top: calc(118px + env(safe-area-inset-top));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 12px #02061747;
+  }
+  #root header[data-page='concerts'] .masthead .toolbar .action.space-launch {
+    top: calc(66px + env(safe-area-inset-top));
+  }
+  #root .masthead .toolbar .action.space-launch span {
+    display: none;
+  }
+}

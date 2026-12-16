@@ -5,11 +5,14 @@ import type { Areas } from './WalkZones';
 import { flight } from './camera';
 import { schematic, streetStyle } from './streets';
 import type { Point, Route } from './routing.mjs';
+import type { Venue } from './venues';
 import type { Journey } from './useNavigation';
 import { useTrackingCamera } from './useTrackingCamera';
 
 type Props = {
   start: Point;
+  venues: Venue[];
+  selectVenue: (v: Venue) => void;
   end?: Point;
   route?: Route;
   journey?: Journey;
@@ -24,6 +27,8 @@ type Props = {
 
 export default function StreetView({
   start,
+  venues,
+  selectVenue,
   end,
   route,
   journey,
@@ -136,6 +141,21 @@ export default function StreetView({
       el.textContent = label;
       markers.push(new Marker({ element: el }).setLngLat(point).addTo(map!));
     }
+    if (!navigating && !end) {
+      for (const venue of venues) {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'venue-pin';
+        el.setAttribute('aria-label', 'Выбрать площадку · ' + venue.name);
+        el.title = venue.name;
+        el.textContent = '♫';
+        el.onclick = (e) => {
+          e.stopPropagation();
+          selectVenue(venue);
+        };
+        markers.push(new Marker({ element: el }).setLngLat(venue.coordinates).addTo(map));
+      }
+    }
     if (!navigating) pin(start, 'А');
     if (end) pin(end, 'Б');
     if (route) {
@@ -143,7 +163,7 @@ export default function StreetView({
       const line = route.geometry.coordinates.map(
         ([lon, lat]) => [lon + 360 * Math.round((start[0] - lon) / 360), lat] as Point
       );
-      const bounds = line.reduce((box, p) => box.extend(p), new LngLatBounds(start, start));
+      const bounds = line.reduce((box, p) => box.extend(p), new LngLatBounds(line[0], line[0]));
       if (end) bounds.extend([end[0] + 360 * Math.round((start[0] - end[0]) / 360), end[1]]);
       const draw = () => {
         map.stop();
@@ -171,6 +191,14 @@ export default function StreetView({
         },
         lineMetrics: true,
       });
+      if (!air)
+        map.addLayer({
+          id: 'route-casing',
+          type: 'line',
+          source: 'journey',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#06152a', 'line-width': 10, 'line-opacity': 0.74 },
+        });
       map.addLayer({
         id: 'journey',
         source: 'journey',
@@ -199,7 +227,15 @@ export default function StreetView({
       }
     } else {
       overview.current = () => {
-        map.jumpTo({ center: end || start, zoom: 15.5, pitch: 49, bearing: 0 });
+        if (!end && venues.length) {
+          const bounds = new LngLatBounds(start, start);
+          for (const venue of venues) bounds.extend(venue.coordinates);
+          map.fitBounds(bounds, {
+            maxZoom: 15.5,
+            padding: Math.min(72, node.current!.clientHeight * 0.21),
+            duration: 0,
+          });
+        } else map.jumpTo({ center: end || start, zoom: 15.5, pitch: 49, bearing: 0 });
       };
       overview.current();
     }
@@ -208,9 +244,10 @@ export default function StreetView({
       markers.forEach((m) => m.remove());
       if (map !== live.current) return;
       if (map.getLayer('journey')) map.removeLayer('journey');
+      if (map.getLayer('route-casing')) map.removeLayer('route-casing');
       if (map.getSource('journey')) map.removeSource('journey');
     };
-  }, [map, route, start, end, reduced, navigating]);
+  }, [map, route, start, end, reduced, navigating, venues, selectVenue]);
   const { following, follow } = useTrackingCamera(map, journey, reduced);
   useEffect(() => {
     if (!map || !areas || flying) return;

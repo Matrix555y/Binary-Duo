@@ -16,12 +16,12 @@ export async function streetStyle(signal: AbortSignal) {
     if (layer.type === 'fill') {
       const color =
         id === 'water'
-          ? '#08254a'
+          ? '#063766'
           : /park|wood|grass|cemetery/.test(id)
-            ? '#123936'
+            ? '#0f493d'
             : id === 'building'
               ? '#405873'
-              : '#1a2c43';
+              : '#122943';
       layer.paint = { 'fill-color': color };
     }
     if (layer.type === 'fill-extrusion') {
@@ -37,10 +37,10 @@ export async function streetStyle(signal: AbortSignal) {
         : /casing|outline/.test(id)
           ? '#162339'
           : /primary|motorway|trunk/.test(id)
-            ? '#7988a0'
+            ? '#648cac'
             : /rail|path|track/.test(id)
               ? '#45617c'
-              : '#526782';
+              : '#446a8b';
       layer.paint = { ...layer.paint, 'line-color': color };
     }
     if (layer.type === 'symbol' && layer.layout?.['text-field']) {
