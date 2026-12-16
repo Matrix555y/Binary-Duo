@@ -1,6 +1,7 @@
 import type { Map as LibreMap, SymbolLayerSpecification } from 'maplibre-gl';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
+import { earthLayer } from './earthLayer';
 import { unwrapRing } from './lib/antimeridian';
 import countries from 'i18n-iso-countries';
 import ru from 'i18n-iso-countries/langs/ru.json';
@@ -71,7 +72,7 @@ function labelLayer(
     layout: {
       'text-field': ['get', 'name'],
       'text-font': ['Arial'],
-      'text-size': city ? 13 : 11,
+      'text-size': city ? 12 : 11,
       'text-anchor': city ? 'top' : 'center',
       'text-offset': city ? [0, 1.1] : [0, 0],
       'text-padding': 4,
@@ -79,18 +80,19 @@ function labelLayer(
     paint: {
       'text-color': city ? '#ffffff' : '#e0d8f8',
       'text-halo-color': '#172739',
-      'text-halo-width': 1,
+      'text-halo-width': city ? 2 : 1,
     },
   };
 }
 export function addLayers(m: LibreMap) {
   m.addSource('land', { type: 'geojson', data: land });
   m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#104449' } });
+  m.addLayer(earthLayer(m));
   m.addLayer({
     id: 'borders',
     type: 'line',
     source: 'land',
-    paint: { 'line-color': '#67b6ba', 'line-opacity': 0.55, 'line-width': 0.6 },
+    paint: { 'line-color': '#41b8e3', 'line-opacity': 0.48, 'line-width': 0.6 },
   });
   m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
   m.addLayer({
@@ -114,14 +116,29 @@ export function addLayers(m: LibreMap) {
           '#49cda2',
         ],
       ],
-      'fill-opacity': 0.55,
+      'fill-opacity': [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        0.56,
+        [
+          'interpolate',
+          ['linear'],
+          ['coalesce', ['feature-state', 'count'], 0],
+          0,
+          0.04,
+          1,
+          0.21,
+          15,
+          0.39,
+        ],
+      ],
     },
   });
   m.addLayer({
     id: 'region-lines',
     type: 'line',
     source: 'regions',
-    paint: { 'line-color': '#85d5ca', 'line-opacity': 0.5, 'line-width': 0.65 },
+    paint: { 'line-color': '#48ffcc', 'line-opacity': 0.66, 'line-width': 0.85 },
   });
   m.addLayer({
     id: 'selection',
@@ -140,10 +157,16 @@ export function addLayers(m: LibreMap) {
     clusterMaxZoom: 7,
   });
   m.addLayer({
+    id: 'route-shine',
+    type: 'line',
+    source: 'route',
+    paint: { 'line-color': '#bdff64', 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.64 },
+  });
+  m.addLayer({
     id: 'route',
     type: 'line',
     source: 'route',
-    paint: { 'line-color': '#ffad85', 'line-width': 2.5, 'line-opacity': 0.95 },
+    paint: { 'line-color': '#d9ff45', 'line-width': 2.5, 'line-opacity': 0.95 },
   });
   m.addLayer({
     id: 'radio',
@@ -164,9 +187,9 @@ export function addLayers(m: LibreMap) {
     paint: {
       'circle-color': '#b3cd23',
       'circle-radius': ['step', ['get', 'point_count'], 4, 15, 6, 50, 8],
-      'circle-opacity': 0.57,
+      'circle-opacity': 0.28,
       'circle-stroke-width': 1,
-      'circle-stroke-color': '#d7e47e',
+      'circle-stroke-color': '#b3f8f97a',
     },
   });
   m.addLayer({
@@ -202,7 +225,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 9, ['sqrt', ['get', 'size']]],
+      'circle-radius': ['*', 7, ['sqrt', ['get', 'size']]],
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -213,7 +236,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 3.3, ['sqrt', ['get', 'size']]],
+      'circle-radius': ['*', 2.45, ['sqrt', ['get', 'size']]],
       'circle-stroke-color': '#f2f7f5',
       'circle-stroke-width': 1.2,
     },
@@ -240,7 +263,7 @@ export function addLayers(m: LibreMap) {
   ] as const) {
     m.addLayer({ ...labelLayer(id, 'names', min), filter: ['==', 'major', large] });
   }
-  m.addLayer(labelLayer('city-names', 'cities', 3.2, true));
+  m.addLayer(labelLayer('city-names', 'cities', 0, true));
   m.addLayer({
     id: 'concert-halo',
     type: 'circle',

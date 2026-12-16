@@ -34,10 +34,10 @@ interface Props {
   playingStation?: Station;
   revealStation?: Station;
 }
-const home: [number, number] = [68, 46];
+const home: [number, number] = [84, 55];
 const northUp = { bearing: 0, pitch: 0, roll: 0 };
 const homeZoom = (el: HTMLElement) =>
-  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.94) / 210);
+  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 1.035) / 210);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
@@ -76,7 +76,7 @@ export default function Globe(p: Props) {
           sky: {
             'sky-color': '#071732',
             'horizon-color': '#56e2eb',
-            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 4, 0],
+            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.98, 4, 0],
           },
           sources: {},
           layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#092860' } }],

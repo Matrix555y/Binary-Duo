@@ -5,7 +5,7 @@ import { surface, tau } from './visualizer/scenes/art';
 import { lightweight } from './lib/device';
 import type { Station } from './lib/radio';
 import type { useRadio } from './useRadio';
-import night from './assets/night-earth.jpg?inline';
+import { decodeMap, earthMaps, surfaceGLSL } from './earthSurface';
 
 const rad = tau / 360;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,29 +37,35 @@ export default function NightPlanet(props: Props) {
     const renderer = new T.WebGLRenderer({ canvas: el, context, alpha: true, antialias: true });
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(40, 1, 0.05, 30);
-    const atlas = new T.TextureLoader().load(night);
-    atlas.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    let disposed = false;
+    const [day, atlas] = earthMaps.map((url) => {
+      const tex = new T.Texture();
+      tex.flipY = false;
+      tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      decodeMap(url)
+        .then((img) => {
+          if (!disposed) {
+            tex.image = img;
+            tex.needsUpdate = true;
+          }
+        })
+        .catch(() => {});
+      return tex;
+    });
     const globe = new T.Group();
     scene.add(globe);
-    const uniforms = { mapTex: { value: atlas }, bass: { value: 0 } };
+    const uniforms = { relief: { value: day }, lights: { value: atlas }, bass: { value: 0 } };
     const sphere = new T.Mesh(
       new T.SphereGeometry(1, 128, 80),
       new T.ShaderMaterial({
         uniforms,
         vertexShader: `varying vec2 coord;varying vec3 norm,eye;
  void main(){coord=uv;norm=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);eye=-p.xyz;gl_Position=projectionMatrix*p;}`,
-        fragmentShader: `uniform sampler2D mapTex;uniform float bass;varying vec2 coord;varying vec3 norm,eye;
+        fragmentShader: `uniform float bass;varying vec2 coord;varying vec3 norm,eye;
+ ${surfaceGLSL}
  void main(){
  vec3 N=normalize(norm);
- float f=1.-max(0.,dot(N,normalize(eye)));
- vec3 tex=texture2D(mapTex,coord).rgb;
- float land=smoothstep(.04,.31,tex.b);
- float lights=max(0.,tex.r-tex.b*.45);
- vec3 col=vec3(.012,.065,.185)+vec3(.016,.218,.088)*land;
- col+=vec3(2.35,1.51,.73)*pow(lights,1.06);
- col+=mix(vec3(.1,.4,1.),vec3(.11,.88,.77),.5+.5*N.x)*(pow(f,2.4)+.27*max(0.,N.y)*pow(f,.68))*(1.+.26*bass);
- col+=vec3(.56,.74,1.)*pow(f,10.);
- gl_FragColor=vec4(col,1.);}`,
+ gl_FragColor=vec4(earthColor(vec2(coord.x,1.-coord.y),dot(N,normalize(eye)),N.y,bass),1.);}`,
       })
     );
     globe.add(sphere);
@@ -120,6 +126,32 @@ export default function NightPlanet(props: Props) {
       ring.add(pin);
       return { dot, pin, r };
     });
+    // A single draw call for the frequency strip on the front arc of the orbit.
+    const bins = lightweight ? 48 : 96;
+    const strip = new T.BufferGeometry();
+    const vertices = new T.BufferAttribute(new Float32Array(bins * 6), 3);
+    const colors = new T.BufferAttribute(new Float32Array(bins * 6), 3);
+    const gradient = new T.Color();
+    for (let i = 0; i < bins; i++) {
+      gradient.setHSL(0.19 + (0.58 * i) / bins, 0.94, 0.66);
+      gradient.toArray(colors.array, i * 6);
+      gradient.toArray(colors.array, i * 6 + 3);
+    }
+    strip.setAttribute('position', vertices);
+    strip.setAttribute('color', colors);
+    const eq = new T.LineSegments(
+      strip,
+      new T.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    eq.frustumCulled = false;
+    eq.visible = false;
+    eq.material.opacity = 0;
+    orbits[0].pin.parent!.add(eq);
     const marker = new T.Group();
     globe.add(marker);
     const glow = shine(marker, '#d7ff32', 0.44);
@@ -171,7 +203,7 @@ export default function NightPlanet(props: Props) {
         blending: T.AdditiveBlending,
         uniforms,
         vertexShader: `varying vec3 p; void main(){p=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(p,1.);}`,
-        fragmentShader: `varying vec3 p;uniform float bass;void main(){float d=length(cross(normalize(p),vec3(0.,0.,length(cameraPosition))));float k=max(0.,d-1.);gl_FragColor=vec4(mix(vec3(.16,.36,1.),vec3(.5,.11,1.),smoothstep(-1.,1.,p.x)),(.57*exp(-k*33.)+.23*exp(-k*15.))*(1.+.34*bass));}`,
+        fragmentShader: `varying vec3 p;uniform float bass;void main(){float d=length(cross(normalize(p),vec3(0.,0.,length(cameraPosition))));float k=max(0.,d-1.);gl_FragColor=vec4(mix(vec3(.16,.36,1.),vec3(.06,.89,.92),smoothstep(-1.,1.,p.x)),(.57*exp(-k*33.)+.23*exp(-k*15.))*(1.+.34*bass));}`,
       })
     );
     scene.add(halo);
@@ -259,7 +291,7 @@ export default function NightPlanet(props: Props) {
         offset = 0;
         const delta = ((((station.geo_long - fromLon + 540) % 360) + 360) % 360) - 180;
         toLon = fromLon + delta;
-        toLat = Math.min(60, Math.max(-60, station.geo_lat - 21));
+        toLat = Math.min(60, Math.max(-60, station.geo_lat - 7));
         travel = selected && !reduced ? 0 : 1;
         selected = station.stationuuid;
         const p = coordinates(station.geo_long, station.geo_lat);
@@ -273,7 +305,7 @@ export default function NightPlanet(props: Props) {
       }
       travel = Math.min(1, travel + dt / 1.36);
       const f = 1 - (1 - travel) ** 3;
-      lon = fromLon + (toLon - fromLon) * f + 360 * f * (travel < 1 ? 1 : 0);
+      lon = fromLon + (toLon - fromLon) * f;
       lat = fromLat + (toLat - fromLat) * f;
       if (!reduced) {
         px += (mx - px) * (1 - Math.exp(-dt * 5));
@@ -291,7 +323,24 @@ export default function NightPlanet(props: Props) {
       globe.scale.setScalar(1 - 0.08 * Math.sin(travel * Math.PI));
       halo.scale.copy(globe.scale);
       const beat = reduced ? 0 : (a?.beat ?? 0);
-      uniforms.bass.value = a?.bass ?? 0;
+      const live = !reduced && a?.live && radio.playing;
+      const smooth = 1 - Math.exp(-dt * 9);
+      uniforms.bass.value += ((live ? a.bass : 0) - uniforms.bass.value) * smooth;
+      eq.material.opacity += ((live ? 0.98 : 0) - eq.material.opacity) * smooth;
+      eq.visible = !!live || (eq.visible && eq.material.opacity > 0.025);
+      if (live) {
+        for (let i = 0; i < bins; i++) {
+          const theta = (0.06 + (0.88 * i) / bins) * Math.PI;
+          const power = a.spectrum[Math.floor((62 * i) / bins)];
+          const x = Math.cos(theta) * orbits[0].r,
+            z = Math.sin(theta) * orbits[0].r;
+          vertices.setXYZ(i * 2, x, 0, z);
+          vertices.setXYZ(i * 2 + 1, x, 0.013 + 0.19 * power * power, z);
+        }
+        vertices.needsUpdate = true;
+      }
+      el.parentElement?.style.setProperty('--mid', String(live ? a.mid : 0));
+      pinLights.scale.setScalar(1 + (live ? a.treble * 0.018 : 0));
       glow.scale.setScalar(0.41 + beat * 0.18);
       ripple.forEach((circle, i) => {
         const phase = (time * 0.46 + i / 3) % 1;
@@ -301,7 +350,7 @@ export default function NightPlanet(props: Props) {
       orbits.forEach(({ dot, pin, r }, i) => {
         const angle = time * (0.34 + i * 0.09) + i * 2.4 + 0.88;
         dot.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r);
-        dot.scale.setScalar(0.16 + 0.04 * beat);
+        dot.scale.setScalar(0.16 + (live ? 0.13 * a.treble : 0));
         pin.position.copy(dot.position);
       });
       renderer.render(scene, camera);
@@ -318,6 +367,8 @@ export default function NightPlanet(props: Props) {
       el.removeEventListener('click', open);
       disposeTree(scene);
       texture.dispose();
+      disposed = true;
+      day.dispose();
       atlas.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
