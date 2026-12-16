@@ -1,3 +1,4 @@
+import { useShows } from './useShows';
 import { Tools, useDrawer, useGrip } from './Drawers';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
@@ -83,6 +84,7 @@ export default function App() {
   );
   const tourMode = mode === 'tour';
   const concertMode = mode === 'concerts';
+  const [longRange, setLongRange] = useState(false);
   const [eventFilter, setEventFilter] = useState('');
   const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
   const [concertNow, setConcertNow] = useState(() => Date.now());
@@ -125,16 +127,18 @@ export default function App() {
       document.removeEventListener('visibilitychange', update);
     };
   }, [concertMode, tourMode, page]);
+  const shows = useShows(concertMode || tourMode || page === 'radio' || page === 'home');
   const concertListing = useMemo(
     () =>
       concertMode || tourMode || page === 'radio' || page === 'home'
         ? upcomingConcerts(
             concertNow,
-            page === 'radio' ? 14 : concertPeriod,
-            concertMode ? eventFilter : ''
+            concertMode && longRange ? 180 : page === 'radio' ? 14 : concertPeriod,
+            concertMode ? eventFilter : '',
+            shows.source
           )
         : [],
-    [concertMode, tourMode, concertNow, concertPeriod, page, eventFilter]
+    [concertMode, tourMode, concertNow, concertPeriod, page, eventFilter, shows.source, longRange]
   );
   const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
 
@@ -329,6 +333,7 @@ export default function App() {
       setCity('');
       setRegion('');
       setConcertNow(Date.now());
+      setLongRange(false);
       setEventFilter('');
       setConcertPeriod(action.days);
       setConcertCity(target?.id || '');
@@ -792,11 +797,17 @@ export default function App() {
         </div>
         {concertMode ? (
           <ConcertPanel
+            longRange={longRange}
+            showAll={() => setLongRange(true)}
+            feeds={shows.feeds}
             filter={eventFilter}
             setFilter={setEventFilter}
             listing={concertListing}
             period={concertPeriod}
-            changePeriod={setConcertPeriod}
+            changePeriod={(d) => {
+              setLongRange(false);
+              setConcertPeriod(d);
+            }}
             openCity={openConcertCity}
           />
         ) : tourMode ? (

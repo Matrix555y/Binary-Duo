@@ -21,3 +21,13 @@ test('период меняет количество концертов и по�
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
   expect(upcomingConcerts(Date.parse('2100-03-01T00:00:00Z'), 30)).toEqual([]);
 });
+
+test('поиск в афише учитывает город, площадку и название', () => {
+  const now = Date.parse('2026-12-14T12:00Z');
+  const search = (filter: string) =>
+    upcomingConcerts(now, 180, filter).flatMap((x) => x.events.map((e) => e.id));
+  expect(search('якУтск')).toContain('yakutsk-winter');
+  expect(search('Зарядье')).toContain('moscow-gergiev');
+  expect(search('ГЕРГИЕВ')).toContain('moscow-gergiev');
+  expect(search('нетсовпадений')).toEqual([]);
+});

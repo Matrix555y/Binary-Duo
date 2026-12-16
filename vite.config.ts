@@ -1,3 +1,4 @@
+import concertsHandler from './api/concerts.mjs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
@@ -25,6 +26,7 @@ export default defineConfig(({ mode }) => ({
       },
       configureServer(server) {
         server.middlewares.use('/api/now-playing', nowPlaying);
+        server.middlewares.use('/api/concerts', concertsHandler);
         const env = loadEnv(mode, process.cwd(), [
           'ORS_API_KEY',
           'ROUTES_MODE',

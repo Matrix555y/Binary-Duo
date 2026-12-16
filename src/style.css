@@ -132,7 +132,6 @@ header {
 .action:hover,
 .search-go:hover {
   background: var(--surface-hover);
-  transform: translateY(-2px);
 }
 .action:active,
 .primary:active,

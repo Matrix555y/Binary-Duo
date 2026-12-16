@@ -12,12 +12,22 @@ export function concertCount(count: number) {
   return count + ' ' + noun;
 }
 
-export function upcomingConcerts(now: number, days: ConcertPeriod, filter = '') {
+export type Listing = (typeof concerts)[number];
+export function mergeShows(live: Listing[]) {
+  const hosts = new Set(live.map((show) => new URL(show.sourceUrl).host));
+  return [...concerts.filter((show) => !hosts.has(new URL(show.sourceUrl).host)), ...live];
+}
+export function upcomingConcerts(
+  now: number,
+  days: ConcertPeriod | 180,
+  filter = '',
+  source = concerts
+) {
   const normalize = (text: string) => text.toLowerCase().replaceAll('ё', 'е');
   const query = normalize(filter.trim());
   return cities
     .map((city) => {
-      const events = concerts
+      const events = source
         .filter(
           (event) =>
             event.cityId === city.id &&

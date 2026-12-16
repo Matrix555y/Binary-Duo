@@ -7,6 +7,9 @@ const shortDate = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long',
 const labelDate = (date: string) => shortDate.format(new Date(date));
 
 export function ConcertPanel({
+  longRange,
+  showAll,
+  feeds,
   filter,
   setFilter,
   listing,
@@ -14,6 +17,9 @@ export function ConcertPanel({
   changePeriod,
   openCity,
 }: {
+  longRange: boolean;
+  showAll(): void;
+  feeds: number;
   filter: string;
   setFilter(value: string): void;
   listing: ConcertCity[];
@@ -41,12 +47,15 @@ export function ConcertPanel({
           <button
             key={days}
             className="action"
-            aria-pressed={period === days}
+            aria-pressed={!longRange && period === days}
             onClick={() => changePeriod(days)}
           >
             {days} дней
           </button>
         ))}
+        <button className="action" aria-pressed={longRange} onClick={showAll}>
+          180 дней
+        </button>
       </div>
       {listing.length ? (
         <ul className="concert-cities">
@@ -88,12 +97,18 @@ export function ConcertPanel({
         <p className="empty">
           {filter.trim()
             ? 'Совпадений нет. Измените запрос или период.'
-            : period < 30
-              ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
-              : 'На ближайшие 30 дней в подборке пока нет концертов.'}
+            : longRange
+              ? 'На ближайшие 180 дней пока нет концертов.'
+              : period < 30
+                ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
+                : 'На ближайшие 30 дней в подборке пока нет концертов.'}
         </p>
       )}
-      <p className="concert-checked">Подборка по афишам площадок и билетных сервисов</p>
+      <p className="concert-checked">
+        {feeds
+          ? 'Обновлено афиш площадок — ' + feeds + ' из 2. Остальное из подборки.'
+          : 'Сохранённая подборка площадок и билетных сервисов.'}
+      </p>
     </section>
   );
 }
