@@ -8,6 +8,7 @@ export function Sleeve({ band }: { band: Band }) {
   const seed = [...band.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const color = GENRES[band.genre][1];
   const second = ['#07ead2', '#9945ff', '#367fff', '#ff5497', '#ffab40'][seed % 5];
+  const motif = (seed >>> 4) % 3;
   const sunX = 32 + (seed % 55);
   return (
     <svg
@@ -36,18 +37,61 @@ export function Sleeve({ band }: { band: Band }) {
           />
         ))}
       </g>
-      <circle cx={sunX} cy="43" r="23" fill="none" stroke="#fff" opacity=".8" strokeWidth=".7" />
-      <circle cx={sunX} cy="43" r="13" fill="#060d23" opacity=".92" />
-      <ellipse
-        cx={sunX}
-        cy="43"
-        rx="33"
-        ry="5"
-        fill="none"
-        stroke={color}
-        strokeWidth="1.4"
-        transform={'rotate(-28 ' + sunX + ' 43)'}
-      />
+      {motif === 1 ? (
+        <g
+          fill="none"
+          stroke="#f4ffff"
+          strokeWidth=".8"
+          transform={'translate(' + sunX + ' 43) rotate(-23)'}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <ellipse
+              key={i}
+              cx="0"
+              cy={i * 4 - 18}
+              rx={30 - 0.18 * (i - 4) ** 2}
+              ry="11"
+              opacity={1 - i * 0.07}
+            />
+          ))}
+        </g>
+      ) : motif === 2 ? (
+        <g transform={'translate(' + sunX + ' 47)'}>
+          <circle cy="-10" r="19" fill="#ffffdd" />
+          {Array.from({ length: 7 }, (_, i) => (
+            <path
+              key={i}
+              d={`M-62 ${i * 5 + 30} L0 ${i * 5 - 18} L62 ${i * 5 + 30}`}
+              stroke={i % 2 ? color : '#fff'}
+              strokeWidth="1.25"
+              fill="#05122d"
+            />
+          ))}
+        </g>
+      ) : (
+        <>
+          <circle
+            cx={sunX}
+            cy="43"
+            r="23"
+            fill="none"
+            stroke="#fff"
+            opacity=".8"
+            strokeWidth=".7"
+          />
+          <circle cx={sunX} cy="43" r="13" fill="#060d23" opacity=".92" />
+          <ellipse
+            cx={sunX}
+            cy="43"
+            rx="33"
+            ry="5"
+            fill="none"
+            stroke={color}
+            strokeWidth="1.4"
+            transform={'rotate(-28 ' + sunX + ' 43)'}
+          />
+        </>
+      )}
       {Array.from({ length: 13 }, (_, i) => {
         const d = Array.from({ length: 33 }, (_, j) => {
           const t = ((seed % 10) + j) * 0.31;

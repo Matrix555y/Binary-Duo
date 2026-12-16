@@ -380,7 +380,9 @@
   border-radius: 4px;
   background: linear-gradient(#e9ff57, #c9ef55);
   box-shadow: 0 0 5px #deff4280;
-  transition: height 0.095s linear;
+  height: 100%;
+  transform-origin: bottom;
+  transition: transform 0.095s linear;
 }
 .tune-volume {
   gap: 12px;

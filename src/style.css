@@ -445,7 +445,7 @@ nav button[aria-pressed='true'] {
     transform: rotate(360deg);
   }
 }
-.maplibregl-marker {
+.globe .maplibregl-marker {
   pointer-events: none;
 }
 .selected-dot::before,

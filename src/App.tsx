@@ -103,10 +103,11 @@ export default function App() {
   const [sheet, setSheet] = useState<'small' | 'middle' | 'expanded'>(
     linked.ids.length || initial.city ? 'expanded' : 'middle'
   );
+  const [artistId, setArtistId] = useState('');
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
-  }, [cityId, region, mode]);
+  }, [cityId, region, mode, artistId]);
   useEffect(() => {
     if (!concertMode && !tourMode && page !== 'radio' && page !== 'home') return;
     const update = () => setConcertNow(Date.now());
@@ -137,7 +138,6 @@ export default function App() {
     [tourMode, cityIds, autoDays]
   );
   const [filters, setFilters] = useState(initialFilters);
-  const [artistId, setArtistId] = useState('');
   const catalog = useMemo(
     () => (tourMode ? bands : search.results.filter((b) => matches(b, filters))),
     [tourMode, search.results, filters]
@@ -158,7 +158,6 @@ export default function App() {
     }
     selectCity(b.cityId);
     setArtistId(b.id);
-    panel.current?.scrollTo(0, 0);
   }
 
   const [navigatorOpen, setNavigatorOpen] = useState(false);
@@ -663,13 +662,6 @@ export default function App() {
           </a>
           <Sections page={tourMode ? 'concerts' : page} go={visit} />
           <div className="toolbar">
-            <button
-              className="action back-home"
-              aria-label="На главную"
-              onClick={() => visit('radio')}
-            >
-              <Icon name="home" />
-            </button>
             <button
               className="action space-launch"
               aria-label="Космос"

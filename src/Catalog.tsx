@@ -88,7 +88,18 @@ export default function Catalog({
       </div>
     ) : null;
   return (
-    <section className="catalog" key={cityId || region || 'all'}>
+    <section
+      className={selected ? 'catalog focused-artist' : 'catalog'}
+      key={cityId || region || 'all'}
+    >
+      {selected && (
+        <>
+          <button className="list-return" onClick={backToList}>
+            ← К списку групп
+          </button>
+          <BandCard band={selected} />
+        </>
+      )}
       {(query || genre) && (
         <button
           className="catalog-reset"
@@ -149,14 +160,7 @@ export default function Catalog({
               )}
             </div>
           )}
-          {selected ? (
-            <>
-              <button className="list-return" onClick={backToList}>
-                ← К списку групп
-              </button>
-              <BandCard band={selected} />
-            </>
-          ) : (
+          {!selected &&
             groups.map((x) => (
               <section key={x.city.id}>
                 {!city && (
@@ -169,8 +173,7 @@ export default function Catalog({
                   <BandCard key={b.id} band={b} focus={() => openBand(b)} />
                 ))}
               </section>
-            ))
-          )}
+            ))}
         </>
       ) : (
         <>

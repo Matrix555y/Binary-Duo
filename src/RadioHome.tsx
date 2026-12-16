@@ -86,6 +86,7 @@ export function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
   useEffect(() => {
     if (!radio.playing || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const bars = Array.from(ref.current!.children) as HTMLElement[];
+    const idle = bars.map((b) => b.style.transform);
     let frame = 0,
       last = 0;
     function draw(now: number) {
@@ -95,13 +96,13 @@ export function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
       const a = radio.rhythm.current;
       bars.forEach((b, i) => {
         const v = a?.live ? a.spectrum[Math.floor(4 + i * 1.25)] : 0;
-        b.style.height = v ? Math.round(9 + 82 * v * v) + '%' : '';
+        b.style.transform = a?.live ? 'scaleY(' + (0.09 + 0.82 * v * v) + ')' : idle[i];
       });
     }
     frame = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(frame);
-      bars.forEach((b) => (b.style.height = ''));
+      bars.forEach((b, i) => (b.style.transform = idle[i]));
     };
   }, [radio.playing, paused, radio.rhythm]);
   return (
@@ -110,14 +111,17 @@ export function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
         <i
           key={i}
           style={{
-            height:
+            transform:
+              'scaleY(' +
               Math.round(
                 8 +
                   Math.sin(((i + 1) * Math.PI) / 45) ** 0.65 *
                     (0.35 + 0.65 * Math.sin(i * 0.343 - 1) ** 2) *
                     (0.55 + 0.45 * Math.sin(i * 1.03) ** 2) *
                     95
-              ) + '%',
+              ) /
+                100 +
+              ')',
           }}
         />
       ))}

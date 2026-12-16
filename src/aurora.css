@@ -495,6 +495,7 @@
   align-items: center;
 }
 .radio-space .tune-wave i {
+  transform-origin: center;
   background: linear-gradient(var(--teal), var(--lime));
   box-shadow: none;
 }
@@ -649,7 +650,7 @@
     max-height: 31dvh;
   }
   #root aside.expanded {
-    max-height: 55dvh;
+    max-height: clamp(216px, 100dvh - 425px, 52dvh);
   }
   .modes {
     margin: 0 0 6px;
@@ -1372,8 +1373,32 @@
     font-size: 15px;
     margin-bottom: 8px;
   }
+  .atlas-home .shelf-track button {
+    display: flex;
+    flex-basis: 160px;
+    padding: 6px;
+  }
+  .atlas-home .shelf-track span {
+    padding: 0;
+  }
   .atlas-home .sleeve {
-    height: 76px;
+    height: 53px;
+    width: 53px;
+    border-radius: 8px;
+  }
+  #root aside:has(.focused-artist) .modes {
+    display: none;
+  }
+  .focused-artist .band-card {
+    margin: 0 0 12px;
+    padding: 12px;
+  }
+  .focused-artist .list-return {
+    margin-block: 0;
+    min-height: 40px;
+  }
+  .focused-artist .band-bio {
+    margin-block: 8px;
   }
 }
 
