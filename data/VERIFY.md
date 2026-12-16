@@ -111,3 +111,192 @@
 | ☐ | petyaev | Petyaev-Petyaev | Москва | [Источник](<https://petyaev-petyaev.bandcamp.com/>) | [bandcamp](<https://petyaev-petyaev.bandcamp.com/>) |
 | ☐ | marso | Marso & Gala | Красноярск | [Источник](<https://offworldrecordings.bandcamp.com/album/ofw028-marso-gala-organic-ep>) | [bandcamp](<https://offworldrecordings.bandcamp.com/album/ofw028-marso-gala-organic-ep>) |
 | ☐ | crimson | Crimson Butterfly | Нижний Новгород | [Источник](<https://crimsonbutterfly.bandcamp.com/music>) | [bandcamp](<https://crimsonbutterfly.bandcamp.com/music>) |
+| ☐ | artist-56dbf978e8 | 2H Company | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/2H_Company>) |  |
+| ☐ | artist-831f0fa244 | 3H Company | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/3H_Company>) |  |
+| ☐ | artist-0af5eb9cbf | 4 Позиции Бруно | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/4_%D0%9F%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%B8_%D0%91%D1%80%D1%83%D0%BD%D0%BE>) |  |
+| ☐ | artist-f25474039d | 5sta Family | Москва | [Источник](<https://ru.wikipedia.org/wiki/5sta_Family>) |  |
+| ☐ | artist-f9f8b69231 | 7Б | Воронеж | [Источник](<https://ru.wikipedia.org/wiki/7%D0%91>) |  |
+| ☐ | artist-b34ef9c9a5 | 9-й район | Красноярск | [Источник](<https://ru.wikipedia.org/wiki/9-%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD>) |  |
+| ☐ | artist-c68c6d17e3 | Ay Yola | Уфа | [Источник](<https://ru.wikipedia.org/wiki/Ay_Yola>) |  |
+| ☐ | artist-9cd02cfd85 | Cheese People | Самара | [Источник](<https://ru.wikipedia.org/wiki/Cheese_People>) |  |
+| ☐ | artist-e0448f45c5 | Cydia | Самара | [Источник](<https://ru.wikipedia.org/wiki/Cydia_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-c5a3904152 | Dopeclvb | Уфа | [Источник](<https://ru.wikipedia.org/wiki/Dopeclvb>) | [youtube](<https://youtube.com/dopeclvbworld>) · [vk](<https://vk.ru/dopeclvbworld>) · [website](<https://dopeclvb.world/>) |
+| ☐ | artist-3eff68da49 | Emigstation | Уфа | [Источник](<https://ru.wikipedia.org/wiki/Emigstation>) |  |
+| ☐ | artist-2734faf4d6 | Esse | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/Esse_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-f8f67ff09b | Felice Rivarez | Омск | [Источник](<https://ru.wikipedia.org/wiki/Felice_Rivarez>) |  |
+| ☐ | artist-6f55627081 | Gayazovs Brothers | Казань | [Источник](<https://ru.wikipedia.org/wiki/Gayazovs_Brothers>) |  |
+| ☐ | artist-1da6a58b66 | Grima | Красноярск | [Источник](<https://ru.wikipedia.org/wiki/Grima_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) | [website](<https://grimablackmetal.com/>) |
+| ☐ | artist-d38997f26a | Hot Zex | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/Hot_Zex>) |  |
+| ☐ | artist-663950ddd1 | Ittifaq | Казань | [Источник](<https://ru.wikipedia.org/wiki/Ittifaq>) |  |
+| ☐ | artist-e4a2c52236 | Jukebox trio | Казань | [Источник](<https://ru.wikipedia.org/wiki/Jukebox_trio>) |  |
+| ☐ | artist-559922fea1 | KDRR | Омск | [Источник](<https://ru.wikipedia.org/wiki/KDRR>) |  |
+| ☐ | artist-a714895c4f | Kё | Владивосток | [Источник](<https://ru.wikipedia.org/wiki/K%D1%91>) |  |
+| ☐ | artist-4177d8ae8d | Little Big | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/Little_Big>) | [youtube](<https://www.youtube.com/@littlebig>) · [spotify](<https://open.spotify.com/artist/0pnd3MP2rxAzljR9AqXUJB>) · [website](<https://littlebig.band/>) |
+| ☐ | artist-4d33c9d56d | Motorama | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/Motorama>) |  |
+| ☐ | artist-c56c187b40 | Oxxxymiron | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/Oxxxymiron>) |  |
+| ☐ | artist-b569f9b601 | Ploho | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/Ploho>) |  |
+| ☐ | artist-66bd0a21f1 | Punk TV | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/Punk_TV>) |  |
+| ☐ | artist-c5708eb2f8 | Purple Fog Side | Самара | [Источник](<https://ru.wikipedia.org/wiki/Purple_Fog_Side>) |  |
+| ☐ | artist-ef1a039dff | Roundelay | Самара | [Источник](<https://ru.wikipedia.org/wiki/Roundelay>) |  |
+| ☐ | artist-923020e9ee | Sunchariot | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/Sunchariot>) |  |
+| ☐ | artist-1d287f1537 | Ultar | Красноярск | [Источник](<https://ru.wikipedia.org/wiki/Ultar>) |  |
+| ☐ | artist-511d478665 | Uma2rman | Нижний Новгород | [Источник](<https://ru.wikipedia.org/wiki/Uma2rman>) |  |
+| ☐ | artist-ad985164da | Via Chappa | Уфа | [Источник](<https://ru.wikipedia.org/wiki/Via_Chappa>) |  |
+| ☐ | artist-1c987c401b | VLNY | Самара | [Источник](<https://ru.wikipedia.org/wiki/VLNY>) |  |
+| ☐ | artist-f7567e4cff | Абвиотура | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%B1%D0%B2%D0%B8%D0%BE%D1%82%D1%83%D1%80%D0%B0>) |  |
+| ☐ | artist-ddcf46a091 | Автограф | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-dd53412619 | Адриан и Александр | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%B4%D1%80%D0%B8%D0%B0%D0%BD_%D0%B8_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80>) |  |
+| ☐ | artist-7a6e4d498d | Азъ | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%B7%D1%8A_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-0f8f8a998b | Аквариум | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BA%D0%B2%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) | [website](<https://bg-aquarium.com/ru>) |
+| ☐ | artist-61db71e77c | Алла Пугачёва | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%BB%D0%B0_%D0%9F%D1%83%D0%B3%D0%B0%D1%87%D1%91%D0%B2%D0%B0>) |  |
+| ☐ | artist-7af6940d3c | Амега | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BC%D0%B5%D0%B3%D0%B0>) |  |
+| ☐ | artist-77ab61c94d | Аминь | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BC%D0%B8%D0%BD%D1%8C_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-e38ad3033d | Анархия | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B0%D1%80%D1%85%D0%B8%D1%8F_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-7e9d3964e7 | Анна Ворфоломеева | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%BD%D0%B0_%D0%92%D0%BE%D1%80%D1%84%D0%BE%D0%BB%D0%BE%D0%BC%D0%B5%D0%B5%D0%B2%D0%B0>) |  |
+| ☐ | artist-52fc1dd42d | Апрельский марш | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BF%D1%80%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D1%88>) |  |
+| ☐ | artist-bdb63e45bd | Аракс | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B0%D0%BA%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-8790a08ecb | Аркона | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%BA%D0%BE%D0%BD%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-da2af67de4 | Артек Электроника | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%80%D1%82%D0%B5%D0%BA_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0>) |  |
+| ☐ | artist-2ceea42291 | Артерия | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%80%D1%82%D0%B5%D1%80%D0%B8%D1%8F_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-64257a372e | Артур Беркут | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%80%D1%82%D1%83%D1%80_%D0%91%D0%B5%D1%80%D0%BA%D1%83%D1%82_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-66672db721 | АукцЫон | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%83%D0%BA%D1%86%D0%AB%D0%BE%D0%BD>) |  |
+| ☐ | artist-1de1315fef | Ауткаст | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D1%83%D1%82%D0%BA%D0%B0%D1%81%D1%82>) |  |
+| ☐ | artist-6d748fadaa | Банд’Эрос | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%BD%D0%B4%E2%80%99%D0%AD%D1%80%D0%BE%D1%81>) |  |
+| ☐ | artist-03edcbc460 | Банда четырёх | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%BD%D0%B4%D0%B0_%D1%87%D0%B5%D1%82%D1%8B%D1%80%D1%91%D1%85_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-6e6a04345d | Барто | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%80%D1%82%D0%BE_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-0009bc4eca | Баста | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%81%D1%82%D0%B0_(%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82)>) | [website](<https://bastatickets.ru/>) |
+| ☐ | artist-990e81d390 | Башня Rowan | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%88%D0%BD%D1%8F_Rowan>) |  |
+| ☐ | artist-784056f097 | Беz Фанатиzма | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B5z_%D0%A4%D0%B0%D0%BD%D0%B0%D1%82%D0%B8z%D0%BC%D0%B0>) |  |
+| ☐ | artist-9af7746f29 | Белла Риасс | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D0%BB%D0%B0_%D0%A0%D0%B8%D0%B0%D1%81%D1%81>) | [youtube](<https://www.youtube.com/@BellaRiass>) · [spotify](<https://open.spotify.com/artist/3hs1PEXvKOM6eVrSC3hnN2>) · [vk](<https://vk.com/tabellariass>) · [telegram](<https://t.me/BellaRiass>) · [website](<https://bellariass.com/>) |
+| ☐ | artist-11b11cd3ed | Бис-Квит | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D1%81-%D0%9A%D0%B2%D0%B8%D1%82>) |  |
+| ☐ | artist-91c1f4084b | Братья Улыбайте | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D1%80%D0%B0%D1%82%D1%8C%D1%8F_%D0%A3%D0%BB%D1%8B%D0%B1%D0%B0%D0%B9%D1%82%D0%B5>) |  |
+| ☐ | artist-eec251fa00 | Буготак | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%B3%D0%BE%D1%82%D0%B0%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-0a7a8c4436 | Буерак | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%B5%D1%80%D0%B0%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-3b355b9d1f | Бург-Оркестр | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B3-%D0%9E%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80>) |  |
+| ☐ | artist-fd02d6116b | Бутырка | Воронеж | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%82%D1%8B%D1%80%D0%BA%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-b914ca09c8 | ВИА Волга-Волга | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%92%D0%98%D0%90_%D0%92%D0%BE%D0%BB%D0%B3%D0%B0-%D0%92%D0%BE%D0%BB%D0%B3%D0%B0>) | [yandexMusic](<https://music.yandex.ru/artist/3478499>) · [vkMusic](<https://vk.ru/artist/6753100188577759831>) · [vk](<https://vk.ru/viavolgavolga>) · [telegram](<https://t.me/via_volgavolga>) · [website](<https://volga-volga.band/>) |
+| ☐ | artist-bd5b60eb46 | Внезапный сыч | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%92%D0%BD%D0%B5%D0%B7%D0%B0%D0%BF%D0%BD%D1%8B%D0%B9_%D1%81%D1%8B%D1%87>) |  |
+| ☐ | artist-2a583e6143 | Выход | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%92%D1%8B%D1%85%D0%BE%D0%B4_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-03cb98483f | ГАФТ | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D0%90%D0%A4%D0%A2_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-65ba29171a | Год Змеи | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%B4_%D0%97%D0%BC%D0%B5%D0%B8_(%D1%80%D0%BE%D0%BA-%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-47b0b42397 | Горшенев | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%80%D1%88%D0%B5%D0%BD%D0%B5%D0%B2_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) | [youtube](<https://www.youtube.com/channel/UCFq49ivT4GaT0FPGvj4WJ3Q>) · [vk](<https://vk.ru/gorshenev_official>) · [telegram](<https://t.me/gorshenev_official>) · [website](<https://www.gorshenev.ru/>) |
+| ☐ | artist-f1b7b2d77d | Гости из будущего | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D1%81%D1%82%D0%B8_%D0%B8%D0%B7_%D0%B1%D1%83%D0%B4%D1%83%D1%89%D0%B5%D0%B3%D0%BE>) |  |
+| ☐ | artist-c1383cc8ee | Градусы | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D0%B4%D1%83%D1%81%D1%8B_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-44a166a9ea | Грани | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D0%BD%D0%B8_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-305e2817d8 | Два самолёта | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B2%D0%B0_%D1%81%D0%B0%D0%BC%D0%BE%D0%BB%D1%91%D1%82%D0%B0>) |  |
+| ☐ | artist-fb6feb3625 | Двойная сплошная | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B2%D0%BE%D0%B9%D0%BD%D0%B0%D1%8F_%D1%81%D0%BF%D0%BB%D0%BE%D1%88%D0%BD%D0%B0%D1%8F>) |  |
+| ☐ | artist-f77bc5ac5a | Декабрь | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8C_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-39c87a50c3 | Дельфин | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD_(%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%D0%BD%D1%82)>) |  |
+| ☐ | artist-3f33e0d932 | Дети | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%82%D0%B8_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-2b9401981c | Детский царь | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D1%86%D0%B0%D1%80%D1%8C>) |  |
+| ☐ | artist-154dec87d1 | Джан Ку | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%B6%D0%B0%D0%BD_%D0%9A%D1%83>) |  |
+| ☐ | artist-4bd66a8132 | Дом Кукол | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BC_%D0%9A%D1%83%D0%BA%D0%BE%D0%BB>) |  |
+| ☐ | artist-081c85ef80 | Дора | Саратов | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D1%80%D0%B0_(%D0%BF%D0%B5%D0%B2%D0%B8%D1%86%D0%B0)>) |  |
+| ☐ | artist-6dff25d618 | Александр Дёмин | Владивосток | [Источник](<https://ru.wikipedia.org/wiki/%D0%94%D1%91%D0%BC%D0%B8%D0%BD,_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D0%B8%D1%87>) |  |
+| ☐ | artist-f33ef719c2 | Ева | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%95%D0%B2%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-cf785fcae9 | Зазеркалье | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B7%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D1%8C%D0%B5_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-11c85c620d | Западъ | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D1%8A>) |  |
+| ☐ | artist-8e78017e5b | Записки Мёртвого Человека | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8_%D0%9C%D1%91%D1%80%D1%82%D0%B2%D0%BE%D0%B3%D0%BE_%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D0%B0>) |  |
+| ☐ | artist-72e1c8584f | Запрещённые барабанщики | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BF%D1%80%D0%B5%D1%89%D1%91%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B1%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D0%BD%D1%89%D0%B8%D0%BA%D0%B8>) |  |
+| ☐ | artist-f084a56b28 | Заточка | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D1%82%D0%BE%D1%87%D0%BA%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-644e8cd65f | Земфира | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%B5%D0%BC%D1%84%D0%B8%D1%80%D0%B0>) |  |
+| ☐ | artist-01f4f86e7b | Злой Дух | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%97%D0%BB%D0%BE%D0%B9_%D0%94%D1%83%D1%85_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-76014a19bb | Иван Кайф | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%98%D0%B2%D0%B0%D0%BD_%D0%9A%D0%B0%D0%B9%D1%84>) | [vk](<https://m.vk.com/ivan_kaif>) |
+| ☐ | artist-cab7acb887 | Иванушки International | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%98%D0%B2%D0%B0%D0%BD%D1%83%D1%88%D0%BA%D0%B8_International>) |  |
+| ☐ | artist-e9d5c45a6f | Кабинет | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0,_%D0%A1%D0%B2%D0%B5%D1%80%D0%B4%D0%BB%D0%BE%D0%B2%D1%81%D0%BA)>) |  |
+| ☐ | artist-c0adde61e5 | КАИР | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%90%D0%98%D0%A0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-644d0823cd | Каталог | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-6b6079ee81 | Кипелов | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%BF%D0%B5%D0%BB%D0%BE%D0%B2_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-a1eb482a54 | Кирпичи | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%80%D0%BF%D0%B8%D1%87%D0%B8_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-c6cda1ed30 | Кис-кис | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%81-%D0%BA%D0%B8%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-5a3b39b55e | Клава Кока | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%BB%D0%B0%D0%B2%D0%B0_%D0%9A%D0%BE%D0%BA%D0%B0>) |  |
+| ☐ | artist-cb3c368672 | Коммунизм | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B8%D0%B7%D0%BC_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-827e8d22cd | Комсомольск | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D1%8C%D1%81%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) | [vk](<https://m.vk.com/public146253535>) |
+| ☐ | artist-0da99740ec | Контора Кука | Самара | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BD%D1%82%D0%BE%D1%80%D0%B0_%D0%9A%D1%83%D0%BA%D0%B0>) |  |
+| ☐ | artist-3782721e3c | Крематорий | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D0%B9_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-ae8d8b8403 | Кровосток | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%BE%D0%BA>) |  |
+| ☐ | artist-7695691f1b | Кукрыниксы | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%BA%D1%80%D1%8B%D0%BD%D0%B8%D0%BA%D1%81%D1%8B_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-b648d47f29 | Курара | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D1%80%D0%B0%D1%80%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-4001c41801 | Лакмус | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D0%BA%D0%BC%D1%83%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-9948456b76 | Лауд | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%9B%D0%B0%D1%83%D0%B4_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-b4c165c92c | Ленинград | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-797b9035c2 | Лицей | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D1%86%D0%B5%D0%B9_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-e9f369431d | МакSим | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BAS%D0%B8%D0%BC>) |  |
+| ☐ | artist-96b7fad866 | Андрей Макаревич | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%B5%D0%B2%D0%B8%D1%87,_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%92%D0%B0%D0%B4%D0%B8%D0%BC%D0%BE%D0%B2%D0%B8%D1%87>) | [youtube](<https://www.youtube.com/channel/UCJgCQVO2USCKkMTr4VE-fTg>) · [spotify](<https://open.spotify.com/artist/4vublvsxLvJXGY1lRXitR1>) · [website](<https://www.andreymakarevich.com/>) |
+| ☐ | artist-0069b5a972 | МанифестЪ | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BD%D0%B8%D1%84%D0%B5%D1%81%D1%82%D0%AA>) |  |
+| ☐ | artist-0d0ffba93d | Мегаполис | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B3%D0%B0%D0%BF%D0%BE%D0%BB%D0%B8%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-4494e2d9b2 | Медвежий угол | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B6%D0%B8%D0%B9_%D1%83%D0%B3%D0%BE%D0%BB_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-bc73dd2726 | Мираж | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D1%80%D0%B0%D0%B6_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-2487cca0fd | Монеточка | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B5%D1%82%D0%BE%D1%87%D0%BA%D0%B0>) | [website](<https://monetochka.world/>) |
+| ☐ | artist-25e2b9b018 | Мужчины в металле | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B6%D1%87%D0%B8%D0%BD%D1%8B_%D0%B2_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B5>) |  |
+| ☐ | artist-b095d28f7e | Наадя | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B0%D0%B4%D1%8F>) | [website](<https://naadya.com/>) |
+| ☐ | artist-20ff00d3f8 | Настя | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%81%D1%82%D1%8F_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-5ac17396a2 | Nautilus Pompilius | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%83%D1%82%D0%B8%D0%BB%D1%83%D1%81_%D0%9F%D0%BE%D0%BC%D0%BF%D0%B8%D0%BB%D0%B8%D1%83%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-5ab1118ab7 | Несчастный случай | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D1%81%D1%87%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B9_%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) | [yandexMusic](<https://music.yandex.ru/artist/218079/albums>) · [vk](<https://vk.com/nsmusicband>) · [telegram](<https://t.me/nsmusicband>) · [website](<https://nsmusicband.ru/>) |
+| ☐ | artist-9c731b621a | Новые Европейцы | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5_%D0%95%D0%B2%D1%80%D0%BE%D0%BF%D0%B5%D0%B9%D1%86%D1%8B_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-8803ace932 | Ночные снайперы | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D1%81%D0%BD%D0%B0%D0%B9%D0%BF%D0%B5%D1%80%D1%8B>) |  |
+| ☐ | artist-00b23f25c8 | Озоновый слой | Красноярск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9E%D0%B7%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9_%D1%81%D0%BB%D0%BE%D0%B9_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-db93d90172 | Паранойя и Ангедония | Красноярск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BD%D0%BE%D0%B9%D1%8F_%D0%B8_%D0%90%D0%BD%D0%B3%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%8F>) |  |
+| ☐ | artist-f4879b81e5 | Пасош | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%81%D0%BE%D1%88>) | [vk](<https://m.vk.com/public67210474>) |
+| ☐ | artist-8bafe16747 | Пекин Роу-Роу | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD_%D0%A0%D0%BE%D1%83-%D0%A0%D0%BE%D1%83>) |  |
+| ☐ | artist-1ad3713856 | Песочные люди | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%81%D0%BE%D1%87%D0%BD%D1%8B%D0%B5_%D0%BB%D1%8E%D0%B4%D0%B8>) |  |
+| ☐ | artist-1389da01f5 | Пик Клаксон | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BA_%D0%9A%D0%BB%D0%B0%D0%BA%D1%81%D0%BE%D0%BD>) |  |
+| ☐ | artist-0e124919b6 | Пикник | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BA%D0%BD%D0%B8%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-2e3b648acd | Пилот | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%BB%D0%BE%D1%82_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-fb6825be93 | Полина Гагарина | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D0%B8%D0%BD%D0%B0_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0>) | [vk](<https://vk.com/polinagagarina>) · [website](<https://gagarina.com/>) |
+| ☐ | artist-3935d3ac61 | Полковник и однополчане | Нижний Новгород | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D0%BA%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA_%D0%B8_%D0%BE%D0%B4%D0%BD%D0%BE%D0%BF%D0%BE%D0%BB%D1%87%D0%B0%D0%BD%D0%B5>) |  |
+| ☐ | artist-c287458489 | Порез на Собаке | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%80%D0%B5%D0%B7_%D0%BD%D0%B0_%D0%A1%D0%BE%D0%B1%D0%B0%D0%BA%D0%B5>) |  |
+| ☐ | artist-33bd452f83 | Посев | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%81%D0%B5%D0%B2_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-b0d8ea763c | Проверено | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE>) |  |
+| ☐ | artist-2817f75535 | Промышленная архитектура | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-fb8adb8507 | Проходной Двор | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9_%D0%94%D0%B2%D0%BE%D1%80>) |  |
+| ☐ | artist-53d0667e88 | Путти | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%82%D0%B8_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-7384426e54 | Рабфак | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D0%B1%D1%84%D0%B0%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-7544b55f5b | Сансара | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D1%81%D0%B0%D1%80%D0%B0_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-2849e7b81f | Самое Большое Простое Число | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%91%D0%9F%D0%A7>) | [youtube](<https://www.youtube.com/@sbp4band/videos>) · [spotify](<https://open.spotify.com/artist/0DF1d45pNEowrh7UXKvJWJ>) · [website](<https://sbp4.com/>) |
+| ☐ | artist-77d545e6f9 | Светотень | Уфа | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B5%D1%82%D0%BE%D1%82%D0%B5%D0%BD%D1%8C_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-84f57b72bd | Свидание | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%B8%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-a2261784b2 | Северный флот | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%A4%D0%BB%D0%BE%D1%82_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-6381637762 | Serebro | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%BE_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-262f71f2c2 | Сибирский диксиленд | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B8%D0%BA%D1%81%D0%B8%D0%BB%D0%B5%D0%BD%D0%B4>) |  |
+| ☐ | artist-6019ae2a01 | Slava Marlow | Новосибирск | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%BB%D0%B0%D0%B2%D0%B0_%D0%9C%D0%B0%D1%80%D0%BB%D0%BE%D1%83>) |  |
+| ☐ | artist-1ad58be6cf | Смысловые галлюцинации | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%BC%D1%8B%D1%81%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5_%D0%B3%D0%B0%D0%BB%D0%BB%D1%8E%D1%86%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D0%B8>) |  |
+| ☐ | artist-5df8ea2fa3 | Собаки Качалова | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%B0%D0%BA%D0%B8_%D0%9A%D0%B0%D1%87%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0>) | [vk](<https://m.vk.com/sobaki_kachalova>) |
+| ☐ | artist-4de50508b2 | Солдаты бетонной лирики | Самара | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BB%D0%B4%D0%B0%D1%82%D1%8B_%D0%B1%D0%B5%D1%82%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9_%D0%BB%D0%B8%D1%80%D0%B8%D0%BA%D0%B8>) |  |
+| ☐ | artist-d367ce384e | Станционный смотритель | Самара | [Источник](<https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-35dc5df333 | Там! Нет Ничего | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%BC%21_%D0%9D%D0%B5%D1%82_%D0%9D%D0%B8%D1%87%D0%B5%D0%B3%D0%BE>) |  |
+| ☐ | artist-16264f2af0 | Тараканы! | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D1%80%D0%B0%D0%BA%D0%B0%D0%BD%D1%8B%21>) |  |
+| ☐ | artist-e8fb56c5bc | Тату | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D1%82%D1%83_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-dc4f47238a | Технология | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-693d89fee3 | Типичный ритм | Нижний Новгород | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%B8%D1%87%D0%BD%D1%8B%D0%B9_%D1%80%D0%B8%D1%82%D0%BC>) |  |
+| ☐ | artist-4de6dc3cb1 | Точка отрыва | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D1%87%D0%BA%D0%B0_%D0%BE%D1%82%D1%80%D1%8B%D0%B2%D0%B0>) |  |
+| ☐ | artist-316fa30118 | Трек | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B5%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-3557dd37fd | Туманный стон | Владивосток | [Источник](<https://ru.wikipedia.org/wiki/%D0%A2%D1%83%D0%BC%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D1%82%D0%BE%D0%BD>) |  |
+| ☐ | artist-9ca93afff4 | Ультраполярное вторжение | Нижний Новгород | [Источник](<https://ru.wikipedia.org/wiki/%D0%A3%D0%BB%D1%8C%D1%82%D1%80%D0%B0%D0%BF%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5_%D0%B2%D1%82%D0%BE%D1%80%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-72b3f8029a | Pharaoh | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D1%80%D0%B0%D0%BE%D0%BD_(%D1%80%D1%8D%D0%BF%D0%B5%D1%80)>) |  |
+| ☐ | artist-bfa3ebfd14 | Фруктовый кефир | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D1%83%D0%BA%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%B5%D1%84%D0%B8%D1%80_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-96c95a781c | Хадн дадн | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%B4%D0%BD_%D0%B4%D0%B0%D0%B4%D0%BD>) |  |
+| ☐ | artist-4bce11da4f | Хлеб | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%A5%D0%BB%D0%B5%D0%B1_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-5a4ffbb1f1 | Холи | Казань | [Источник](<https://ru.wikipedia.org/wiki/%D0%A5%D0%BE%D0%BB%D0%B8_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-6ad1dc4c68 | Хроноп | Нижний Новгород | [Источник](<https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%BE%D0%BD%D0%BE%D0%BF>) |  |
+| ☐ | artist-b9bbb69ee7 | Виктор Цой | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A6%D0%BE%D0%B9,_%D0%92%D0%B8%D0%BA%D1%82%D0%BE%D1%80_%D0%A0%D0%BE%D0%B1%D0%B5%D1%80%D1%82%D0%BE%D0%B2%D0%B8%D1%87>) |  |
+| ☐ | artist-3043ebdb2a | Цыганята и Я с Ильича | Омск | [Источник](<https://ru.wikipedia.org/wiki/%D0%A6%D1%8B%D0%B3%D0%B0%D0%BD%D1%8F%D1%82%D0%B0_%D0%B8_%D0%AF_%D1%81_%D0%98%D0%BB%D1%8C%D0%B8%D1%87%D0%B0>) |  |
+| ☐ | artist-a4cfa31405 | Чайф | Екатеринбург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D0%B9%D1%84>) |  |
+| ☐ | artist-0eda31a291 | Час пик | Самара | [Источник](<https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D1%81_%D0%BF%D0%B8%D0%BA_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-61ab0491c8 | Чебоза | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%A7%D0%B5%D0%B1%D0%BE%D0%B7%D0%B0>) |  |
+| ☐ | artist-6bf4f23d74 | Чиж & Co | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D0%B6_%26_Co>) |  |
+| ☐ | artist-63f0f11197 | Электрофорез | Санкт-Петербург | [Источник](<https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B5%D0%B7_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-993a4f4285 | Элен | Ростов-на-Дону | [Источник](<https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D0%B5%D0%BD_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-982bd5463e | Эпидемия | Москва | [Источник](<https://ru.wikipedia.org/wiki/%D0%AD%D0%BF%D0%B8%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-0aac54131a | Noize MC | Ярцево | [Источник](<https://ru.wikipedia.org/wiki/Noize_MC>) |  |
+| ☐ | artist-a70d77e2dc | Wildways | Брянск | [Источник](<https://ru.wikipedia.org/wiki/Wildways>) |  |
+| ☐ | artist-865205b18f | Альянс | Кострома | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D1%8C%D1%8F%D0%BD%D1%81_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)>) |  |
+| ☐ | artist-a0b3ca0098 | Ангел НеБес | Тула | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B3%D0%B5%D0%BB_%D0%9D%D0%B5%D0%91%D0%B5%D1%81>) |  |
+| ☐ | artist-40fa243bac | АнимациЯ | Чистополь | [Источник](<https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D0%AF>) | [yandexMusic](<https://music.yandex.ru/artist/11170669>) · [youtube](<https://www.youtube.com/channel/UCPPw2asWAEzU6ZEotzZTYTg>) · [spotify](<https://open.spotify.com/artist/5GIvDfiBo3998zS4DsXqqP>) · [vk](<https://vk.com/animaciyainfo>) · [telegram](<https://t.me/s/animaciyaband>) · [website](<https://animaciya.online/>) |
+| ☐ | artist-d5048b3065 | Дима Билан | Усть-Джегута | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%BB%D0%B0%D0%BD,_%D0%94%D0%B8%D0%BC%D0%B0>) |  |
+| ☐ | artist-5435f78648 | Найк Борзов | Видное | [Источник](<https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D1%80%D0%B7%D0%BE%D0%B2,_%D0%9D%D0%B0%D0%B9%D0%BA>) |  |
+| ☐ | artist-85da07f20f | Великие Октябри | Тюмень | [Источник](<https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B5_%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D0%B8>) |  |
+| ☐ | artist-3c61265856 | Егор Крид | Пенза | [Источник](<https://ru.wikipedia.org/wiki/%D0%95%D0%B3%D0%BE%D1%80_%D0%9A%D1%80%D0%B8%D0%B4>) |  |
+| ☐ | artist-2512f53d65 | Мот | Крымск | [Источник](<https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%82_(%D1%80%D1%8D%D0%BF%D0%B5%D1%80)>) |  |
+| ☐ | artist-42fadd7f70 | Хаски | Иркутск | [Источник](<https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D1%81%D0%BA%D0%B8_(%D1%80%D1%8D%D0%BF%D0%B5%D1%80)>) |  |
+| ☐ | artist-917921d4da | Shaman | Новомосковск | [Источник](<https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D0%BC%D0%B0%D0%BD_(%D0%BF%D0%B5%D0%B2%D0%B5%D1%86)>) | [website](<https://shamanofficial.ru/>) |

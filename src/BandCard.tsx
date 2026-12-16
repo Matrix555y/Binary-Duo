@@ -63,6 +63,7 @@ export default function BandCard({ band, focus }: { band: Band; focus?: () => vo
         )}
       </h3>
       <p className="band-bio">{band.description}</p>
+      {!band.verified && <small className="crumb">Данные ожидают проверки команды</small>}
       <div>
         {Object.entries(linkNames).map(([key, title]) => {
           const url = band.links[key as keyof typeof linkNames];

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 
+const artists = JSON.parse(await readFile('src/data/bands.json', 'utf8'));
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 let browser;
 try {
@@ -131,8 +132,21 @@ try {
       await page.getByRole('button', { name: 'Приблизить' }).click();
       await page.reload();
       await page.getByRole('button', { name: 'Хип-хоп', exact: true }).click();
-      await page.getByRole('button', { name: /Хип-хоп · 5 из 107.*Все группы/ }).click();
-      assert.deepEqual(await page.locator('.catalog .summary b').allTextContents(), ['27', '107']);
+      await page
+        .getByRole('button', {
+          name: new RegExp(
+            'Хип-хоп · ' +
+              artists.filter((b) => b.genre === 'hiphop').length +
+              ' из ' +
+              artists.length +
+              '.*Все группы'
+          ),
+        })
+        .click();
+      assert.deepEqual(await page.locator('.catalog .summary b').allTextContents(), [
+        String(new Set(artists.map((b) => b.cityId)).size),
+        String(artists.length),
+      ]);
       await page.getByRole('button', { name: 'Презентация', exact: true }).waitFor();
       await page.getByRole('button', { name: 'Быстрые команды' }).click();
       await page.getByRole('button', { name: 'Презентация без звука' }).click();
