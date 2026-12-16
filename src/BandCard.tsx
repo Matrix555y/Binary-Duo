@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent } from 'react';
 import { Like, SearchLinks } from './Favorites';
+import { Sleeve } from './ArtistShelf';
 import CatalogLink from './CatalogLink';
 import Icon from './Icon';
 import { contactHref } from './lib/contact';
@@ -18,7 +19,7 @@ const linkNames = {
   community: 'Сообщество Bandcamp',
 } as const;
 
-export default function BandCard({ band }: { band: Band }) {
+export default function BandCard({ band, focus }: { band: Band; focus?: () => void }) {
   const glow = useRef<HTMLSpanElement>(null);
   function follow(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -45,17 +46,23 @@ export default function BandCard({ band }: { band: Band }) {
       }}
     >
       <span className="card-glow" ref={glow} aria-hidden="true" />
-      <span className="card-mark">
-        <Icon name="record" />
-      </span>
+      <Sleeve band={band} />
       <Like item={{ kind: 'band', id: 'band:' + band.id, name: band.name }} />
       <p className="genre">
         <i style={{ background: GENRES[band.genre][1] }} />
         {cities.find((city) => city.id === band.cityId)?.name} · {GENRES[band.genre][0]}
         {band.formedYear && ' · с ' + band.formedYear}
       </p>
-      <h3>{band.name}</h3>
-      <p>{band.description}</p>
+      <h3>
+        {focus ? (
+          <button onClick={focus} aria-label={'Подробнее · ' + band.name}>
+            {band.name} <Icon name="arrow" />
+          </button>
+        ) : (
+          band.name
+        )}
+      </h3>
+      <p className="band-bio">{band.description}</p>
       <div>
         {Object.entries(linkNames).map(([key, title]) => {
           const url = band.links[key as keyof typeof linkNames];
@@ -75,7 +82,7 @@ export default function BandCard({ band }: { band: Band }) {
           target="_blank"
           rel="noreferrer"
         >
-          Написать группе ↗
+          <Icon name="arrow" /> Написать группе
         </a>
       )}
       {band.sourceUrl && (

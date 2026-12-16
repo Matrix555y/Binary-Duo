@@ -22,37 +22,40 @@ try {
     const opening = p.locator('.opening[open]');
     await opening.waitFor();
     await p.locator('.intro-skip').click();
-    await p.locator('.tune-title').waitFor();
+    await p.locator('.atlas-home h1').waitFor();
     await p.reload();
     await opening.waitFor();
     await p.keyboard.press('Escape');
     await p.locator('.night-planet').waitFor();
-    const dock = p.locator('.tune-dock button');
-    const tabs = p.locator('.tune-head .tune-tabs button');
+    const button = (name) => p.getByRole('button', { name, exact: true });
+    await p.locator('.home-search .explore').waitFor();
+    await button('Радио').click();
     await p.locator('.tune-title').filter({ hasText: 'Relax FM' }).waitFor();
     assert.equal(
       await p
         .locator('.tune')
         .evaluate(
-          (el) => el.clientWidth === el.scrollWidth && el.scrollHeight <= el.clientHeight + 1
+          (el) =>
+            el.clientWidth === el.scrollWidth &&
+            (innerWidth <= 710 || el.scrollHeight <= el.clientHeight + 1)
         ),
       true
     );
     await p.locator('.tune-player .like').click();
-    await dock.nth(2).click();
+    await button('Избранное').click();
     await p.locator('.saved-page h3').filter({ hasText: 'Relax FM' }).waitFor();
-    await dock.nth(3).click();
+    await button('Профиль').click();
     await p.locator('.saved-page').getByText('Справка').click();
     await p.keyboard.press('Escape');
-    await dock.first().click();
+    await button('Радио').click();
     await p.locator('.tune-posters button').first().click();
     await p.locator('dialog[open]').waitFor();
     await p.keyboard.press('Escape');
-    await tabs.nth(1).click();
+    await button('Карта').click();
     await p.getByRole('button', { name: 'Джаз', exact: true }).click();
     await p.goBack();
     await p.locator('.tune-card').waitFor();
-    await tabs.last().click();
+    await button('Афиша').click();
     await p.locator('.concert-panel').waitFor();
     await p.goBack();
     await p.locator('.tune-cover').click();

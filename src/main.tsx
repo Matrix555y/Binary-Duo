@@ -7,6 +7,7 @@ import App from './App';
 import './style.css';
 import './tune.css';
 import './atlas.css';
+import './aurora.css';
 import icon from './assets/favicon.svg?inline';
 document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
 if (lightweight) document.documentElement.classList.add('lightweight');
@@ -15,7 +16,7 @@ function renderLocation() {
   root.render(<App key={location.hash} />);
 }
 window.addEventListener('hashchange', () => {
-  if (location.hash && !/^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash))
+  if (location.hash && !/^#(home|map|music|radio|concerts|profile|favorites)$/.test(location.hash))
     renderLocation();
 });
 renderLocation();

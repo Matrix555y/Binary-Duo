@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as T from 'three';
 import { disposeTree, vec } from './visualizer/universe/stage';
 import { surface, tau } from './visualizer/scenes/art';
+import { cities } from './lib/data';
 import { lightweight } from './lib/device';
 import type { Station } from './lib/radio';
 import type { useRadio } from './useRadio';
@@ -18,6 +19,7 @@ function coordinates(lon: number, lat: number) {
 }
 
 type Props = {
+  discovery?: boolean;
   radio: ReturnType<typeof useRadio>;
   station?: Station;
   paused: boolean;
@@ -154,6 +156,7 @@ export default function NightPlanet(props: Props) {
     orbits[0].pin.parent!.add(eq);
     const marker = new T.Group();
     globe.add(marker);
+    marker.visible = false;
     const glow = shine(marker, '#d7ff32', 0.44);
     const beam = new T.Mesh(
       new T.CylinderGeometry(0.004, 0.008, 0.38, 16),
@@ -194,6 +197,59 @@ export default function NightPlanet(props: Props) {
     const dots = Array.from({ length: 36 }, (_, i) =>
       shine(pinLights, ['#ffc166', '#8a99ff', '#ff79dc'][i % 3], 0.066)
     );
+    if (current.current.discovery) {
+      cities.forEach(({ lon, lat }, i) => {
+        const p = coordinates(lon, lat);
+        const hue = ['#d9ff45', '#3affdf', '#c286ff'][i % 3];
+        const node = shine(globe, hue, i < 8 ? 0.17 : 0.06);
+        node.position.copy(p).multiplyScalar(1.01);
+        const disk = new T.Mesh(
+          new T.RingGeometry(0.019, 0.024, 36),
+          new T.MeshBasicMaterial({ color: hue, transparent: true, opacity: 0.8 })
+        );
+        disk.position.copy(node.position);
+        disk.quaternion.setFromUnitVectors(vec(0, 0, 1), p);
+        if (i >= 8) disk.scale.setScalar(0.52);
+        globe.add(disk);
+        if (i < 8) {
+          const beacon = new T.Mesh(
+            new T.CylinderGeometry(0.002, 0.007, 0.13, 8),
+            new T.MeshBasicMaterial({ color: hue })
+          );
+          beacon.position.copy(p).multiplyScalar(1.07);
+          beacon.quaternion.setFromUnitVectors(vec(0, 1, 0), p);
+          globe.add(beacon);
+        }
+      });
+      void import('./globeLayers')
+        .then(({ regions }) => {
+          if (disposed) return;
+          const pairs: T.Vector3[] = [];
+          for (const f of regions.features) {
+            const geo = f.geometry;
+            const polys =
+              geo.type === 'Polygon'
+                ? [geo.coordinates]
+                : geo.type === 'MultiPolygon'
+                  ? geo.coordinates
+                  : [];
+            for (const [ring] of polys)
+              for (let i = 1; i < ring.length; i++) {
+                pairs.push(
+                  coordinates(ring[i - 1][0], ring[i - 1][1]).multiplyScalar(1.002),
+                  coordinates(ring[i][0], ring[i][1]).multiplyScalar(1.002)
+                );
+              }
+          }
+          globe.add(
+            new T.LineSegments(
+              new T.BufferGeometry().setFromPoints(pairs),
+              new T.LineBasicMaterial({ color: '#3affe3', transparent: true, opacity: 0.55 })
+            )
+          );
+        })
+        .catch(() => {});
+    }
     const halo = new T.Mesh(
       new T.SphereGeometry(1.19, 96, 64),
       new T.ShaderMaterial({
@@ -212,7 +268,7 @@ export default function NightPlanet(props: Props) {
         h = el.clientHeight;
       if (!w || !h) return;
       camera.aspect = w / h;
-      camera.position.z = Math.max(3.43, 3.8 / camera.aspect);
+      camera.position.z = Math.max(current.current.discovery ? 3.11 : 3.34, 3.55 / camera.aspect);
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(devicePixelRatio, lightweight ? 1.5 : 2));
       renderer.setSize(w, h, false);
@@ -220,12 +276,12 @@ export default function NightPlanet(props: Props) {
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     resize();
-    let lon = 38,
-      lat = 27,
-      fromLon = 38,
-      fromLat = 27,
-      toLon = 38,
-      toLat = 27,
+    let lon = 82,
+      lat = 51,
+      fromLon = 82,
+      fromLat = 51,
+      toLon = 82,
+      toLat = 51,
       travel = 1,
       selected = '',
       time = 0,
@@ -285,6 +341,8 @@ export default function NightPlanet(props: Props) {
         a = radio.rhythm.current;
       const reduced = calm();
       time += reduced ? 0 : dt * (0.7 + (a?.energy ?? 0));
+      marker.visible = !!station;
+      pinLights.visible = !!station;
       if (station && selected !== station.stationuuid) {
         fromLon = lon + offset;
         fromLat = lat;
@@ -378,7 +436,9 @@ export default function NightPlanet(props: Props) {
     <canvas
       ref={canvas}
       className="night-planet"
-      aria-label="Ночная Земля. Выбрать радиостанцию"
+      aria-label={
+        !props.discovery ? 'Ночная Земля. Выбрать радиостанцию' : 'Открыть карту артистов'
+      }
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {

@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
-import { cities } from './lib/data';
+import { ArtistShelf } from './ArtistShelf';
+import SearchBox from './SearchBox';
+import { bands, byCity, GENRES, type Band, cities } from './lib/data';
 import { stationCountry, type Station } from './lib/radio';
 import type { useRadio } from './useRadio';
 import { palettes, type useStudioPreferences } from './useStudioPreferences';
@@ -10,12 +12,14 @@ import cover from './assets/cover.jpg';
 import { sky } from './visualizer/scenes/art';
 
 const NightPlanet = lazy(() => import('./NightPlanet'));
-export type Page = 'radio' | 'map' | 'music' | 'concerts' | 'favorites' | 'profile';
+export type Page =
+  'home' | 'streets' | 'radio' | 'map' | 'music' | 'concerts' | 'favorites' | 'profile';
 export function currentPage(): Page {
   const id = location.hash.slice(1);
   if (id.startsWith('orbit=')) return 'favorites';
-  if (['map', 'music', 'concerts', 'favorites', 'profile'].includes(id)) return id as Page;
-  return !id || id === 'intro' || id === 'radio' ? 'radio' : 'map';
+  if (['radio', 'home', 'map', 'music', 'concerts', 'favorites', 'profile'].includes(id))
+    return id as Page;
+  return !id || id === 'intro' ? 'home' : 'map';
 }
 
 type Radio = ReturnType<typeof useRadio>;
@@ -25,6 +29,8 @@ type Props = {
   radio: Radio;
   studio: ReturnType<typeof useStudioPreferences>;
   listing: ConcertCity[];
+  openBand: (band: Band) => void;
+  find: (q: string, g: string) => void;
   openCity: (id: string) => void;
   openStations: () => void;
   openSpace: () => void;
@@ -54,15 +60,20 @@ export function TuneLogo() {
   );
 }
 const sections = [
+  ['music', 'compass', 'Карта'],
   ['radio', 'radio', 'Радио'],
-  ['music', 'music', 'Музыка'],
-  ['concerts', 'ticket', 'Концерты'],
+  ['concerts', 'ticket', 'Афиша'],
+  ['streets', 'route', 'Навигатор'],
 ] as const;
 export function Sections({ page, go }: Pick<Props, 'page' | 'go'>) {
   return (
     <div className="tune-tabs" role="navigation" aria-label="Разделы">
       {sections.map(([key, icon, title]) => (
-        <button key={key} aria-current={page === key ? 'page' : undefined} onClick={() => go(key)}>
+        <button
+          key={key}
+          aria-current={page === key || (page === 'map' && key === 'music') ? 'page' : undefined}
+          onClick={() => go(key)}
+        >
           <Icon name={icon} />
           {title}
         </button>
@@ -70,7 +81,7 @@ export function Sections({ page, go }: Pick<Props, 'page' | 'go'>) {
     </div>
   );
 }
-function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
+export function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!radio.playing || paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -113,6 +124,19 @@ function Spectrum({ radio, paused }: { radio: Radio; paused: boolean }) {
     </div>
   );
 }
+function SignalStatus({ radio }: { radio: Radio }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    function update() {
+      if (ref.current)
+        ref.current.textContent = radio.rhythm.current?.live ? 'Спектр эфира' : 'Атмосферный режим';
+    }
+    update();
+    const id = setInterval(update, 650);
+    return () => clearInterval(id);
+  }, [radio.rhythm]);
+  return <span className="analysis-status" ref={ref} />;
+}
 function tilt(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const b = e.currentTarget.getBoundingClientRect();
@@ -127,12 +151,9 @@ const motion = {
     e.currentTarget.style.transform = '';
   },
 };
-const controls = [
-  ['radio', 'home', 'Главная'],
-  ['map', 'compass', 'Карта'],
-  ['favorites', 'star', 'Избранное'],
-  ['profile', 'user', 'Профиль'],
-] as const;
+const featured = byCity(bands, '')
+  .map((r) => r.bands.find((b) => b.verified) ?? r.bands[0])
+  .slice(0, 6);
 let stars = '';
 function backdrop() {
   if (!stars) stars = sky().toDataURL('image/jpeg', 0.92);
@@ -188,10 +209,14 @@ export default function RadioHome(p: Props) {
     .flatMap(({ city, events }) => events.slice(0, 1).map((event) => ({ city, event })))
     .sort((a, b) => a.event.startsAt.localeCompare(b.event.startsAt));
   return (
-    <div className="tune" style={{ '--stars': 'url(' + backdrop() + ')' } as CSSProperties}>
+    <div
+      className="tune"
+      data-section={page}
+      style={{ '--stars': 'url(' + backdrop() + ')' } as CSSProperties}
+    >
       <div className="tune-shell">
         <div className="tune-head">
-          <button className="tune-brand" onClick={() => go('radio')} aria-label="Звукорбита">
+          <button className="tune-brand" onClick={() => go('home')} aria-label="Звукорбита">
             <TuneLogo />
             <strong>Звукорбита</strong>
           </button>
@@ -199,6 +224,7 @@ export default function RadioHome(p: Props) {
           <div className="tune-tools">
             <button aria-label="ИИ-помощник" title="ИИ-помощник" onClick={p.openNavigator}>
               <b aria-hidden="true">✦</b>
+              <span>ИИ-помощник</span>
             </button>
             <button
               className="space-launch"
@@ -215,9 +241,70 @@ export default function RadioHome(p: Props) {
             >
               <Icon name="search" />
             </button>
+            <button aria-label="Избранное" onClick={() => go('favorites')}>
+              <Icon name="heart" />
+            </button>
+            <button aria-label="Профиль" className="profile-open" onClick={() => go('profile')}>
+              <Icon name="user" />
+            </button>
           </div>
         </div>
-        {page === 'radio' ? (
+        {page === 'home' ? (
+          <main className="atlas-home">
+            <div className="tune-earth">
+              <Suspense fallback={<div className="earth-loader" />}>
+                <NightPlanet discovery radio={r} paused={p.paused} open={() => go('music')} />
+              </Suspense>
+              <button className="planet-shortcut" onClick={() => go('music')}>
+                <Icon name="pin" />
+                Карта артистов <Icon name="arrow" />
+              </button>
+            </div>
+            <section className="home-search">
+              <h1>
+                Музыкальная <br />
+                карта <span>России</span>
+              </h1>
+              <p>Открывайте группы по городам, слушайте радио со всего мира и планируйте туры.</p>
+              <SearchBox active="" submit={(q) => p.find(q, '')} />
+              <div className="quick-styles">
+                {Object.entries(GENRES)
+                  .slice(0, 5)
+                  .map(([g, [label]]) => (
+                    <button key={g} onClick={() => p.find('', g)}>
+                      {label}
+                    </button>
+                  ))}
+              </div>
+              <button className="primary explore" onClick={() => go('music')}>
+                Исследовать музыку России <Icon name="arrow" />
+              </button>
+            </section>
+            <ArtistShelf items={featured} open={p.openBand} />
+            <section className="home-shows">
+              <button onClick={() => go('concerts')}>
+                Ближайшие концерты <Icon name="arrow" />
+              </button>
+              {shows.slice(0, 3).map(({ city, event }) => (
+                <button key={event.id} onClick={() => p.openCity(city.id)}>
+                  <time>
+                    {event.date.slice(-2)}{' '}
+                    {new Date(event.date).toLocaleDateString('ru', {
+                      month: 'short',
+                      timeZone: 'UTC',
+                    })}
+                  </time>
+                  <span>
+                    {event.title}
+                    <small>{city.name}</small>
+                  </span>
+                  <Icon name="ticket" />
+                </button>
+              ))}
+              {!shows.length && <p>На ближайшие две недели в подборке нет концертов.</p>}
+            </section>
+          </main>
+        ) : page === 'radio' ? (
           <div className="tune-radio">
             <div className="tune-main">
               <div className="tune-earth">
@@ -266,6 +353,7 @@ export default function RadioHome(p: Props) {
                       {r.track || r.status || (jazz ? 'Smooth Jazz' : 'Прямой эфир')}
                     </p>
                     <Spectrum radio={r} paused={p.paused} />
+                    {r.playing && <SignalStatus radio={r} />}
                   </div>
                 </div>
                 <div className="tune-volume">
@@ -418,12 +506,11 @@ export default function RadioHome(p: Props) {
           </div>
         )}
         <div className="tune-dock" role="navigation" aria-label="Основное меню">
-          {controls.map(([id, icon, label]) => (
-            <button key={id} onClick={() => go(id)} aria-current={page === id ? 'page' : undefined}>
-              <Icon name={icon} fill={page === id ? 'currentColor' : 'none'} />
-              {label}
-            </button>
-          ))}
+          <Sections page={page} go={go} />
+          <button onClick={() => go('profile')} aria-label="Профиль">
+            <Icon name="user" />
+            Профиль
+          </button>
         </div>
       </div>
     </div>

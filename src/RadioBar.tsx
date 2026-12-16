@@ -1,14 +1,18 @@
 import { useRef, useState } from 'react';
 import { Like, SearchLinks } from './Favorites';
+import cover from './assets/cover.jpg';
+import { Spectrum } from './RadioHome';
 import Icon from './Icon';
 import type { useRadio } from './useRadio';
 import { stationCountry } from './lib/radio';
 export default function RadioBar({
   radio,
   openStations,
+  openSpace,
 }: {
   radio: ReturnType<typeof useRadio>;
   openStations(): void;
+  openSpace(): void;
 }) {
   const trackDialog = useRef<HTMLDialogElement>(null);
   const [picked, setPicked] = useState({ name: '', station: '' });
@@ -24,15 +28,11 @@ export default function RadioBar({
         aria-label="Выбрать радиостанцию"
         title="Выбрать радиостанцию"
       >
-        <span className={radio.playing ? 'equalizer playing' : 'equalizer'} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
+        <img src={cover} alt="" />
         <span className="radio-title-text">Мировое радио</span>
       </button>
       <div className="radio-info" aria-live="polite">
+        {!station && <b>Мировое радио</b>}
         {station && (
           <b>
             {station.name.trim()}
@@ -65,6 +65,9 @@ export default function RadioBar({
             <span>Название недоступно</span>
           ))}
       </div>
+      <button className="radio-space" aria-label="Открыть визуализатор" onClick={openSpace}>
+        <Spectrum radio={radio} paused={false} />
+      </button>
       {station && (
         <Like
           item={
@@ -98,6 +101,18 @@ export default function RadioBar({
           <span>Следующая</span>
         </button>
       )}
+      <label className="bar-volume">
+        <Icon name={radio.volume ? 'sound' : 'mute'} />
+        <input
+          aria-label="Громкость эфира"
+          type="range"
+          min="0"
+          max="1"
+          step=".01"
+          value={radio.volume}
+          onChange={(e) => radio.changeVolume(Number(e.target.value))}
+        />
+      </label>
       <dialog ref={trackDialog} className="dialog favorites" aria-labelledby="track-heading">
         <div className="dialog-title">
           <h2 id="track-heading">Найти трек</h2>

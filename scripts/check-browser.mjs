@@ -141,6 +141,8 @@ try {
       await page.locator('.presentation').waitFor({ state: 'detached' });
       await page.getByRole('button', { name: 'Приблизить' }).click();
       await page.getByRole('link', { name: 'Звукорбита — обзор' }).click();
+      await page.locator('.atlas-home h1').waitFor();
+      await page.getByRole('button', { name: 'Карта', exact: true }).click();
       await page.getByRole('button', { name: 'Выбрать радиостанцию' }).click();
       await page.getByRole('textbox', { name: 'Поиск радиостанции' }).fill('Италия');
       await page.getByRole('button', { name: /Radio Armisa/ }).click();
@@ -200,7 +202,7 @@ try {
       await page.getByRole('heading', { name: 'Как поймать волну' }).waitFor();
       await page.keyboard.press('Escape');
       await page.getByRole('dialog').waitFor({ state: 'hidden' });
-      if (mobile) await page.getByRole('button', { name: 'Музыка', exact: true }).click();
+      if (mobile) await page.getByRole('button', { name: 'Карта', exact: true }).click();
       await page.getByRole('searchbox', { name: 'Поиск групп' }).fill('постпанк из Калининграда');
       await page.getByRole('button', { name: 'Найти группы' }).click();
       await page.getByRole('button', { name: /^Калининград/ }).click();

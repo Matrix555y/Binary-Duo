@@ -2,7 +2,10 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { watchIdle } from './visualizer/idle';
 import type { Profile } from './city/routing.mjs';
-import { venueOf, type Destination } from './city/venues';
+import { ArtistShelf } from './ArtistShelf';
+import { SceneFilters, initialFilters, matches } from './SceneFilters';
+import { byCity, type Band } from './lib/data';
+import { venues, venueOf, type Destination } from './city/venues';
 import Opening from './show/Opening';
 import Presentation from './show/Presentation';
 import { soundtrack, type Score } from './show/player';
@@ -61,7 +64,7 @@ export default function App() {
   const travelMode = useRef<Profile>('foot-walking');
   const [destination, setDestination] = useState<Destination>();
   const [page, setPage] = useState(currentPage);
-  const home = ['radio', 'favorites', 'profile'].includes(page);
+  const home = ['home', 'radio', 'favorites', 'profile'].includes(page);
   const [linked] = useState(() => readTourLink(location.hash));
   const [initial] = useState(() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -98,14 +101,14 @@ export default function App() {
 
   const studio = useStudioPreferences();
   const [sheet, setSheet] = useState<'small' | 'middle' | 'expanded'>(
-    linked.ids.length ? 'expanded' : 'middle'
+    linked.ids.length || initial.city ? 'expanded' : 'middle'
   );
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
   }, [cityId, region, mode]);
   useEffect(() => {
-    if (!concertMode && page !== 'radio') return;
+    if (!concertMode && !tourMode && page !== 'radio' && page !== 'home') return;
     const update = () => setConcertNow(Date.now());
     const timer = window.setInterval(update, 60_000);
     document.addEventListener('visibilitychange', update);
@@ -113,13 +116,13 @@ export default function App() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [concertMode, page]);
+  }, [concertMode, tourMode, page]);
   const concertListing = useMemo(
     () =>
-      concertMode || page === 'radio'
+      concertMode || tourMode || page === 'radio' || page === 'home'
         ? upcomingConcerts(concertNow, page === 'radio' ? 14 : concertPeriod)
         : [],
-    [concertMode, concertNow, concertPeriod, page]
+    [concertMode, tourMode, concertNow, concertPeriod, page]
   );
   const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
 
@@ -133,7 +136,30 @@ export default function App() {
     () => (tourMode && autoDays ? orderedTour(cityIds) : planTour(tourMode ? cityIds : [])),
     [tourMode, cityIds, autoDays]
   );
-  const catalog = tourMode ? bands : search.results;
+  const [filters, setFilters] = useState(initialFilters);
+  const [artistId, setArtistId] = useState('');
+  const catalog = useMemo(
+    () => (tourMode ? bands : search.results.filter((b) => matches(b, filters))),
+    [tourMode, search.results, filters]
+  );
+  const ranked = byCity(catalog, genre);
+  const artists =
+    cityId || region
+      ? ranked
+          .filter((x) => (cityId ? x.city.id === cityId : x.city.region === region))
+          .flatMap((x) => x.bands)
+      : ranked.map((x) => x.bands[0]);
+  const selected = artists.find((b) => b.id === artistId);
+  function openBand(b: Band) {
+    if (home) {
+      search.restore('', bands);
+      setFilters(initialFilters);
+      setGenre('');
+    }
+    selectCity(b.cityId);
+    setArtistId(b.id);
+    panel.current?.scrollTo(0, 0);
+  }
 
   const [navigatorOpen, setNavigatorOpen] = useState(false);
   const [space, setSpace] = useState<false | 'manual' | 'idle'>(false);
@@ -157,6 +183,15 @@ export default function App() {
     setPage(next);
   }
   function visit(next: Page) {
+    if (next === 'streets') {
+      const city =
+        cities.find((c) => c.id === cityId) ||
+        cities.find((c) => c.id === 'kaliningrad' && venues.some((v) => v.cityId === c.id)) ||
+        cities.find((c) => venues.some((v) => v.cityId === c.id));
+      if (city) setDestination({ city });
+      return;
+    }
+    setArtistId('');
     navigate(next);
     setConcertCity('');
     setSheet('middle');
@@ -167,7 +202,10 @@ export default function App() {
   }
   useEffect(() => {
     function back() {
-      if (!location.hash || /^#(map|music|radio|concerts|profile|favorites)$/.test(location.hash)) {
+      if (
+        !location.hash ||
+        /^#(home|map|music|radio|concerts|profile|favorites)$/.test(location.hash)
+      ) {
         setOpening(false);
         visit(currentPage());
       }
@@ -210,6 +248,10 @@ export default function App() {
     };
   }
   function applyAction(action: Action) {
+    if (['show_bands', 'open_band'].includes(action.type)) {
+      setArtistId('');
+      setFilters(initialFilters);
+    }
     if (action.type === 'set_travel_mode') {
       travelMode.current = action.profile;
       if (lastRoute.current) setDestination(lastRoute.current);
@@ -319,6 +361,7 @@ export default function App() {
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
   function selectCity(id: string) {
+    setArtistId('');
     if (home) navigate('map');
     if (initial.band && search.query === initial.band.name) {
       search.restore('', bands);
@@ -336,6 +379,7 @@ export default function App() {
   }
   const [regionPoint, setRegionPoint] = useState<{ lat: number; lon: number }>();
   function selectRegion(name: string, point?: { lat: number; lon: number }) {
+    setArtistId('');
     setRegionPoint(point);
     studio.tone();
     search.cancelRefinement();
@@ -346,12 +390,14 @@ export default function App() {
     setMode('catalog');
   }
   function chooseGenre(id: string) {
+    setArtistId('');
     studio.tone();
 
     setSheet((current) => (current === 'small' ? 'middle' : current));
     setGenre(id);
   }
   function changeMode(next: Mode) {
+    setArtistId('');
     navigate(next === 'concerts' ? 'concerts' : next === 'catalog' ? 'music' : 'map');
     setSheet('expanded');
     if (next === mode) return;
@@ -495,6 +541,13 @@ export default function App() {
       {home && !opening && !score && (
         <RadioHome
           page={page}
+          find={(q, g) => {
+            visit('music');
+            setFilters(initialFilters);
+            chooseGenre(g);
+            search.submit(q);
+          }}
+          openBand={openBand}
           go={visit}
           radio={radio}
           studio={studio}
@@ -529,7 +582,7 @@ export default function App() {
             route={route}
             onReady={setGlobe}
             showing={!!score}
-            paused={!!space || (home && !score)}
+            paused={!!space || !!destination || (home && !score)}
             rhythm={radio.rhythm}
             onRegion={selectRegion}
             onCity={(id) => (tourMode && id ? toggleTourCity(id) : selectCity(id))}
@@ -544,6 +597,41 @@ export default function App() {
             revealStation={revealStation}
           />
         </Suspense>
+        {!home && !score && !opening && (
+          <>
+            {mode === 'catalog' && artists.length > 0 && (
+              <ArtistShelf
+                items={artists}
+                open={openBand}
+                title={cityId || region ? 'Группы на карте' : 'Сцены городов'}
+              />
+            )}
+            {(tourMode || concertMode) && concertListing.length > 0 && (
+              <div className="event-strip">
+                {[...concertListing]
+                  .sort((a, b) => a.events[0].startsAt.localeCompare(b.events[0].startsAt))
+                  .slice(0, 4)
+                  .map(({ city, events }) => (
+                    <button
+                      key={city.id}
+                      onClick={() => openConcertCity(city.id)}
+                      aria-label={'Концерты · ' + city.name}
+                    >
+                      <time>
+                        {events[0].date.slice(-2)}{' '}
+                        {new Date(events[0].date).toLocaleDateString('ru', {
+                          month: 'short',
+                          timeZone: 'UTC',
+                        })}
+                      </time>
+                      <b>{city.name}</b>
+                      <small>{events[0].title}</small>
+                    </button>
+                  ))}
+              </div>
+            )}
+          </>
+        )}
         {score && globe && (
           <Presentation
             map={globe}
@@ -564,9 +652,7 @@ export default function App() {
             href="#"
             onClick={(event) => {
               event.preventDefault();
-              chooseGenre('');
-              selectCity('');
-              search.submit('');
+              visit('home');
             }}
             aria-label="Звукорбита — обзор"
           >
@@ -575,7 +661,7 @@ export default function App() {
               Звукорбита<span>.</span>
             </strong>
           </a>
-          <Sections page={page} go={visit} />
+          <Sections page={tourMode ? 'concerts' : page} go={visit} />
           <div className="toolbar">
             <button
               className="action back-home"
@@ -604,6 +690,13 @@ export default function App() {
               </button>
             )}
             <Favorites />
+            <button
+              className="action profile-open"
+              aria-label="Профиль"
+              onClick={() => visit('profile')}
+            >
+              <Icon name="user" />
+            </button>
             <button
               className="action nav-launch"
               aria-label="ИИ-помощник"
@@ -651,21 +744,34 @@ export default function App() {
           </div>
         </div>
         {!concertMode && (
-          <nav aria-label="Фильтр по жанру">
-            <button aria-pressed={!genre} onClick={() => chooseGenre('')}>
-              Все жанры
-            </button>
-            {Object.entries(GENRES).map(([id, [name, color]]) => (
-              <button
-                key={id}
-                aria-pressed={genre === id}
-                style={{ '--c': color } as React.CSSProperties}
-                onClick={() => chooseGenre(id)}
-              >
-                {name}
+          <div className="genre-bar">
+            <nav aria-label="Фильтр по жанру">
+              <button aria-pressed={!genre} onClick={() => chooseGenre('')}>
+                Все жанры
               </button>
-            ))}
-          </nav>
+              {Object.entries(GENRES).map(([id, [name, color]]) => (
+                <button
+                  key={id}
+                  aria-pressed={genre === id}
+                  style={{ '--c': color } as React.CSSProperties}
+                  onClick={() => chooseGenre(id)}
+                >
+                  {name}
+                </button>
+              ))}
+            </nav>
+            {!tourMode && (
+              <SceneFilters
+                value={filters}
+                count={ranked.reduce((n, x) => n + x.bands.length, 0)}
+                change={(f) => {
+                  setArtistId('');
+                  setFilters(f);
+                  selectCity('');
+                }}
+              />
+            )}
+          </div>
         )}
       </header>
       <aside
@@ -699,9 +805,11 @@ export default function App() {
           <button aria-pressed={mode === 'catalog'} onClick={() => changeMode('catalog')}>
             <Icon name="record" /> Каталог
           </button>
-          <button aria-pressed={concertMode} onClick={() => changeMode('concerts')}>
-            <Icon name="calendar" /> Афиша
-          </button>
+          {mode !== 'catalog' && (
+            <button aria-pressed={concertMode} onClick={() => changeMode('concerts')}>
+              <Icon name="calendar" /> События
+            </button>
+          )}
           <button aria-pressed={tourMode} onClick={() => changeMode('tour')}>
             <Icon name="route" /> План тура
           </button>
@@ -742,7 +850,17 @@ export default function App() {
                 }}
               />
             )}
+            {!cityId && !region && !search.query && artists.length > 0 && (
+              <div className="mobile-picks">
+                <ArtistShelf items={artists} open={openBand} title="Сцены городов" />
+              </div>
+            )}
             <Catalog
+              selected={selected}
+              openBand={openBand}
+              backToList={() => setArtistId('')}
+              filtered={Object.values(filters).some(Boolean)}
+              resetFilters={() => setFilters(initialFilters)}
               openMap={setDestination}
               regionPoint={regionPoint}
               canPlay={radio.stations.length > 0}
@@ -766,9 +884,10 @@ export default function App() {
       </aside>
       {!home && !opening && !score && (
         <div className="atlas-dock">
-          <Sections page={page} go={visit} />
+          <Sections page={tourMode ? 'concerts' : page} go={visit} />
           <button onClick={() => visit('profile')} aria-label="Профиль">
             <Icon name="user" />
+            Профиль
           </button>
         </div>
       )}
@@ -787,7 +906,11 @@ export default function App() {
           close={() => setNavigatorOpen(false)}
         />
       )}
-      <RadioBar radio={radio} openStations={() => openStations()} />
+      <RadioBar
+        radio={radio}
+        openSpace={() => setSpace('manual')}
+        openStations={() => openStations()}
+      />
       {concertPopup && (
         <ConcertPopup
           openMap={setDestination}

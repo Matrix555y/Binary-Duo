@@ -43,6 +43,7 @@ export function ConcertPanel({
               <button className="row" onClick={() => openCity(city.id)} aria-haspopup="dialog">
                 <span>
                   <strong>{city.name}</strong>
+                  <small className="gig-name">{events[0].title}</small>
                   <small>{events[0].today ? 'Сегодня' : labelDate(events[0].date)}</small>
                 </span>
                 <b>{concertCount(events.length)}</b>

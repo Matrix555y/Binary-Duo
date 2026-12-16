@@ -37,6 +37,10 @@ try {
       }
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await button('Фильтры карты').click();
+    await page.getByLabel('Есть контакт для связи').check();
+    await button('Сбросить фильтры').click();
+    await button('Закрыть фильтры').click();
     await button('Постпанк').click();
     await page.locator('.city-result button').filter({ hasText: 'Калининград' }).click();
     await button('Открыть на реальной карте').click();
@@ -69,7 +73,7 @@ try {
     await select.selectOption('Solar Pulse');
     await page.reload();
     assert.equal(await select.inputValue(), 'Solar Pulse');
-    await page.getByRole('button', { name: 'Концерты', exact: true }).click();
+    await page.getByRole('button', { name: 'Афиша', exact: true }).click();
     await page.locator('.concert-cities button').filter({ hasText: 'Калининград' }).click();
     await page.locator('.venue-map').first().click();
     await page.getByText(/Сохранённый маршрут/).waitFor();

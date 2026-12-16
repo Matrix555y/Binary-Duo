@@ -24,9 +24,9 @@ export default function TourPanel({ ids, toggle, genre, route, clear, autoDays, 
   const [failed, setFailed] = useState(false);
   const shows = upcomingConcerts(Date.now(), autoDays || 14);
   return (
-    <section className="catalog">
+    <section className="catalog tour-plan">
       <h2>План тура</h2>
-      <button className="action" onClick={() => setPlanning(!planning)}>
+      <button className={planning ? 'action' : 'primary'} onClick={() => setPlanning(!planning)}>
         {planning ? 'Закрыть подбор' : 'Подобрать тур'}
       </button>
       {planning ? (
@@ -45,7 +45,7 @@ export default function TourPanel({ ids, toggle, genre, route, clear, autoDays, 
               разогрева.
             </p>
             <fieldset className="city-picks">
-              <legend>Города маршрута</legend>
+              <legend>Города маршрута · выбрано {ids.length}</legend>
               {cities.map((c) => (
                 <label key={c.id}>
                   <input

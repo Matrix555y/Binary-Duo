@@ -2,7 +2,11 @@
   color-scheme: dark;
   --ink: #050b19;
   --panel: #101c32;
-  --surface: #192b47;
+  --surface: #17263c;
+  --purple: #a78bfa;
+  --teal: #42e8c4;
+  --aurora-edge: #71b8dd47;
+  --card-glass: linear-gradient(145deg, #172e47eb, #091528f5 75%);
   --surface-hover: #223b59;
   --glass: #101c32ed;
   --line: #30425e;

@@ -1,3 +1,4 @@
+import { Sleeve } from './ArtistShelf';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { bands } from './lib/data';
 import { trackSearchLinks } from './lib/trackLinks';
@@ -162,6 +163,18 @@ export default function Favorites({
             </button>
           )}
         </div>
+        {page && !shared && (
+          <div className="orbit-note">
+            <Icon name="orbit" />
+            <div>
+              <b>Орбиты друзей</b>
+              <p>
+                Сохраните группы и отправьте ссылку друзьям. Их подборки можно открыть по ссылке и
+                добавить к себе.
+              </p>
+            </div>
+          </div>
+        )}
         {temporary && (
           <p role="status">Браузер запретил сохранение. Подборка доступна до перезагрузки.</p>
         )}
@@ -214,8 +227,9 @@ export default function Favorites({
               />
             )}
             {visible.map((item) => {
-              const links =
-                item.kind === 'band' ? bands.find((b) => 'band:' + b.id === item.id)?.links : null;
+              const band =
+                item.kind === 'band' ? bands.find((b) => 'band:' + b.id === item.id) : undefined;
+              const links = band?.links;
               const direct =
                 links &&
                 (links.yandexMusic ||
@@ -225,6 +239,7 @@ export default function Favorites({
                   links.spotify);
               return (
                 <article key={item.id}>
+                  {band && <Sleeve band={band} />}
                   <Like item={item} />
                   <small>
                     {labels[item.kind]}

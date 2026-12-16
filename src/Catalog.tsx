@@ -5,6 +5,11 @@ import BandCard from './BandCard';
 import { bands, byCity, cities, GENRES, type Genre, type Band } from './lib/data';
 
 interface Props {
+  selected?: Band;
+  openBand(b: Band): void;
+  backToList(): void;
+  filtered: boolean;
+  resetFilters(): void;
   openMap(destination: import('./city/venues').Destination): void;
   regionPoint?: { lat: number; lon: number };
   playNearby(id: string): void;
@@ -22,6 +27,11 @@ interface Props {
 }
 export default function Catalog({
   openMap,
+  selected,
+  openBand,
+  backToList,
+  filtered,
+  resetFilters,
   regionPoint,
   playNearby,
   canPlay,
@@ -58,8 +68,13 @@ export default function Catalog({
     }
   }
   const reset =
-    genre || query ? (
+    genre || query || filtered ? (
       <div className="filter-recovery">
+        {filtered && (
+          <button className="action" onClick={resetFilters}>
+            Сбросить фильтры
+          </button>
+        )}
         {genre && (
           <button className="action" onClick={clearGenre}>
             Показать все жанры
@@ -96,18 +111,20 @@ export default function Catalog({
           </button>
           <span className="crumb"> / {city?.name || region}</span>
           <h2>{city?.name || region}</h2>
-          {city && (
-            <button className="action" onClick={() => openMap({ city })}>
-              <Icon name="pin" /> Открыть на реальной карте
-            </button>
-          )}
-          {city && (
-            <button className="action" disabled={!canPlay} onClick={() => playNearby(city.id)}>
-              <Icon name="sound" />
-              Звук города
-            </button>
-          )}
-          {city && <CatalogLink city={city.id} genre={genre} />}
+          <div className="local-actions">
+            {city && (
+              <button className="action" onClick={() => openMap({ city })}>
+                <Icon name="pin" /> Открыть на реальной карте
+              </button>
+            )}
+            {city && (
+              <button className="action" disabled={!canPlay} onClick={() => playNearby(city.id)}>
+                <Icon name="sound" />
+                Звук города
+              </button>
+            )}
+            {city && <CatalogLink city={city.id} genre={genre} />}
+          </div>
           {city && (
             <button className="region-link" onClick={() => selectRegion(city.region)}>
               {city.region} ↗
@@ -132,19 +149,28 @@ export default function Catalog({
               )}
             </div>
           )}
-          {groups.map((x) => (
-            <section key={x.city.id}>
-              {!city && (
-                <button className="row" onClick={() => selectCity(x.city.id)}>
-                  {x.city.name}
-                  <b>{x.bands.length}</b>
-                </button>
-              )}
-              {x.bands.map((b) => (
-                <BandCard key={b.id} band={b} />
-              ))}
-            </section>
-          ))}
+          {selected ? (
+            <>
+              <button className="list-return" onClick={backToList}>
+                ← К списку групп
+              </button>
+              <BandCard band={selected} />
+            </>
+          ) : (
+            groups.map((x) => (
+              <section key={x.city.id}>
+                {!city && (
+                  <button className="row" onClick={() => selectCity(x.city.id)}>
+                    {x.city.name}
+                    <b>{x.bands.length}</b>
+                  </button>
+                )}
+                {x.bands.map((b) => (
+                  <BandCard key={b.id} band={b} focus={() => openBand(b)} />
+                ))}
+              </section>
+            ))
+          )}
         </>
       ) : (
         <>
@@ -165,11 +191,19 @@ export default function Catalog({
               {reset}
             </div>
           )}
-          <AddBand />
-          {ranking.map((x) => (
+          {filtered && (
+            <button className="list-return" onClick={resetFilters}>
+              Сбросить фильтры ×
+            </button>
+          )}
+          <div className="rank-title">Города по числу групп</div>
+          {ranking.map((x, index) => (
             <div className="city-result" key={x.city.id}>
               <button className="row" onClick={() => selectCity(x.city.id)}>
-                {x.city.name}
+                <span className="rank-name">
+                  <i aria-hidden="true">{String(index + 1).padStart(2, '0')}</i>
+                  {x.city.name}
+                </span>
                 <span className="rank">
                   <i
                     aria-hidden="true"
@@ -181,6 +215,7 @@ export default function Catalog({
               {query && <p className="city-matches">{x.bands.map((b) => b.name).join(' · ')}</p>}
             </div>
           ))}
+          <AddBand />
         </>
       )}
     </section>
