@@ -4,6 +4,9 @@ import { validPoint, distance, type Route, type Point, type Profile } from './ro
 import { venues, type Destination } from './venues';
 import { WalkZones, type Areas } from './WalkZones';
 import StreetView from './StreetView';
+import { useNavigation } from './useNavigation';
+import { Guidance } from './Guidance';
+import { lengthLabel, timeLabel } from './labels';
 import './city.css';
 
 const modes: [Profile, string, string][] = [
@@ -20,16 +23,6 @@ const modes: [Profile, string, string][] = [
   ['driving-car', 'Авто', 'M3 11l3-7h12l3 7v8H3zM3 11h18M6 15h2m8 0h2M5 19v2m14-2v2'],
   ['air', 'По воздуху', 'M10 10l-8 5v2l8-2v4l-2 2h8l-2-2v-4l8 2v-2l-8-5V4Q12 0 10 4Z'],
 ];
-function lengthLabel(m: number) {
-  return m < 1000
-    ? Math.round(m) + ' м'
-    : (m / 1000).toLocaleString('ru', { maximumFractionDigits: 2 }) + ' км';
-}
-function timeLabel(seconds: number) {
-  if (seconds < 60) return '< 1 мин';
-  const m = Math.round(seconds / 60);
-  return m < 60 ? m + ' мин' : Math.floor(m / 60) + ' ч ' + (m % 60) + ' мин';
-}
 export default function CityMap({
   city,
   venue,
@@ -45,6 +38,7 @@ export default function CityMap({
   const [message, setMessage] = useState('');
   const [picking, setPicking] = useState(false);
   const [mode, setMode] = useState<Profile>(initialMode);
+  const nav = useNavigation(target?.coordinates, mode);
   const [ready, setReady] = useState(false);
   const [flying, setFlying] = useState(false);
   const [areas, setAreas] = useState<Areas>();
@@ -116,37 +110,41 @@ export default function CityMap({
         setWaiting(false);
         setMessage('Не удалось определить место. Выберите точку на карте.');
       },
-      { timeout: 8000, maximumAge: 0 }
+      { timeout: 12000, maximumAge: 0, enableHighAccuracy: true }
     );
   }
   const air = route?.source === 'air';
   return (
     <dialog
       ref={ref}
-      className={'city-window' + (flying ? ' in-flight' : '')}
+      className={'city-window' + (flying ? ' in-flight' : nav.journey ? ' navigating' : '')}
       aria-label="Город на карте"
       onCancel={(e) => {
         e.preventDefault();
-        if (flying) stop();
+        if (nav.journey) nav.stop();
+        else if (flying) stop();
         else if (picking) setPicking(false);
         else close();
       }}
     >
       <div className="city-layout">
-        <header className="city-heading">
-          <button className="action" onClick={close}>
-            ← Назад
-          </button>
-          <div>
-            <small>Город на карте</small>
-            <h2>{city.name}</h2>
-          </div>
-        </header>
+        {!nav.journey && (
+          <header className="city-heading">
+            <button className="action" onClick={close}>
+              ← Назад
+            </button>
+            <div>
+              <small>Город на карте</small>
+              <h2>{city.name}</h2>
+            </div>
+          </header>
+        )}
         <StreetView
           start={start}
           end={target?.coordinates}
-          route={route}
-          areas={areas}
+          journey={nav.journey}
+          route={nav.journey ? nav.journey.route : route}
+          areas={nav.journey ? undefined : areas}
           reduced={reduced}
           picking={picking}
           flying={flying}
@@ -154,156 +152,187 @@ export default function CityMap({
           ready={setReady}
           choose={choose}
         />
-        <section className={'city-sheet' + (compact ? ' compact' : '')} aria-label="План поездки">
-          <button
-            className="city-fold"
-            aria-expanded={!compact}
-            onClick={() => setCompact(!compact)}
-          >
-            {compact ? 'Открыть маршрут ↑' : 'Свернуть ↓'}
-          </button>
-          <div className="city-endpoints">
-            <div>
-              <b>А</b>
-              <span>
-                {geo ? 'Моё местоположение' : start === center ? 'Центр города' : 'Точка на карте'}
-              </span>
-              {start !== center && (
-                <button disabled={waiting} onClick={() => choose(center)}>
-                  Сбросить
-                </button>
-              )}
-            </div>
-            {options.length > 0 ? (
-              <label>
-                <b>Б</b>
-                <select
-                  aria-label="Площадка"
-                  value={target?.name || ''}
-                  onChange={(e) => setTarget(options.find((v) => v.name === e.target.value))}
-                >
-                  <option value="">Выберите площадку</option>
-                  {options.map((v) => (
-                    <option key={v.name}>{v.name}</option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <p>В этом городе пока нет площадок с точными координатами.</p>
-            )}
-          </div>
-          {options.length > 0 && (
-            <>
-              <div className="city-start">
-                <button
-                  className="action"
-                  disabled={waiting || !ready}
-                  aria-pressed={picking}
-                  onClick={() => {
-                    setPicking(!picking);
-                    setMessage('');
-                  }}
-                >
-                  {picking ? 'Отмена' : 'Точка на карте'}
-                </button>
-                <button
-                  className="action"
-                  disabled={waiting}
-                  aria-describedby="city-privacy"
-                  onClick={locate}
-                >
-                  {waiting ? 'Ищем…' : 'Моё местоположение'}
-                </button>
-              </div>
-              <p id="city-privacy">
-                При выборе местоположения координаты получит сервис маршрутов. Мы их не сохраняем.
-              </p>
-              {(picking || message) && (
-                <p role="status">{picking ? 'Нажмите на карту в точке старта.' : message}</p>
-              )}
-            </>
-          )}
-          {target && (
-            <>
-              <div className="city-modes" role="group" aria-label="Способ передвижения">
-                {modes.map(([id, label, path]) => (
-                  <button key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d={path} />
-                    </svg>
-                    {label}
+        {nav.journey && target ? (
+          <Guidance
+            journey={nav.journey}
+            destination={target.name}
+            retry={nav.begin}
+            stop={nav.stop}
+          />
+        ) : (
+          <section className={'city-sheet' + (compact ? ' compact' : '')} aria-label="План поездки">
+            <button
+              className="city-fold"
+              aria-expanded={!compact}
+              onClick={() => setCompact(!compact)}
+            >
+              {compact ? 'Открыть маршрут ↑' : 'Свернуть ↓'}
+            </button>
+            <div className="city-endpoints">
+              <div>
+                <b>А</b>
+                <span>
+                  {geo
+                    ? 'Моё местоположение'
+                    : start === center
+                      ? 'Центр города'
+                      : 'Точка на карте'}
+                </span>
+                {start !== center && (
+                  <button disabled={waiting} onClick={() => choose(center)}>
+                    Сбросить
                   </button>
-                ))}
-              </div>
-              <div role="status" className="city-summary">
-                {!route ? (
-                  <p>{same ? 'Вы уже у площадки' : 'Строим маршрут…'}</p>
-                ) : (
-                  <>
-                    <strong>
-                      {lengthLabel(route.distanceM)} <span>·</span> {timeLabel(route.durationS)}
-                    </strong>
-                    {air ? (
-                      <p>
-                        {mode !== 'air' ? 'Дорожный маршрут недоступен. ' : ''}По воздуху · оценка
-                        по прямой при 800 км/ч. Это не время в пути по дороге.
-                      </p>
-                    ) : (
-                      <p>
-                        {route.source === 'prebaked'
-                          ? 'Сохранённый маршрут · ' + route.provider
-                          : 'По дорогам · openrouteservice.org'}
-                      </p>
-                    )}
-                  </>
                 )}
               </div>
-              {route && !air && (
-                <>
-                  {!reduced && (
-                    <button
-                      className="primary city-fly"
-                      disabled={!ready || waiting}
-                      onClick={() => {
-                        setPicking(false);
-                        setFlying(true);
-                      }}
-                    >
-                      ▷ Полёт по маршруту
-                    </button>
-                  )}
-                  <details
-                    open={matchMedia('(min-width: 800px)').matches}
-                    className="city-steps"
-                    onToggle={(e) => {
-                      if (e.currentTarget.open && matchMedia('(max-width:799px)').matches)
-                        e.currentTarget.scrollIntoView({ block: 'nearest' });
+              {options.length > 0 ? (
+                <label>
+                  <b>Б</b>
+                  <select
+                    aria-label="Площадка"
+                    value={target?.name || ''}
+                    onChange={(e) => setTarget(options.find((v) => v.name === e.target.value))}
+                  >
+                    <option value="">Выберите площадку</option>
+                    {options.map((v) => (
+                      <option key={v.name}>{v.name}</option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <p>В этом городе пока нет площадок с точными координатами.</p>
+              )}
+            </div>
+            {options.length > 0 && (
+              <>
+                <div className="city-start">
+                  <button
+                    className="action"
+                    disabled={waiting || !ready}
+                    aria-pressed={picking}
+                    onClick={() => {
+                      setPicking(!picking);
+                      setMessage('');
                     }}
                   >
-                    <summary>Шаги маршрута · {route.steps.length}</summary>
-                    <ol>
-                      {route.steps.map((s, i) => (
-                        <li key={i}>
-                          <span>{s.text}</span>
-                          <small>{lengthLabel(s.distanceM)}</small>
-                        </li>
-                      ))}
-                    </ol>
-                  </details>
-                </>
-              )}
-              {ready && <WalkZones key={target.name} venue={target} show={setAreas} />}
-            </>
-          )}
-        </section>
+                    {picking ? 'Отмена' : 'Точка на карте'}
+                  </button>
+                  <button
+                    className="action"
+                    disabled={waiting}
+                    aria-describedby="city-privacy"
+                    onClick={locate}
+                  >
+                    {waiting ? 'Ищем…' : 'Моё местоположение'}
+                  </button>
+                </div>
+                {target && mode !== 'air' && (
+                  <button
+                    className="primary city-go"
+                    disabled={waiting}
+                    aria-describedby="city-privacy"
+                    onClick={() => {
+                      setPicking(false);
+                      setMessage('');
+                      nav.begin();
+                    }}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M12 2 21 22 12 17 3 22Z" />
+                    </svg>
+                    В путь с GPS
+                  </button>
+                )}
+                <p id="city-privacy">
+                  С GPS стартуем от вас. Координаты получит openrouteservice при расчёте и
+                  перестроении пути. Историю не сохраняем.
+                </p>
+                {(picking || message) && (
+                  <p role="status">{picking ? 'Нажмите на карту в точке старта.' : message}</p>
+                )}
+              </>
+            )}
+            {target && (
+              <>
+                <div className="city-modes" role="group" aria-label="Способ передвижения">
+                  {modes.map(([id, label, path]) => (
+                    <button key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d={path} />
+                      </svg>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div role="status" className="city-summary">
+                  {!route ? (
+                    <p>{same ? 'Вы уже у площадки' : 'Строим маршрут…'}</p>
+                  ) : (
+                    <>
+                      <strong>
+                        {lengthLabel(route.distanceM)} <span>·</span> {timeLabel(route.durationS)}
+                      </strong>
+                      {air ? (
+                        <p>
+                          {mode !== 'air' ? 'Дорожный маршрут недоступен. ' : ''}По воздуху · оценка
+                          по прямой при 800 км/ч. Это не время в пути по дороге.
+                        </p>
+                      ) : (
+                        <p>
+                          {route.source === 'prebaked'
+                            ? 'Сохранённый маршрут · ' + route.provider
+                            : 'По дорогам · openrouteservice.org'}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+                {route && !air && (
+                  <>
+                    {!reduced && (
+                      <button
+                        className="action city-fly"
+                        disabled={!ready || waiting}
+                        onClick={() => {
+                          setPicking(false);
+                          setFlying(true);
+                        }}
+                      >
+                        ▷ Полёт по маршруту
+                      </button>
+                    )}
+                    <details
+                      open={matchMedia('(min-width: 800px)').matches}
+                      className="city-steps"
+                      onToggle={(e) => {
+                        if (e.currentTarget.open && matchMedia('(max-width:799px)').matches)
+                          e.currentTarget.scrollIntoView({ block: 'nearest' });
+                      }}
+                    >
+                      <summary>Шаги маршрута · {route.steps.length}</summary>
+                      <ol>
+                        {route.steps.map((s, i) => (
+                          <li key={i}>
+                            <span>{s.text}</span>
+                            <small>{lengthLabel(s.distanceM)}</small>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  </>
+                )}
+                {ready && <WalkZones key={target.name} venue={target} show={setAreas} />}
+              </>
+            )}
+          </section>
+        )}
       </div>
     </dialog>
   );

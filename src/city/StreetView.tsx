@@ -5,11 +5,14 @@ import type { Areas } from './WalkZones';
 import { flight } from './camera';
 import { schematic, streetStyle } from './streets';
 import type { Point, Route } from './routing.mjs';
+import type { Journey } from './useNavigation';
+import { useTrackingCamera } from './useTrackingCamera';
 
 type Props = {
   start: Point;
   end?: Point;
   route?: Route;
+  journey?: Journey;
   areas?: Areas;
   reduced: boolean;
   picking: boolean;
@@ -23,6 +26,7 @@ export default function StreetView({
   start,
   end,
   route,
+  journey,
   areas,
   reduced,
   picking,
@@ -39,6 +43,7 @@ export default function StreetView({
   const [failed, setFailed] = useState(false);
   const live = useRef<StreetMap>();
   const overview = useRef(() => {});
+  const navigating = !!journey;
   useEffect(() => {
     const controller = new AbortController();
     const signal = controller.signal;
@@ -96,7 +101,7 @@ export default function StreetView({
       observer = new ResizeObserver(() => {
         if (signal.aborted) return;
         active.resize();
-        if (loaded && !node.current?.closest('.in-flight')) overview.current();
+        if (loaded && !node.current?.closest('.in-flight, .navigating')) overview.current();
       });
       observer.observe(node.current!);
     }
@@ -131,7 +136,7 @@ export default function StreetView({
       el.textContent = label;
       markers.push(new Marker({ element: el }).setLngLat(point).addTo(map!));
     }
-    pin(start, 'А');
+    if (!navigating) pin(start, 'А');
     if (end) pin(end, 'Б');
     if (route) {
       const air = route.source === 'air';
@@ -156,7 +161,7 @@ export default function StreetView({
         });
       };
       overview.current = draw;
-      draw();
+      if (!navigating) draw();
       map.addSource('journey', {
         type: 'geojson',
         data: {
@@ -177,7 +182,7 @@ export default function StreetView({
           ...(air ? { 'line-dasharray': [2, 2] } : {}),
         },
       });
-      if (!reduced && !air) {
+      if (!reduced && !air && !navigating) {
         const t0 = performance.now();
         const advance = (t: number) => {
           const fraction = Math.min(1, Math.max(0, (t - t0) / 1250));
@@ -205,7 +210,8 @@ export default function StreetView({
       if (map.getLayer('journey')) map.removeLayer('journey');
       if (map.getSource('journey')) map.removeSource('journey');
     };
-  }, [map, route, start, end, reduced]);
+  }, [map, route, start, end, reduced, navigating]);
+  const { following, follow } = useTrackingCamera(map, journey, reduced);
   useEffect(() => {
     if (!map || !areas || flying) return;
     const bounds = new LngLatBounds();
@@ -281,7 +287,39 @@ export default function StreetView({
           {error} <button onClick={() => setRetry((n) => n + 1)}>Повторить</button>
         </div>
       )}
-      {map && !flying && (
+      {map && navigating && journey.fix && (
+        <div className="street-tools gps-tools">
+          <button
+            aria-label="Следить за мной"
+            aria-pressed={following}
+            onClick={() => follow(true)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="7" />
+              <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
+          </button>
+          {route && (
+            <button
+              aria-label="Обзор маршрута"
+              onClick={() => {
+                follow(false);
+                overview.current();
+              }}
+            >
+              ◎
+            </button>
+          )}
+        </div>
+      )}
+      {map && !flying && !navigating && (
         <div className="street-tools">
           <button
             aria-label="Ближе к улице"
