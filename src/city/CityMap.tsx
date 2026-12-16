@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { getRoute } from './client';
 import { validPoint, distance, type Route, type Point, type Profile } from './routing.mjs';
 import { venues, type Destination } from './venues';
+import { WalkZones, type Areas } from './WalkZones';
 import StreetView from './StreetView';
 import './city.css';
 
@@ -29,7 +30,12 @@ function timeLabel(seconds: number) {
   const m = Math.round(seconds / 60);
   return m < 60 ? m + ' мин' : Math.floor(m / 60) + ' ч ' + (m % 60) + ' мин';
 }
-export default function CityMap({ city, venue, close }: Destination & { close: () => void }) {
+export default function CityMap({
+  city,
+  venue,
+  initialMode,
+  close,
+}: Destination & { initialMode: Profile; close: () => void }) {
   const options = venues.filter((v) => v.cityId === city.id);
   const [target, setTarget] = useState(venue);
   const [center] = useState<Point>([city.lon, city.lat]);
@@ -38,9 +44,10 @@ export default function CityMap({ city, venue, close }: Destination & { close: (
   const [waiting, setWaiting] = useState(false);
   const [message, setMessage] = useState('');
   const [picking, setPicking] = useState(false);
-  const [mode, setMode] = useState<Profile>('foot-walking');
+  const [mode, setMode] = useState<Profile>(initialMode);
   const [ready, setReady] = useState(false);
   const [flying, setFlying] = useState(false);
+  const [areas, setAreas] = useState<Areas>();
   const [route, setRoute] = useState<Route>();
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -139,6 +146,7 @@ export default function CityMap({ city, venue, close }: Destination & { close: (
           start={start}
           end={target?.coordinates}
           route={route}
+          areas={areas}
           reduced={reduced}
           picking={picking}
           flying={flying}
@@ -292,6 +300,7 @@ export default function CityMap({ city, venue, close }: Destination & { close: (
                   </details>
                 </>
               )}
+              {ready && <WalkZones key={target.name} venue={target} show={setAreas} />}
             </>
           )}
         </section>

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { knownVenue, walkingAreas } from '../src/city/access.mjs';
 import demos from '../data/routes/demo.json' with { type: 'json' };
 import { air, directions, distance, routeKey, validRequest } from '../src/city/routing.mjs';
 const cache = new Map(),
@@ -54,6 +55,11 @@ export default async function route(req, res) {
     if (typeof body === 'string') body = JSON.parse(body);
   } catch {
     body = null;
+  }
+  if (body?.operation === 'isochrone') {
+    const v = knownVenue(body.cityId, body.venue);
+    if (!v) return send(400, { error: 'Неизвестная площадка' });
+    return send(200, { areas: await walkingAreas(v) });
   }
   if (!validRequest(body)) return send(400, { error: 'Проверьте режим и координаты' });
   send(200, await resolveRoute(body));

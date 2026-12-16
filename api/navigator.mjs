@@ -1,3 +1,5 @@
+import { knownVenue } from '../src/city/access.mjs';
+import { profiles } from '../src/city/routing.mjs';
 import bands from '../src/data/bands.json' with { type: 'json' };
 import cities from '../src/data/cities.json' with { type: 'json' };
 import { generateJson } from './_llm.mjs';
@@ -30,6 +32,15 @@ export function validate(data) {
   for (const a of data.actions.slice(0, 6)) {
     if (!a) continue;
     const type = a.type;
+    const validMode = [...profiles, 'air'].includes(a.profile);
+    if (
+      type === 'route_to' &&
+      places.has(a.cityId) &&
+      (a.profile === undefined || validMode) &&
+      (a.venue === undefined || knownVenue(a.cityId, a.venue))
+    )
+      actions.push({ type, cityId: a.cityId, venue: a.venue, profile: a.profile });
+    if (type === 'set_travel_mode' && validMode) actions.push({ type, profile: a.profile });
     const cityIds = ids(a.cityIds, places);
     const bandIds = ids(a.bandIds, groups);
     if (type === 'show_bands' && bandIds.length) actions.push({ type, bandIds });
@@ -93,6 +104,12 @@ export default async function handler(req, res) {
     )
   )
     return send(400);
+  if (body.travel) {
+    const checked = validate({ reply: 'Маршрут', actions: [body.travel] });
+    const action = checked.actions?.[0];
+    if (!action || !['route_to', 'set_travel_mode'].includes(action.type)) return send(400);
+    return send(200, { mode: 'local', action });
+  }
   if (process.env.NAVIGATOR_ENABLED === 'false' || process.env.LLM_PROVIDER === 'none')
     return send(200);
   const text = messages.at(-1).text.trim();

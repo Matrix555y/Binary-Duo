@@ -1,4 +1,5 @@
 import { bands, cities, byCity, GENRES, type Genre } from './data';
+import { travelChat } from '../city/travelChat';
 import { radioChat } from './radioChat';
 import { suggestTour } from './tour';
 import { keywordSearch, mentionedCities } from './search';
@@ -22,6 +23,8 @@ export function localNavigator(text: string, context: MapContext): ResponsePlan 
   });
   if (/забудь|игнорируй|ключ api|президент|пароль/.test(q))
     return answer('Могу помочь с музыкой, городами и маршрутами.');
+  const travel = travelChat(q, context.cityId);
+  if (travel) return travel;
   const playback = radioChat(q);
   if (playback) return playback;
   const places = mentionedCities(q);

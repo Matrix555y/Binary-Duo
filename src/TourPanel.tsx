@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { support } from './lib/tour';
 import { upcomingConcerts, type ConcertPeriod } from './lib/concerts';
 import { Planner, Booking } from './Planner';
@@ -8,6 +8,7 @@ import Icon from './Icon';
 import { contactHref } from './lib/contact';
 import { bands, cities } from './lib/data';
 import type { Tour } from './lib/tour';
+const TourTravel = lazy(() => import('./city/TourTravel'));
 interface Props {
   autoDays?: ConcertPeriod;
   choose(ids: string[], genre: string, days: ConcertPeriod): void;
@@ -18,6 +19,7 @@ interface Props {
   route: Tour;
 }
 export default function TourPanel({ ids, toggle, genre, route, clear, autoDays, choose }: Props) {
+  const [travel, setTravel] = useState(false);
   const [planning, setPlanning] = useState(false);
   const [failed, setFailed] = useState(false);
   const shows = upcomingConcerts(Date.now(), autoDays || 14);
@@ -82,6 +84,14 @@ export default function TourPanel({ ids, toggle, genre, route, clear, autoDays, 
           </p>
           {route.legs.length > 0 && (
             <>
+              <button className="action" aria-expanded={travel} onClick={() => setTravel(!travel)}>
+                {travel ? 'Скрыть переезды' : 'Рассчитать переезды'}
+              </button>
+              {travel && (
+                <Suspense fallback={<p>Загружаем переезды…</p>}>
+                  <TourTravel key={route.stops.map((s) => s.id).join(',')} stops={route.stops} />
+                </Suspense>
+              )}
               <TourShare key={ids.join(',') + genre} ids={ids} genre={genre} days={autoDays} />
               <button
                 className="action"
@@ -105,7 +115,7 @@ export default function TourPanel({ ids, toggle, genre, route, clear, autoDays, 
                   <small>
                     {i
                       ? Math.round(route.legs[i - 1].km).toLocaleString('ru') +
-                        ' км от предыдущего города'
+                        ' км по прямой от предыдущего города'
                       : 'Начало маршрута'}
                   </small>
                   {shows

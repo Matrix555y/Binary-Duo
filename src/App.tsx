@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { watchIdle } from './visualizer/idle';
-import type { Destination } from './city/venues';
+import type { Profile } from './city/routing.mjs';
+import { venueOf, type Destination } from './city/venues';
 import Opening from './show/Opening';
 import Presentation from './show/Presentation';
 import { soundtrack, type Score } from './show/player';
@@ -56,6 +57,8 @@ const Globe = lazy(() =>
   }))
 );
 export default function App() {
+  const lastRoute = useRef<Destination>();
+  const travelMode = useRef<Profile>('foot-walking');
   const [destination, setDestination] = useState<Destination>();
   const [page, setPage] = useState(currentPage);
   const home = ['radio', 'favorites', 'profile'].includes(page);
@@ -207,6 +210,21 @@ export default function App() {
     };
   }
   function applyAction(action: Action) {
+    if (action.type === 'set_travel_mode') {
+      travelMode.current = action.profile;
+      if (lastRoute.current) setDestination(lastRoute.current);
+      return;
+    }
+    if (action.type === 'route_to') {
+      const city = cities.find((c) => c.id === action.cityId);
+      if (!city) return;
+      const venue = action.venue ? venueOf(city, action.venue) : undefined;
+      if (action.venue && !venue) return;
+      if (action.profile) travelMode.current = action.profile;
+      lastRoute.current = { city, venue };
+      setDestination(lastRoute.current);
+      return;
+    }
     if (action.type === 'radio') {
       if (action.command === 'stop') radio.stop();
       else if (action.command === 'resume' && radio.station) radio.play(radio.station);
@@ -785,7 +803,11 @@ export default function App() {
             </p>
           }
         >
-          <CityMap {...destination} close={() => setDestination(undefined)} />
+          <CityMap
+            {...destination}
+            initialMode={travelMode.current}
+            close={() => setDestination(undefined)}
+          />
         </Suspense>
       )}
       {dialog && (

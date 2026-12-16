@@ -1,0 +1,22 @@
+{
+  "moscow-spb": {
+    "distanceM": 705708,
+    "durationS": 30067.6,
+    "sourceUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/37.617,55.756;30.316,59.939?overview=false&steps=false"
+  },
+  "spb-moscow": {
+    "distanceM": 706680,
+    "durationS": 30225.7,
+    "sourceUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/30.316,59.939;37.617,55.756?overview=false&steps=false"
+  },
+  "moscow-kazan": {
+    "distanceM": 833298.5,
+    "durationS": 42820,
+    "sourceUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/37.617,55.756;49.106,55.796?overview=false&steps=false"
+  },
+  "kazan-moscow": {
+    "distanceM": 835163.9,
+    "durationS": 42920.5,
+    "sourceUrl": "https://routing.openstreetmap.de/routed-car/route/v1/driving/49.106,55.796;37.617,55.756?overview=false&steps=false"
+  }
+}

@@ -337,3 +337,29 @@
     max-height: 42dvh;
   }
 }
+
+.walking .action {
+  width: 100%;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.walk-legend {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+}
+.walk-legend span:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: #d9ff45;
+}
+.walk-legend span:nth-child(2):before {
+  background: #42e8c4;
+}
+.walk-legend span:nth-child(3):before {
+  background: #487bff;
+}

@@ -104,6 +104,24 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
       };
     }
     try {
+      const travel = result.actions.find(
+        (a) => a.type === 'route_to' || a.type === 'set_travel_mode'
+      );
+      if (travel && navigator.onLine && location.protocol !== 'file:') {
+        const r = await fetch('/api/navigator', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ messages: [{ role: 'user', text }], travel }),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(2200)]),
+        });
+        if (r.status === 400)
+          result = { ...result, reply: 'Уточните город и площадку.', actions: [] };
+        else if (r.ok) {
+          const checked = await r.json();
+          if (checked.action?.type === travel.type)
+            result = { ...result, actions: [checked.action] };
+        }
+      }
       if (location.protocol !== 'file:' && navigator.onLine && result.task) {
         const response = await fetch('/api/navigator', {
           method: 'POST',
@@ -213,6 +231,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
                 'Подбери разогрев',
                 'Построй тур',
                 'Включи музыку',
+                'Маршрут до филармонии в Калининграде',
                 ...examples,
               ]
             ).map((text, i) => (

@@ -4,6 +4,7 @@ import { mentionedCities, keywordSearch } from './search';
 import { refusal, unrelated } from './topic.mjs';
 import type { MapContext, ResponsePlan } from './navigator';
 
+import { travelChat } from '../city/travelChat';
 import { radioChat } from './radioChat';
 
 export type ChatPlan = ResponsePlan & {
@@ -40,6 +41,8 @@ export function chatPlan(
       'Откройте «Мировое радио» внизу карты и выберите станцию. Или назовите город, чтобы найти эфир рядом.',
       ['Радио из Калининграда']
     );
+  const travel = travelChat(q, context.cityId);
+  if (travel) return { ...travel, selection: [] };
   const playback = radioChat(q, radioContext);
   if (playback) return { ...playback, radio: true, selection: [] };
   if (/^(выбери |покажи )?(любой|случайный) город/.test(q)) {

@@ -97,6 +97,26 @@ export async function checkCity(browser, width) {
     await summary.getByText(/оценка/).waitFor();
     await root.getByText('← Назад').click();
     assert.equal(await button('Постпанк').getAttribute('aria-pressed'), 'true');
+    await button('ИИ-помощник').click();
+    const input = page.getByLabel('Запрос ИИ-помощнику');
+    await input.fill('Маршрут до филармонии в Калининграде');
+    await input.press('Enter');
+    await summary.getByText(/1,75/).waitFor();
+    await root.locator('.walking button').click();
+    await root
+      .locator('.walking')
+      .getByText(/недоступны/)
+      .waitFor();
+    await page.keyboard.press('Escape');
+    await input.fill('На машине');
+    await input.press('Enter');
+    await summary.getByText(/2,8/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goto(url + '#tour=moscow,spb,yakutsk');
+    await button('Рассчитать переезды').click();
+    const tour = page.getByLabel('Переезды тура');
+    await tour.getByText(/По дорогам · 706/).waitFor();
+    await tour.getByText(/По воздуху · оценка/).waitFor();
     assert.deepEqual(errors, []);
     console.log(
       width,

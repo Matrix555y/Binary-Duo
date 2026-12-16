@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Map as StreetMap, Marker, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import type { Areas } from './WalkZones';
 import { flight } from './camera';
 import { schematic, streetStyle } from './streets';
 import type { Point, Route } from './routing.mjs';
@@ -9,6 +10,7 @@ type Props = {
   start: Point;
   end?: Point;
   route?: Route;
+  areas?: Areas;
   reduced: boolean;
   picking: boolean;
   flying: boolean;
@@ -21,6 +23,7 @@ export default function StreetView({
   start,
   end,
   route,
+  areas,
   reduced,
   picking,
   flying,
@@ -203,6 +206,52 @@ export default function StreetView({
       if (map.getSource('journey')) map.removeSource('journey');
     };
   }, [map, route, start, end, reduced]);
+  useEffect(() => {
+    if (!map || !areas || flying) return;
+    const bounds = new LngLatBounds();
+    for (const f of areas.features)
+      for (const p of f.geometry.coordinates[0]) bounds.extend([p[0], p[1]]);
+    const before = map.getLayer('journey') ? 'journey' : undefined;
+    map.addSource('walk', { type: 'geojson', data: areas });
+    map.addLayer(
+      {
+        id: 'walk',
+        type: 'fill',
+        source: 'walk',
+        paint: {
+          'fill-color': ['match', ['get', 'minutes'], 10, '#d9ff45', 20, '#42e8c4', '#487bff'],
+          'fill-opacity': 0.35,
+        },
+      },
+      before
+    );
+    map.addLayer(
+      {
+        id: 'walk-edge',
+        type: 'line',
+        source: 'walk',
+        paint: {
+          'line-color': ['match', ['get', 'minutes'], 10, '#d9ff45', 20, '#42e8c4', '#487bff'],
+          'line-width': 2,
+        },
+      },
+      before
+    );
+    const previous = overview.current;
+    overview.current = () => {
+      map.resize();
+      map.fitBounds(bounds, { padding: 50, duration: 0 });
+    };
+    overview.current();
+    return () => {
+      if (live.current !== map) return;
+      overview.current = previous;
+      map.removeLayer('walk-edge');
+      map.removeLayer('walk');
+      map.removeSource('walk');
+      if (!node.current?.closest('.in-flight')) overview.current();
+    };
+  }, [map, areas, flying, route]);
   useEffect(() => {
     if (!map || !route || !flying || reduced) return;
     const track = flight(route.geometry.coordinates);
