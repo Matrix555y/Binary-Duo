@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { chatPlan, type ChatPlan } from './lib/chat';
+import { canDiscuss, topicOf, guide } from './lib/siteGuide.mjs';
+import { refusal } from './lib/topic.mjs';
 import { examples } from './lib/localNavigator';
 import { executeActions, type Action, type MapContext } from './lib/navigator';
-import { type Band } from './lib/data';
+import { bands, type Band } from './lib/data';
 import type { useRadio } from './useRadio';
 import { stationCountry } from './lib/radio';
 import BandCard from './BandCard';
@@ -31,6 +33,8 @@ interface Props {
 export default function Navigator({ context, apply, snapshot, close, radio }: Props) {
   const [query, setQuery] = useState('');
   const [plan, setPlan] = useState<ChatPlan>();
+  const subject = useRef<string>();
+  const [notice, setNotice] = useState('');
   const [history, setHistory] = useState<{ question: string; reply: string }[]>([]);
   const previous = useRef<Band[]>([]);
   const thread = useRef<HTMLDivElement>(null);
@@ -80,6 +84,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
     if (!text || busy) return;
     const controller = new AbortController();
     pending.current = controller;
+    setNotice('');
     setBusy(true);
     setQuery('');
     if (plan)
@@ -103,6 +108,28 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         followups: ['Включи музыку'],
       };
     }
+    const topic = topicOf(text);
+    const contextual = !!subject.current || !!previous.current.length;
+    const named = result.selection.some((b) => text.toLowerCase().includes(b.name.toLowerCase()));
+    const allowed = canDiscuss(text, contextual, named);
+    const talk =
+      allowed &&
+      !result.radio &&
+      !result.actions.some(
+        (a) =>
+          ['route_to', 'set_travel_mode', 'plan_tour', 'show_concerts', 'fly_to_city'].includes(
+            a.type
+          ) && !result.selection.length
+      );
+    const section = topic || subject.current;
+    if (talk && section && !result.selection.length && result.reply === refusal) {
+      result = { ...result, reply: guide[section] };
+    }
+    const focus = result.selection.length
+      ? result.selection
+      : topic || subject.current
+        ? []
+        : previous.current;
     try {
       const travel = result.actions.find(
         (a) => a.type === 'route_to' || a.type === 'set_travel_mode'
@@ -122,26 +149,61 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
             result = { ...result, actions: [checked.action] };
         }
       }
-      if (location.protocol !== 'file:' && navigator.onLine && result.task) {
+      if (talk && (location.protocol === 'file:' || !navigator.onLine)) {
+        setNotice('Без сети · ответ приложения');
+      } else if (talk) {
         const response = await fetch('/api/navigator', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             messages: [{ role: 'user', text }],
-            discuss: { task: result.task, bandIds: result.selection.slice(0, 5).map((b) => b.id) },
+            chat: {
+              task: result.task,
+              topic: subject.current,
+              bandIds: focus.slice(0, 5).map((b) => b.id),
+            },
           }),
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8500)]),
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(9500)]),
         });
         if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
           const remote = await response.json();
-          if (remote.mode === 'ai' && typeof remote.reply === 'string' && remote.reply.trim())
+          if (remote.mode === 'ai' && typeof remote.reply === 'string' && remote.reply.trim()) {
             result = { ...result, mode: 'ai', reply: remote.reply };
-        }
+            const picks = Array.isArray(remote.bandIds)
+              ? bands.filter((b) => remote.bandIds.includes(b.id)).slice(0, 5)
+              : [];
+            if (picks.length && !result.actions.length && !result.selection.length) {
+              result = {
+                ...result,
+                selection: picks,
+                actions: [{ type: 'show_bands', bandIds: picks.map((b) => b.id) }],
+                followups: ['Расскажи про первую', 'Похожие', 'Как связаться?'],
+              };
+            }
+          } else if (remote.reason === 'scope') {
+            result = {
+              reply: refusal,
+              mode: 'local',
+              actions: [],
+              selection: [],
+              followups: examples.slice(0, 2),
+            };
+          } else if (!controller.signal.aborted) setNotice('ИИ не ответил · ответ приложения');
+        } else if (!controller.signal.aborted)
+          setNotice(
+            response.status === 429
+              ? 'Слишком много запросов · ответ приложения'
+              : 'Сервис недоступен · ответ приложения'
+          );
       }
     } catch {
-      /* Local results remain available offline. */
+      if (talk && !controller.signal.aborted) setNotice('Нет связи с ИИ · ответ приложения');
     }
     if (controller.signal.aborted) return;
+    if (talk && result.reply !== refusal) {
+      if (result.selection.length) subject.current = undefined;
+      else if (topic) subject.current = topic;
+    }
     if (result.selection.length) previous.current = result.selection;
     setPlan(result);
     if (result.actions.length) {
@@ -175,13 +237,13 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         <div ref={latest} className="chat-turn" aria-live="polite">
           {!plan && !busy && (
             <p>
-              Могу включить музыку, сравнить группы или собрать тур. Попробуйте «Включи топовое
-              радио».
+              Спросите, как устроена Звукорбита, или расскажите, что хотите послушать. Можно
+              уточнять по ходу разговора.
             </p>
           )}
           {(busy || plan) && <span>{last}</span>}
           {busy ? (
-            <p className="loading">Смотрю каталог…</p>
+            <p className="loading">Подбираю ответ…</p>
           ) : (
             plan && (
               <>
@@ -203,7 +265,9 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
                   </div>
                 )}
                 {!plan.radio && (
-                  <small>{plan.mode === 'local' ? 'Локальный режим' : 'Ответ модели'}</small>
+                  <small>
+                    {plan.mode === 'ai' ? 'Ответ модели' : notice || 'Ответ приложения'}
+                  </small>
                 )}
                 {undo.current && (
                   <button
@@ -212,6 +276,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
                       undo.current?.();
                       undo.current = undefined;
                       previous.current = [];
+                      subject.current = undefined;
                       setHistory([]);
                       setPlan(undefined);
                     }}
@@ -227,6 +292,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
           <div className="suggestions">
             {(
               plan?.followups || [
+                'Как поделиться музыкой с друзьями?',
                 'Найди постпанк из Калининграда',
                 'Подбери разогрев',
                 'Построй тур',
@@ -252,7 +318,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         <input
           aria-label="Запрос ИИ-помощнику"
           ref={input}
-          placeholder="Спросите о музыке…"
+          placeholder="О музыке и Звукорбите…"
           maxLength={300}
           value={query}
           onChange={(e) => setQuery(e.target.value)}

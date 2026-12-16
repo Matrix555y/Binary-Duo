@@ -5,6 +5,7 @@ import { refusal, unrelated } from './topic.mjs';
 import type { MapContext, ResponsePlan } from './navigator';
 
 import { travelChat } from '../city/travelChat';
+import { guide, topicOf, asksForHelp } from './siteGuide.mjs';
 import { radioChat } from './radioChat';
 
 export type ChatPlan = ResponsePlan & {
@@ -31,16 +32,9 @@ export function chatPlan(
     return say(
       'Привет! Я подбираю музыку из каталога, сравниваю группы и помогаю с турами. Что хочется послушать?'
     );
-  if (/как (составить|построить|спланировать).*(тур|маршрут)/.test(q))
-    return say(
-      'Укажите жанр, старт и число городов от 3 до 8. Например, выберите запрос ниже. В плане тура можно уточнить финиш и скачать афишу.',
-      [examples[1]]
-    );
-  if (/как (включить|слушать|найти).*радио/.test(q))
-    return say(
-      'Откройте «Мировое радио» внизу карты и выберите станцию. Или назовите город, чтобы найти эфир рядом.',
-      ['Радио из Калининграда']
-    );
+  const topic = topicOf(q);
+  const help = topic && asksForHelp(q) && !/как (дойти|доехать|добраться) (до|к|в) /.test(q);
+  if (help && topic !== 'artists') return say(guide[topic]);
   const travel = travelChat(q, context.cityId);
   if (travel) return { ...travel, selection: [] };
   const playback = radioChat(q, radioContext);
@@ -60,7 +54,7 @@ export function chatPlan(
     .sort((a, b) => q.indexOf(a.name.toLowerCase()) - q.indexOf(b.name.toLowerCase()));
   if (/связаться|контакт|написать группе|где (их )?послушать/.test(q)) {
     const selection = named.length ? named : previous;
-    if (!selection.length) return say('О какой группе речь? Напишите название из каталога.');
+    if (!selection.length) return say(guide.artists);
     const reply = q.includes('послушать')
       ? 'В карточках ниже есть опубликованные ссылки. Если стриминга нет, загляните в источник группы.'
       : selection.some((b) => b.bookingContact)
@@ -68,6 +62,7 @@ export function chatPlan(
         : 'Для этой подборки нет контактов для букинга. Проверьте официальные страницы в карточках.';
     return { ...say(reply, ['Кого ещё?']), selection };
   }
+  if (help && topic === 'artists' && !named.length) return say(guide.artists);
   const compare = /сравни|чем (они |эти группы )?отличаются|в чем разница/.test(q);
   const detail = /подробн|расскажи|кто (они|это)|что за групп|откуда|первую|вторую/.test(q);
   const next =
@@ -89,7 +84,7 @@ export function chatPlan(
     !city &&
     !style &&
     !command &&
-    /они|них|перв|втор|подробн|эти|отличаются|сравни|послушать|похож|еще|посоветуешь|другие|их|расскажи/.test(
+    /они|них|котор|какая|почему|перв|втор|подробн|эти|отличаются|сравни|послушать|похож|еще|посоветуешь|другие|их|расскажи/.test(
       q
     );
   if (

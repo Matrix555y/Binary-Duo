@@ -115,7 +115,7 @@ async function complete(provider, system, user, signal) {
   return null;
 }
 
-export async function generateJson({ system, user, timeoutMs = 8000 }) {
+export async function generateJson({ system, user, timeoutMs = 8000, chat = false }) {
   const primary =
     process.env.LLM_PROVIDER || (process.env.GIGACHAT_AUTH_KEY ? 'gigachat' : 'gemini');
   if (primary === 'none') return null;
@@ -133,8 +133,16 @@ export async function generateJson({ system, user, timeoutMs = 8000 }) {
     const budget = Math.floor((end - Date.now()) / (chain.length - index));
     if (budget < 1) break;
     try {
-      const text = await complete(provider, system, user, AbortSignal.timeout(budget));
+      const plain = chat && provider === 'gigachat';
+      const prompt = !chat
+        ? system
+        : system +
+          (plain
+            ? '\nОтветь пользователю обычным текстом без разметки и JSON.'
+            : '\nВерни только валидный JSON {"reply":"ответ пользователю"}.');
+      const text = await complete(provider, prompt, user, AbortSignal.timeout(budget));
       if (typeof text !== 'string') continue;
+      if (plain && text.trim() && !text.trim().startsWith('{')) return { reply: text.trim() };
       const value = JSON.parse(
         text
           .trim()

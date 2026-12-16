@@ -287,7 +287,10 @@ try {
       await page.route('**/api/navigator', (r) => r.fulfill({ json: { mode: 'local' } }));
       await page.getByRole('button', { name: 'ИИ-помощник', exact: true }).click();
       await page.getByRole('button', { name: /Составь тур для панк/ }).click();
-      await page.getByText('Локальный режим').waitFor();
+      await page
+        .locator('.chat-turn[aria-live]')
+        .getByText('Ответ приложения', { exact: true })
+        .waitFor();
       assert.equal(await page.locator('.itinerary ol > li').count(), 5);
       assert.equal(await page.locator('.itinerary ol > li strong').first().textContent(), 'Казань');
       assert.ok((await page.locator('.itinerary summary').count()) > 0);
@@ -338,6 +341,10 @@ try {
       await page.getByRole('button', { name: 'ИИ-помощник', exact: true }).click();
       const chatInput = page.getByLabel('Запрос ИИ-помощнику');
       const reply = page.locator('.chat-turn[aria-live] p:not(.loading)');
+      await chatInput.fill('Как поделиться музыкой с друзьями?');
+      await chatInput.press('Enter');
+      await reply.filter({ hasText: 'Поделиться группами' }).waitFor();
+      await page.getByText('ИИ не ответил · ответ приложения').waitFor();
       for (const [text, expected] of [
         ['Постпанк из Калининграда', 'Gibel Sada'],
         ['Сравни их', 'blind seagull'],
@@ -348,7 +355,7 @@ try {
         await chatInput.press('Enter');
         await reply.filter({ hasText: expected }).waitFor();
       }
-      assert.equal(await page.locator('.chat-turn').count(), 4);
+      assert.equal(await page.locator('.chat-turn').count(), 5);
       const sendToRadio = async (text) => {
         await chatInput.fill(text);
         await chatInput.press('Enter');

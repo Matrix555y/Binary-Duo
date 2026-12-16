@@ -2,6 +2,7 @@ import { knownVenue } from '../src/city/access.mjs';
 import { profiles } from '../src/city/routing.mjs';
 import bands from '../src/data/bands.json' with { type: 'json' };
 import cities from '../src/data/cities.json' with { type: 'json' };
+import { converse } from './_conversation.mjs';
 import { generateJson } from './_llm.mjs';
 import { discuss, musicQuery } from './_music.mjs';
 import { unrelated, refusal } from '../src/lib/topic.mjs';
@@ -116,6 +117,17 @@ export default async function handler(req, res) {
   if (unrelated(text)) return send(200, { mode: 'local', reply: refusal, actions: [] });
   const ip = req.headers['x-real-ip'] || req.socket?.remoteAddress;
   if (!limit(ip)) return send(429);
+  if (body.chat) {
+    const { bandIds, topic, task } = body.chat;
+    if (
+      !Array.isArray(bandIds) ||
+      bandIds.length > 5 ||
+      bandIds.some((id) => !groups.has(id)) ||
+      (topic !== undefined && typeof topic !== 'string')
+    )
+      return send(400);
+    return send(200, await converse(text, { bandIds, topic, task }));
+  }
   if (body.discuss) {
     const { task, bandIds } = body.discuss;
     if (typeof task !== 'string' || !Array.isArray(bandIds) || bandIds.length > 5) return send(400);
