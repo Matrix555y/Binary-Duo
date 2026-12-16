@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { watchIdle } from './visualizer/idle';
+import type { Destination } from './city/venues';
 import Opening from './show/Opening';
 import Presentation from './show/Presentation';
 import { soundtrack, type Score } from './show/player';
@@ -27,6 +28,18 @@ import { upcomingConcerts, type ConcertPeriod } from './lib/concerts';
 
 type Mode = 'catalog' | 'tour' | 'concerts';
 
+const CityMap = lazy(() =>
+  import('./city/CityMap').catch(() => ({
+    default: ({ close }: { close: () => void }) => (
+      <dialog className="dialog" open>
+        Не удалось загрузить карту города.{' '}
+        <button className="action" onClick={close}>
+          Назад
+        </button>
+      </dialog>
+    ),
+  }))
+);
 const Space = lazy(() => import('./visualizer/Overlay'));
 const Globe = lazy(() =>
   import('./Globe').catch(() => ({
@@ -43,6 +56,7 @@ const Globe = lazy(() =>
   }))
 );
 export default function App() {
+  const [destination, setDestination] = useState<Destination>();
   const [page, setPage] = useState(currentPage);
   const home = ['radio', 'favorites', 'profile'].includes(page);
   const [linked] = useState(() => readTourLink(location.hash));
@@ -159,6 +173,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', back);
   }, []);
   const blocked = !!(
+    destination ||
     page === 'profile' ||
     page === 'favorites' ||
     score ||
@@ -340,7 +355,7 @@ export default function App() {
   }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
-      if (concertPopup || score || opening || space) return;
+      if (destination || concertPopup || score || opening || space) return;
       if (
         !blocked &&
         event.code === 'KeyV' &&
@@ -710,6 +725,7 @@ export default function App() {
               />
             )}
             <Catalog
+              openMap={setDestination}
               regionPoint={regionPoint}
               canPlay={radio.stations.length > 0}
               playNearby={(id) => {
@@ -754,7 +770,24 @@ export default function App() {
         />
       )}
       <RadioBar radio={radio} openStations={() => openStations()} />
-      {concertPopup && <ConcertPopup listing={concertPopup} close={() => setConcertCity('')} />}
+      {concertPopup && (
+        <ConcertPopup
+          openMap={setDestination}
+          listing={concertPopup}
+          close={() => setConcertCity('')}
+        />
+      )}
+      {destination && (
+        <Suspense
+          fallback={
+            <p className="map-notice" role="status">
+              Открываем город…
+            </p>
+          }
+        >
+          <CityMap {...destination} close={() => setDestination(undefined)} />
+        </Suspense>
+      )}
       {dialog && (
         <ControlsDialog
           disabledSpace={disabled}

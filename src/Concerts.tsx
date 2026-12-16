@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { venueOf, type Destination } from './city/venues';
 import Icon from './Icon';
 import { concertCount, concertPeriods, type ConcertCity, type ConcertPeriod } from './lib/concerts';
 
@@ -63,7 +64,15 @@ export function ConcertPanel({
   );
 }
 
-export function ConcertPopup({ listing, close }: { listing: ConcertCity; close(): void }) {
+export function ConcertPopup({
+  listing,
+  close,
+  openMap,
+}: {
+  listing: ConcertCity;
+  close(): void;
+  openMap(destination: Destination): void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const node = dialog.current!;
@@ -113,17 +122,16 @@ export function ConcertPopup({ listing, close }: { listing: ConcertCity; close()
               <div>
                 <h3>{event.title}</h3>
                 <p>{event.venue}</p>
-                <a
-                  className="venue-map"
-                  href={
-                    'https://yandex.ru/maps/?text=' +
-                    encodeURIComponent(listing.city.name + ', ' + event.venue)
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Найти площадку в Яндекс Картах ↗
-                </a>
+                {venueOf(listing.city, event.venue) && (
+                  <button
+                    className="venue-map"
+                    onClick={() =>
+                      openMap({ city: listing.city, venue: venueOf(listing.city, event.venue) })
+                    }
+                  >
+                    Маршрут
+                  </button>
+                )}
                 <a
                   href={event.sourceUrl}
                   target="_blank"

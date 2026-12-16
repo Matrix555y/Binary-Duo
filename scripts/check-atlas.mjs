@@ -39,9 +39,12 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     await button('Постпанк').click();
     await page.locator('.city-result button').filter({ hasText: 'Калининград' }).click();
-    const route = page.getByRole('link', { name: /Маршрут до центра/ });
-    const destination = new URL(await route.getAttribute('href')).searchParams.get('rtext');
-    assert.match(destination, /^~54\.\d+,20\.\d+$/);
+    await button('Открыть на реальной карте').click();
+    await page
+      .getByLabel('Площадка')
+      .selectOption({ label: 'Калининградская областная филармония' });
+    await page.getByText(/Сохранённый маршрут/).waitFor();
+    await page.getByRole('button', { name: /Назад/ }).click();
     assert.equal(await button('Постпанк').getAttribute('aria-pressed'), 'true');
     await button('Нравится · Gibel Sada').click();
     await button('Моя подборка').click();
@@ -67,9 +70,11 @@ try {
     await page.reload();
     assert.equal(await select.inputValue(), 'Solar Pulse');
     await page.getByRole('button', { name: 'Концерты', exact: true }).click();
-    await page.locator('.concert-cities button').first().click();
-    const link = page.locator('.venue-map').first();
-    assert.ok(new URL(await link.getAttribute('href')).searchParams.get('text').includes(', '));
+    await page.locator('.concert-cities button').filter({ hasText: 'Калининград' }).click();
+    await page.locator('.venue-map').first().click();
+    await page.getByText(/Сохранённый маршрут/).waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.concert-popup[open]').waitFor();
     assert.deepEqual(errors, []);
     console.log(width, 'offline map, sharing, theme, venue OK');
     await page.close();

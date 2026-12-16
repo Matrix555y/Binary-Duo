@@ -1,3 +1,4 @@
+import { checkCity } from './check-city.mjs';
 import { checkSpace } from './check-space.mjs';
 import { checkShow } from './check-show.mjs';
 import { readFile } from 'node:fs/promises';
@@ -392,6 +393,7 @@ try {
     } finally {
       await context.close();
     }
+    if (process.env.SHOW_OFFLINE) await checkCity(browser, width);
     await checkShow(browser, url, width);
   }
 } finally {

@@ -5,6 +5,7 @@ import BandCard from './BandCard';
 import { bands, byCity, cities, GENRES, type Genre, type Band } from './lib/data';
 
 interface Props {
+  openMap(destination: import('./city/venues').Destination): void;
   regionPoint?: { lat: number; lon: number };
   playNearby(id: string): void;
   canPlay: boolean;
@@ -20,6 +21,7 @@ interface Props {
   clear(): void;
 }
 export default function Catalog({
+  openMap,
   regionPoint,
   playNearby,
   canPlay,
@@ -95,24 +97,9 @@ export default function Catalog({
           <span className="crumb"> / {city?.name || region}</span>
           <h2>{city?.name || region}</h2>
           {city && (
-            <a
-              className="band-link"
-              href={'https://yandex.ru/maps/?ll=' + city.lon + ',' + city.lat + '&z=13'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Улицы города ↗
-            </a>
-          )}
-          {city && (
-            <a
-              className="band-link"
-              href={'https://yandex.ru/maps/?rtext=~' + city.lat + ',' + city.lon}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Маршрут до центра ↗
-            </a>
+            <button className="action" onClick={() => openMap({ city })}>
+              <Icon name="pin" /> Открыть на реальной карте
+            </button>
           )}
           {city && (
             <button className="action" disabled={!canPlay} onClick={() => playNearby(city.id)}>
