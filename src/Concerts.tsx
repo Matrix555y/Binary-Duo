@@ -7,11 +7,15 @@ const shortDate = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long',
 const labelDate = (date: string) => shortDate.format(new Date(date));
 
 export function ConcertPanel({
+  filter,
+  setFilter,
   listing,
   period,
   changePeriod,
   openCity,
 }: {
+  filter: string;
+  setFilter(value: string): void;
   listing: ConcertCity[];
   period: ConcertPeriod;
   changePeriod(days: ConcertPeriod): void;
@@ -24,6 +28,14 @@ export function ConcertPanel({
       <p className="concert-meta" aria-live="polite">
         {concertCount(count)} · Городов: {listing.length}
       </p>
+      <input
+        type="search"
+        className="event-filter"
+        placeholder="Артист, город или площадка"
+        aria-label="Поиск концертов"
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      />
       <div className="concert-periods" role="group" aria-label="Период афиши">
         {concertPeriods.map((days) => (
           <button
@@ -40,11 +52,32 @@ export function ConcertPanel({
         <ul className="concert-cities">
           {listing.map(({ city, events }) => (
             <li key={city.id}>
-              <button className="row" onClick={() => openCity(city.id)} aria-haspopup="dialog">
+              <button
+                className="row"
+                aria-label={[
+                  city.name,
+                  concertCount(events.length),
+                  events[0].title,
+                  labelDate(events[0].date),
+                  events[0].time,
+                  events[0].venue,
+                ].join(' · ')}
+                onClick={() => openCity(city.id)}
+                aria-haspopup="dialog"
+              >
+                <time className="event-date" dateTime={events[0].date}>
+                  <strong>{events[0].date.slice(-2)}</strong>
+                  {new Intl.DateTimeFormat('ru', { month: 'short', timeZone: 'UTC' })
+                    .format(new Date(events[0].date))
+                    .replace('.', '')}
+                </time>
                 <span>
                   <strong>{city.name}</strong>
                   <small className="gig-name">{events[0].title}</small>
-                  <small>{events[0].today ? 'Сегодня' : labelDate(events[0].date)}</small>
+                  <small>
+                    {events[0].today ? 'Сегодня · ' : ''}
+                    {events[0].time} · {events[0].venue}
+                  </small>
                 </span>
                 <b>{concertCount(events.length)}</b>
               </button>
@@ -53,14 +86,14 @@ export function ConcertPanel({
         </ul>
       ) : (
         <p className="empty">
-          {period < 30
-            ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
-            : 'На ближайшие 30 дней в подборке пока нет концертов.'}
+          {filter.trim()
+            ? 'Совпадений нет. Измените запрос или период.'
+            : period < 30
+              ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
+              : 'На ближайшие 30 дней в подборке пока нет концертов.'}
         </p>
       )}
-      <p className="concert-checked">
-        Подборка по афишам площадок и билетных сервисов · 14 декабря 2026
-      </p>
+      <p className="concert-checked">Подборка по афишам площадок и билетных сервисов</p>
     </section>
   );
 }

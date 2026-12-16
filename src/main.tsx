@@ -8,6 +8,7 @@ import './style.css';
 import './tune.css';
 import './atlas.css';
 import './aurora.css';
+import './drawers.css';
 import icon from './assets/favicon.svg?inline';
 document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = icon;
 if (lightweight) document.documentElement.classList.add('lightweight');

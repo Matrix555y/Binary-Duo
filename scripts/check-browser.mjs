@@ -194,9 +194,12 @@ try {
         await page.locator('.saved-page').getByText('Тёмная тема').click();
         await page.locator('.saved-page').getByText('Справка').click();
       } else {
+        await page.locator('.atlas-tools summary').click();
         await page.getByRole('button', { name: 'Светлая тема' }).click();
         await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+        await page.locator('.atlas-tools summary').click();
         await page.getByRole('button', { name: 'Тёмная тема' }).click();
+        await page.locator('.atlas-tools summary').click();
         await page.getByRole('button', { name: 'Помощь' }).click();
       }
       await page.getByRole('heading', { name: 'Как поймать волну' }).waitFor();
@@ -280,7 +283,7 @@ try {
       await afisha.getByRole('heading', { name: 'Зима начинается с Якутии' }).waitFor();
       await afisha.getByRole('button', { name: 'Закрыть афишу' }).click();
       await afisha.waitFor({ state: 'hidden' });
-      await page.clock.setFixedTime(new Date('2027-03-01T00:00:00Z'));
+      await page.clock.setFixedTime(new Date('2100-03-01T00:00:00Z'));
       await page.getByRole('button', { name: 'Каталог', exact: true }).click();
       await page.getByRole('button', { name: 'Афиша', exact: true }).click();
       await page.getByText('На ближайшие 30 дней в подборке пока нет концертов.').waitFor();

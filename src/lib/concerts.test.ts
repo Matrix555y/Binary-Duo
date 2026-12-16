@@ -19,5 +19,5 @@ test('период меняет количество концертов и по�
   expect(eventsIn('yakutsk', now, 30).some(({ id }) => id === 'yakutsk-winter')).toBe(true);
   const counts = upcomingConcerts(Date.parse(now), 30).map(({ events }) => events.length);
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
-  expect(upcomingConcerts(Date.parse('2027-03-01T00:00:00Z'), 30)).toEqual([]);
+  expect(upcomingConcerts(Date.parse('2100-03-01T00:00:00Z'), 30)).toEqual([]);
 });

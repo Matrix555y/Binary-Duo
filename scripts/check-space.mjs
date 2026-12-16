@@ -17,7 +17,8 @@ export async function checkSpace(browser, url, width) {
     await page.route('**/*.api.radio-browser.info/**', (r) => r.fulfill({ json: [] }));
     await page.goto(url + '#radio');
     await page.getByRole('button', { name: 'Карта', exact: true }).click();
-    await page.locator('.space-launch').click();
+    await page.locator('.atlas-tools summary').click();
+    await page.getByRole('button', { name: 'Космос', exact: true }).click();
     const view = page.locator('.space-view');
     await view.waitFor();
     const canvas = view.locator('canvas');
@@ -26,7 +27,10 @@ export async function checkSpace(browser, url, width) {
     assert.equal(await view.innerText(), '');
     const count = 10;
     const names = new Set();
-    const output = process.env.CLIPS || process.env.SHOW_CAPTURE ? 'demo/scenes' : join(tmpdir(), 'orbit-scenes');
+    const output =
+      process.env.CLIPS || process.env.SHOW_CAPTURE
+        ? 'demo/scenes'
+        : join(tmpdir(), 'orbit-scenes');
     await mkdir(output, { recursive: true });
     for (let i = 0; i < count; i++) {
       if (i) await page.keyboard.press('ArrowRight');

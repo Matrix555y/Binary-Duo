@@ -1,3 +1,4 @@
+import { Tools, useDrawer, useGrip } from './Drawers';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { watchIdle } from './visualizer/idle';
@@ -82,6 +83,7 @@ export default function App() {
   );
   const tourMode = mode === 'tour';
   const concertMode = mode === 'concerts';
+  const [eventFilter, setEventFilter] = useState('');
   const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
   const [concertNow, setConcertNow] = useState(() => Date.now());
   const [concertCity, setConcertCity] = useState('');
@@ -103,6 +105,11 @@ export default function App() {
   const [sheet, setSheet] = useState<'small' | 'middle' | 'expanded'>(
     linked.ids.length || initial.city ? 'expanded' : 'middle'
   );
+  const drawer = useDrawer('каталог');
+  const grip = useGrip(
+    (down) => setSheet(down ? 'small' : 'expanded'),
+    () => setSheet(sheet === 'expanded' ? 'small' : sheet === 'small' ? 'middle' : 'expanded')
+  );
   const [artistId, setArtistId] = useState('');
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -121,9 +128,13 @@ export default function App() {
   const concertListing = useMemo(
     () =>
       concertMode || tourMode || page === 'radio' || page === 'home'
-        ? upcomingConcerts(concertNow, page === 'radio' ? 14 : concertPeriod)
+        ? upcomingConcerts(
+            concertNow,
+            page === 'radio' ? 14 : concertPeriod,
+            concertMode ? eventFilter : ''
+          )
         : [],
-    [concertMode, tourMode, concertNow, concertPeriod, page]
+    [concertMode, tourMode, concertNow, concertPeriod, page, eventFilter]
   );
   const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
 
@@ -182,6 +193,7 @@ export default function App() {
     setPage(next);
   }
   function visit(next: Page) {
+    drawer.pin();
     if (next === 'streets') {
       const city =
         cities.find((c) => c.id === cityId) ||
@@ -247,6 +259,7 @@ export default function App() {
     };
   }
   function applyAction(action: Action) {
+    drawer.pin();
     if (['show_bands', 'open_band'].includes(action.type)) {
       setArtistId('');
       setFilters(initialFilters);
@@ -316,6 +329,7 @@ export default function App() {
       setCity('');
       setRegion('');
       setConcertNow(Date.now());
+      setEventFilter('');
       setConcertPeriod(action.days);
       setConcertCity(target?.id || '');
       return;
@@ -360,6 +374,7 @@ export default function App() {
     setCityIds((ids) => (ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id]));
   }
   function selectCity(id: string) {
+    drawer.pin();
     setArtistId('');
     if (home) navigate('map');
     if (initial.band && search.query === initial.band.name) {
@@ -378,6 +393,7 @@ export default function App() {
   }
   const [regionPoint, setRegionPoint] = useState<{ lat: number; lon: number }>();
   function selectRegion(name: string, point?: { lat: number; lon: number }) {
+    drawer.pin();
     setArtistId('');
     setRegionPoint(point);
     studio.tone();
@@ -389,6 +405,7 @@ export default function App() {
     setMode('catalog');
   }
   function chooseGenre(id: string) {
+    drawer.pin();
     setArtistId('');
     studio.tone();
 
@@ -396,6 +413,7 @@ export default function App() {
     setGenre(id);
   }
   function changeMode(next: Mode) {
+    drawer.pin();
     setArtistId('');
     navigate(next === 'concerts' ? 'concerts' : next === 'catalog' ? 'music' : 'map');
     setSheet('expanded');
@@ -662,15 +680,6 @@ export default function App() {
           </a>
           <Sections page={tourMode ? 'concerts' : page} go={visit} />
           <div className="toolbar">
-            <button
-              className="action space-launch"
-              aria-label="Космос"
-              title="Космос (V)"
-              onClick={() => setSpace('manual')}
-            >
-              <Icon name="orbit" />
-              <span>Космос</span>
-            </button>
             {globe && (
               <button
                 className="action icon-button"
@@ -682,13 +691,6 @@ export default function App() {
               </button>
             )}
             <Favorites />
-            <button
-              className="action profile-open"
-              aria-label="Профиль"
-              onClick={() => visit('profile')}
-            >
-              <Icon name="user" />
-            </button>
             <button
               className="action nav-launch"
               aria-label="ИИ-помощник"
@@ -708,31 +710,25 @@ export default function App() {
               <span>Команды</span>
               <kbd>⌘ K</kbd>
             </button>
-            <button
-              className="action icon-button"
-              aria-label={studio.light ? 'Тёмная тема' : 'Светлая тема'}
-              title="Цветовая тема"
-              onClick={studio.toggleTheme}
-            >
-              <Icon name={studio.light ? 'moon' : 'sun'} />
-            </button>
-            <button
-              className="action icon-button"
-              aria-label="Звуки интерфейса"
-              title="Звуки интерфейса"
-              aria-pressed={studio.sound}
-              onClick={studio.toggleSound}
-            >
-              <Icon name={studio.sound ? 'sound' : 'mute'} />
-            </button>
-            <button
-              className="action icon-button help-button"
-              aria-label="Помощь"
-              title="Помощь (?)"
-              onClick={() => setDialog('help')}
-            >
-              ?
-            </button>
+            <Tools>
+              <button onClick={() => setSpace('manual')}>
+                <Icon name="orbit" /> Космос
+              </button>
+              <button className="tools-profile" onClick={() => visit('profile')}>
+                <Icon name="user" /> Профиль
+              </button>
+              <button onClick={studio.toggleTheme}>
+                <Icon name={studio.light ? 'moon' : 'sun'} />
+                {studio.light ? 'Тёмная тема' : 'Светлая тема'}
+              </button>
+              <button aria-pressed={studio.sound} onClick={studio.toggleSound}>
+                <Icon name={studio.sound ? 'sound' : 'mute'} />
+                Звуки интерфейса
+              </button>
+              <button onClick={() => setDialog('help')}>
+                <b aria-hidden="true">?</b>Помощь
+              </button>
+            </Tools>
           </div>
         </div>
         {!concertMode && (
@@ -766,30 +762,18 @@ export default function App() {
           </div>
         )}
       </header>
+      {!home && !opening && !score && drawer.grip}
       <aside
+        {...drawer.hold}
         aria-label="Каталог, афиша и план тура"
         ref={panel}
-        onTouchStart={(e) => {
-          if (e.currentTarget.scrollTop <= 0)
-            e.currentTarget.dataset.start = String(e.touches[0].clientY);
-        }}
-        onTouchEnd={(e) => {
-          const start = Number(e.currentTarget.dataset.start);
-          delete e.currentTarget.dataset.start;
-          const dy = e.changedTouches[0].clientY - start;
-          if (dy < -55) setSheet(sheet === 'small' ? 'middle' : 'expanded');
-          if (dy > 55 && e.currentTarget.scrollTop <= 0)
-            setSheet(sheet === 'expanded' ? 'middle' : 'small');
-        }}
-        className={sheet}
+        className={sheet + drawer.state}
       >
         <button
           className="sheet-toggle"
           aria-label={sheet === 'expanded' ? 'Свернуть панель' : 'Развернуть панель'}
           aria-expanded={sheet === 'expanded'}
-          onClick={() =>
-            setSheet(sheet === 'expanded' ? 'small' : sheet === 'small' ? 'middle' : 'expanded')
-          }
+          {...grip}
         >
           <i />
         </button>
@@ -808,6 +792,8 @@ export default function App() {
         </div>
         {concertMode ? (
           <ConcertPanel
+            filter={eventFilter}
+            setFilter={setEventFilter}
             listing={concertListing}
             period={concertPeriod}
             changePeriod={setConcertPeriod}

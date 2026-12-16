@@ -12,11 +12,17 @@ export function concertCount(count: number) {
   return count + ' ' + noun;
 }
 
-export function upcomingConcerts(now: number, days: ConcertPeriod) {
+export function upcomingConcerts(now: number, days: ConcertPeriod, filter = '') {
+  const normalize = (text: string) => text.toLowerCase().replaceAll('ё', 'е');
+  const query = normalize(filter.trim());
   return cities
     .map((city) => {
       const events = concerts
-        .filter((event) => event.cityId === city.id)
+        .filter(
+          (event) =>
+            event.cityId === city.id &&
+            (!query || normalize([city.name, event.venue, event.title].join(' ')).includes(query))
+        )
         .flatMap((event) => {
           // The published offset keeps the day and time local to the venue.
           const starts = Date.parse(event.startsAt);

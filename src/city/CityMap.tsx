@@ -1,3 +1,4 @@
+import { useDrawer, useGrip } from '../Drawers';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { cities } from '../lib/data';
 import Icon from '../Icon';
@@ -64,6 +65,16 @@ function RouteView({
   );
   const ref = useRef<HTMLDialogElement>(null);
   const [compact, setCompact] = useState(false);
+  const drawer = useDrawer('навигатор');
+  const grip = useGrip(setCompact, () => setCompact(!compact));
+  const selectVenue = useCallback(
+    (v: typeof venue) => {
+      drawer.pin();
+      setCompact(false);
+      setTarget(v);
+    },
+    [drawer.pin]
+  );
   const stop = useCallback(() => setFlying(false), []);
   useEffect(() => {
     const dialog = ref.current!;
@@ -143,9 +154,10 @@ function RouteView({
         else close();
       }}
     >
-      <div className="city-layout">
+      <div className={'city-layout' + drawer.state}>
+        {!nav.journey && !flying && drawer.grip}
         {!nav.journey && (
-          <header className="city-heading">
+          <header {...drawer.hold} className="city-heading">
             <button className="action" onClick={close}>
               ← Назад
             </button>
@@ -175,7 +187,7 @@ function RouteView({
         <StreetView
           start={start}
           venues={options}
-          selectVenue={setTarget}
+          selectVenue={selectVenue}
           end={target?.coordinates}
           journey={nav.journey}
           route={nav.journey ? nav.journey.route : route}
@@ -195,12 +207,12 @@ function RouteView({
             stop={nav.stop}
           />
         ) : (
-          <section className={'city-sheet' + (compact ? ' compact' : '')} aria-label="План поездки">
-            <button
-              className="city-fold"
-              aria-expanded={!compact}
-              onClick={() => setCompact(!compact)}
-            >
+          <section
+            {...drawer.hold}
+            className={'city-sheet' + (compact ? ' compact' : '')}
+            aria-label="План поездки"
+          >
+            <button className="city-fold" aria-expanded={!compact} {...grip}>
               {compact ? 'Открыть маршрут ↑' : 'Свернуть ↓'}
             </button>
             <div className="city-endpoints">
