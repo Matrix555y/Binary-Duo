@@ -18,7 +18,7 @@ for (const key of Object.keys(feeds)) {
   }
 }
 if (!success) throw Error('Нет новых данных');
-const quote = (s) => (/[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s);
+const quote = (s = '') => (/[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s);
 writeFileSync(
   file,
   [fields.join(','), ...rows.map((row) => fields.map((k) => quote(row[k])).join(','))].join('\n') +

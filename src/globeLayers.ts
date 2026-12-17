@@ -152,8 +152,16 @@ export function addLayers(m: LibreMap) {
     filter: ['==', 'name', ''],
     paint: { 'line-color': '#d9ff45', 'line-width': 2 },
   });
-  for (const id of ['cities', 'route', 'on-air', 'concerts'])
+  for (const id of ['cities', 'route', 'on-air'])
     m.addSource(id, { type: 'geojson', data: collection([]) });
+  m.addSource('concerts', {
+    type: 'geojson',
+    data: collection([]),
+    cluster: true,
+    clusterRadius: 61,
+    clusterMaxZoom: 8,
+    clusterProperties: { total: ['+', ['get', 'count']] },
+  });
   m.addSource('radio', {
     type: 'geojson',
     data: collection([]),
@@ -283,7 +291,7 @@ export function addLayers(m: LibreMap) {
     source: 'concerts',
     layout: { visibility: 'none' },
     paint: {
-      'circle-radius': ['+', 7, ['get', 'radius']],
+      'circle-radius': ['+', 7, ['coalesce', ['get', 'radius'], 17]],
       'circle-color': '#ffad85',
       'circle-blur': 1,
       'circle-opacity': 0.6,
@@ -295,8 +303,8 @@ export function addLayers(m: LibreMap) {
     source: 'concerts',
     layout: { visibility: 'none' },
     paint: {
-      'circle-radius': ['get', 'radius'],
-      'circle-color': '#ffad85',
+      'circle-radius': ['coalesce', ['get', 'radius'], 17],
+      'circle-color': ['case', ['has', 'cluster_id'], '#dcff52', '#ffad85'],
       'circle-stroke-width': 1.3,
       'circle-stroke-color': '#fff2e6',
     },
@@ -307,9 +315,9 @@ export function addLayers(m: LibreMap) {
     source: 'concerts',
     layout: {
       visibility: 'none',
-      'text-field': ['to-string', ['get', 'count']],
+      'text-field': ['to-string', ['coalesce', ['get', 'total'], ['get', 'count']]],
       'text-font': ['Arial'],
-      'text-size': 10,
+      'text-size': 11,
       'text-allow-overlap': true,
       'text-ignore-placement': true,
     },

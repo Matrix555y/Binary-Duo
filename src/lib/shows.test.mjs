@@ -20,3 +20,11 @@ test('Игнорируются разные даты в афише и ссылк
   expect(readShows('tons', html.replace('Арбат', ''), date)).toHaveLength(0);
   expect(readShows('tons', html, date + 10 * 86400000)).toHaveLength(0);
 });
+
+import { localStart, readTour } from '../../scripts/roll-events.mjs';
+test('локальные даты гастролей учитывают часовой пояс и проверяются по календарю', () => {
+  expect(localStart('2027-01-11T19:00:00', 'Asia/Yakutsk')).toBe('2027-01-11T19:00+09:00');
+  expect(localStart('2027-04-04T20:30:00', 'Europe/Kaliningrad')).toBe('2027-04-04T20:30+02:00');
+  expect(localStart('2027-02-29T19:30:00', 'Europe/Moscow')).toBeUndefined();
+  expect(() => readTour('', 'https://example.test/artist/test', new Map())).toThrow();
+});

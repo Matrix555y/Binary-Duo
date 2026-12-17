@@ -1,9 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { venueOf, type Destination } from './city/venues';
 import Icon from './Icon';
-import { concertCount, concertPeriods, type ConcertCity, type ConcertPeriod } from './lib/concerts';
+import {
+  concertCount,
+  concertPeriods,
+  tourArtists,
+  type ConcertCity,
+  type ConcertPeriod,
+} from './lib/concerts';
 
-const shortDate = new Intl.DateTimeFormat('ru', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const shortDate = new Intl.DateTimeFormat('ru', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 const labelDate = (date: string) => shortDate.format(new Date(date));
 
 export function ConcertPanel({
@@ -21,12 +32,13 @@ export function ConcertPanel({
   showAll(): void;
   feeds: number;
   filter: string;
-  setFilter(value: string): void;
+  setFilter(value: string, exact?: boolean): void;
   listing: ConcertCity[];
   period: ConcertPeriod;
   changePeriod(days: ConcertPeriod): void;
   openCity(id: string): void;
 }) {
+  const artists = tourArtists(Date.now());
   const count = listing.reduce((total, { events }) => total + events.length, 0);
   return (
     <section className="catalog concert-panel" aria-labelledby="concert-heading">
@@ -34,14 +46,38 @@ export function ConcertPanel({
       <p className="concert-meta" aria-live="polite">
         {concertCount(count)} · Городов: {listing.length}
       </p>
-      <input
-        type="search"
-        className="event-filter"
-        placeholder="Артист, город или площадка"
-        aria-label="Поиск концертов"
-        value={filter}
-        onChange={(e) => setFilter(e.target.value)}
-      />
+      <div className="event-search">
+        <input
+          type="search"
+          className="event-filter"
+          placeholder="Артист или город"
+          aria-label="Поиск концертов"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+        />
+        {artists.length > 0 && (
+          <label className="event-artists" title="Выбрать гастроли артиста">
+            <Icon name="ticket" />
+            <span>Туры</span>
+            <span aria-hidden="true">⌄</span>
+            <select
+              aria-label="Гастроли артиста"
+              value={artists.some(([name]) => name === filter) ? filter : ''}
+              onChange={(e) => {
+                setFilter(e.target.value, true);
+                showAll();
+              }}
+            >
+              <option value="">Все гастроли</option>
+              {artists.map(([name, total]) => (
+                <option key={name} value={name}>
+                  {name} · {concertCount(total)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
       <div className="concert-periods" role="group" aria-label="Период афиши">
         {concertPeriods.map((days) => (
           <button
@@ -54,7 +90,7 @@ export function ConcertPanel({
           </button>
         ))}
         <button className="action" aria-pressed={longRange} onClick={showAll}>
-          180 дней
+          Все даты
         </button>
       </div>
       {listing.length ? (
@@ -98,7 +134,7 @@ export function ConcertPanel({
           {filter.trim()
             ? 'Совпадений нет. Измените запрос или период.'
             : longRange
-              ? 'На ближайшие 180 дней пока нет концертов.'
+              ? 'В афише пока нет предстоящих концертов.'
               : period < 30
                 ? 'В подборке нет концертов на эти даты. Попробуйте выбрать более длинный период.'
                 : 'На ближайшие 30 дней в подборке пока нет концертов.'}
@@ -170,6 +206,10 @@ export function ConcertPopup({
               </time>
               <div>
                 <h3>{event.title}</h3>
+                {event.performer &&
+                  !event.title.toLowerCase().includes(event.performer.toLowerCase()) && (
+                    <p>В афише артиста · {event.performer}</p>
+                  )}
                 <p>{event.venue}</p>
                 {venueOf(listing.city, event.venue) && (
                   <button
@@ -181,8 +221,18 @@ export function ConcertPopup({
                     Маршрут
                   </button>
                 )}
+                {event.eventUrl && (
+                  <a
+                    className="tour-source"
+                    href={event.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Расписание тура ↗
+                  </a>
+                )}
                 <a
-                  href={event.sourceUrl}
+                  href={event.eventUrl || event.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={'Открыть источник: ' + event.title}

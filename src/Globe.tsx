@@ -168,8 +168,33 @@ export default function Globe(p: Props) {
         if (!hit) return;
         setPlace(undefined);
         hideTip();
-        if (hit.layer.id === 'concerts') callbacks.current.onConcertCity(hit.properties.id);
-        else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
+        if (hit.layer.id === 'concerts') {
+          if (!hit.properties.cluster) {
+            callbacks.current.onConcertCity(hit.properties.id);
+            return;
+          }
+          if (hit.geometry.type !== 'Point') return;
+          const [lon, lat] = hit.geometry.coordinates;
+          const source = m.getSource('concerts') as GeoJSONSource;
+          const previous = callbacks.current.concertCities;
+          let zoom = m.getZoom() + 1.8;
+          try {
+            zoom = Math.max(zoom, await source.getClusterExpansionZoom(hit.properties.cluster_id));
+          } catch {
+            // A station or schedule refresh can invalidate the cluster index.
+          }
+          if (
+            !disposed &&
+            callbacks.current.concertMode &&
+            previous === callbacks.current.concertCities
+          )
+            m.easeTo({
+              center: [lon, lat],
+              zoom: Math.min(zoom, 9),
+              duration: reduced() ? 0 : 580,
+              ...northUp,
+            });
+        } else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
         else if (hit.layer.id === 'regions')
           callbacks.current.onRegion(hit.properties.name, { lat: e.lngLat.lat, lon: e.lngLat.lng });
         else if (hit.layer.id === 'radio-clusters') {
@@ -224,7 +249,9 @@ export default function Globe(p: Props) {
           : hit.properties.n;
         tip.textContent =
           hit.layer.id === 'concerts'
-            ? hit.properties.name + ' · ' + concertCount(hit.properties.count)
+            ? hit.properties.cluster
+              ? concertCount(hit.properties.total) + ' · приблизить'
+              : hit.properties.name + ' · ' + concertCount(hit.properties.count)
             : callbacks.current.planning && hit.layer.id === 'cities'
               ? hit.properties.name +
                 (callbacks.current.route.stops.some((city) => city.id === hit.properties.id)

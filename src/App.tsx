@@ -85,8 +85,13 @@ export default function App() {
   );
   const tourMode = mode === 'tour';
   const concertMode = mode === 'concerts';
-  const [longRange, setLongRange] = useState(false);
-  const [eventFilter, setEventFilter] = useState('');
+  const [longRange, setLongRange] = useState(true);
+  const [eventFilter, setFilterText] = useState('');
+  const [exactArtist, setExactArtist] = useState(false);
+  function setEventFilter(value: string, exact = false) {
+    setFilterText(value);
+    setExactArtist(exact && !!value);
+  }
   const [concertPeriod, setConcertPeriod] = useState<ConcertPeriod>(14);
   const [concertNow, setConcertNow] = useState(() => Date.now());
   const [concertCity, setConcertCity] = useState('');
@@ -134,12 +139,23 @@ export default function App() {
       concertMode || tourMode || page === 'radio' || page === 'home'
         ? upcomingConcerts(
             concertNow,
-            concertMode && longRange ? 180 : page === 'radio' ? 14 : concertPeriod,
+            concertMode && longRange ? 'all' : page === 'radio' ? 14 : concertPeriod,
             concertMode ? eventFilter : '',
-            shows.source
+            shows.source,
+            concertMode && exactArtist
           )
         : [],
-    [concertMode, tourMode, concertNow, concertPeriod, page, eventFilter, shows.source, longRange]
+    [
+      concertMode,
+      tourMode,
+      concertNow,
+      concertPeriod,
+      page,
+      eventFilter,
+      shows.source,
+      longRange,
+      exactArtist,
+    ]
   );
   const concertPopup = concertListing.find(({ city }) => city.id === concertCity);
 
