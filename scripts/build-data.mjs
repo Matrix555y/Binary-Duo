@@ -70,7 +70,7 @@ const concerts = read('concerts').map((concert) => {
   const row = { id, cityId, title, venue, startsAt, sourceUrl };
   if (!concert.eventUrl) return row;
   check(
-    tours.has(sourceUrl) && /^https:\/\/rolld\.ru\/event\/[a-z0-9-]+$/.test(concert.eventUrl),
+    tours.has(sourceUrl) && /^https:\/\/rolld\.ru\/event\/[a-z0-9_-]+$/.test(concert.eventUrl),
     'Адрес события: ' + id
   );
   return { ...row, eventUrl: concert.eventUrl, performer: tours.get(sourceUrl) };

@@ -28,3 +28,35 @@ test('локальные даты гастролей учитывают часо
   expect(localStart('2027-02-29T19:30:00', 'Europe/Moscow')).toBeUndefined();
   expect(() => readTour('', 'https://example.test/artist/test', new Map())).toThrow();
 });
+
+test('афиша читает составной адрес события, отбрасывает отмены и не дублирует строки', () => {
+  const source = 'https://rolld.ru/artist/test';
+  const places = new Map([['ulan_ude', { cityId: 'test', timezone: 'Asia/Irkutsk' }]]);
+  const state = {
+    'Event:test-ulan_ude': {
+      categoryId: 'concert',
+      cancelled: false,
+      online: false,
+      isActual: true,
+      name: 'TEST BAND 1',
+      dateStart: '2027-01-03T19:00:00',
+      locationByLocationId: { id: 'venue' },
+    },
+    venue: { name: 'TEST', chain: { id: 'chain' } },
+    chain: { nodes: [{ id: 'city' }, { id: 'Location:russia' }] },
+    city: { slug: 'ulan_ude', name: 'Улан-Удэ', hierarchyId: 300 },
+  };
+  const card = '<li><a href="/event/test-ulan_ude" title="TEST BAND 1, Улан-Удэ"></a>19:00</li>';
+  const html = () =>
+    '<script id="__NEXT_DATA__">' +
+    JSON.stringify({ query: { artistId: 'test' }, props: { apolloState: state } }) +
+    '</script>' +
+    card +
+    card;
+  const events = readTour(html(), source, places, date);
+  expect(events).toHaveLength(1);
+  expect(events[0].startsAt).toBe('2027-01-03T19:00+08:00');
+  expect(readTour(html(), source, new Map(), date)).toHaveLength(0);
+  state['Event:test-ulan_ude'].cancelled = true;
+  expect(readTour(html(), source, places, date)).toHaveLength(0);
+});

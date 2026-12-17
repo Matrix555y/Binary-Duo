@@ -34,7 +34,7 @@ export function readTour(html, sourceUrl, places, now = Date.now()) {
   const result = new Map();
   for (const link of doc.querySelectorAll('a[href^="/event/"][title]')) {
     const href = link.getAttribute('href');
-    if (!/^\/event\/[a-z0-9-]+$/.test(href)) continue;
+    if (!/^\/event\/[a-z0-9_-]+$/.test(href)) continue;
     const entry = state['Event:' + href.slice(7)];
     if (
       !entry ||
