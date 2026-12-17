@@ -1,3 +1,4 @@
+import { swipe } from './touch';
 import { useRef, useState } from 'react';
 import { Like, SearchLinks } from './Favorites';
 import cover from './assets/cover.jpg';
@@ -19,7 +20,18 @@ export default function RadioBar({
   const { station } = radio;
   const country = station ? stationCountry(station.countrycode) : '';
   return (
-    <footer className={station ? 'has-station' : ''}>
+    <footer
+      onTouchStart={swipe({
+        up: openStations,
+        left: radio.next,
+        right: () => {
+          const i = radio.stations.findIndex((s) => s.stationuuid === station?.stationuuid);
+          if (radio.stations.length)
+            radio.play(radio.stations[i > 0 ? i - 1 : radio.stations.length - 1]);
+        },
+      })}
+      className={station ? 'has-station' : ''}
+    >
       <button
         className="radio-title action"
         type="button"

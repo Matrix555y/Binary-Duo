@@ -54,7 +54,8 @@ export default function ControlsDialog({
     const node = dialog.current!;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     node.showModal();
-    if (mode !== 'help') input.current?.focus();
+    if (mode !== 'help' && matchMedia('(pointer:fine)').matches)
+      input.current?.focus({ preventScroll: true });
     return () => {
       node.close();
       previous?.focus();

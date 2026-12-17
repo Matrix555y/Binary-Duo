@@ -1,5 +1,6 @@
 import { useShows } from './useShows';
-import { Tools, useDrawer, useGrip } from './Drawers';
+import { swipe } from './touch';
+import { Tools, useDrawer } from './Drawers';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as LibreMap } from 'maplibre-gl';
 import { watchIdle } from './visualizer/idle';
@@ -26,7 +27,7 @@ import Icon from './Icon';
 import ControlsDialog, { type DialogMode } from './ControlsDialog';
 import { useStudioPreferences } from './useStudioPreferences';
 import MapHero from './MapHero';
-import RadioHome, { Sections, TuneLogo, currentPage, type Page } from './RadioHome';
+import RadioHome, { dockSwipe, Sections, TuneLogo, currentPage, type Page } from './RadioHome';
 import TourPanel from './TourPanel';
 import { readTourLink } from './lib/tourLink';
 import { ConcertPanel, ConcertPopup } from './Concerts';
@@ -108,10 +109,10 @@ export default function App() {
     linked.ids.length || initial.city ? 'expanded' : 'middle'
   );
   const drawer = useDrawer('каталог');
-  const grip = useGrip(
-    (down) => setSheet(down ? 'small' : 'expanded'),
-    () => setSheet(sheet === 'expanded' ? 'small' : sheet === 'small' ? 'middle' : 'expanded')
-  );
+  const dragSheet = swipe({
+    down: () => setSheet('small'),
+    up: sheet === 'expanded' ? undefined : () => setSheet('expanded'),
+  });
   const [artistId, setArtistId] = useState('');
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -772,13 +773,16 @@ export default function App() {
         {...drawer.hold}
         aria-label="Каталог, афиша и план тура"
         ref={panel}
+        onTouchStart={dragSheet}
         className={sheet + drawer.state}
       >
         <button
           className="sheet-toggle"
           aria-label={sheet === 'expanded' ? 'Свернуть панель' : 'Развернуть панель'}
           aria-expanded={sheet === 'expanded'}
-          {...grip}
+          onClick={() =>
+            setSheet(sheet === 'expanded' ? 'small' : sheet === 'small' ? 'middle' : 'expanded')
+          }
         >
           <i />
         </button>
@@ -872,7 +876,7 @@ export default function App() {
         )}
       </aside>
       {!home && !opening && !score && (
-        <div className="atlas-dock">
+        <div className="atlas-dock" onTouchStart={dockSwipe(tourMode ? 'concerts' : page, visit)}>
           <Sections page={tourMode ? 'concerts' : page} go={visit} />
           <button onClick={() => visit('profile')} aria-label="Профиль">
             <Icon name="user" />

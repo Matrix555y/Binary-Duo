@@ -1,34 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-
-// Only the grip captures gestures. Scrolling the results and panning the map stay native.
-export function useGrip(move: (down: boolean) => void, tap: () => void) {
-  const start = useRef<number>();
-  const dragged = useRef(false);
-  return {
-    onPointerDown(e: PointerEvent<HTMLButtonElement>) {
-      if (!e.isPrimary || e.button !== 0) return;
-      dragged.current = false;
-      start.current = e.clientY;
-      e.currentTarget.setPointerCapture(e.pointerId);
-    },
-    onPointerCancel() {
-      start.current = undefined;
-    },
-    onPointerUp(e: PointerEvent<HTMLButtonElement>) {
-      if (start.current === undefined || !e.isPrimary) return;
-      const distance = e.clientY - start.current;
-      start.current = undefined;
-      if (Math.abs(distance) > 32) {
-        dragged.current = true;
-        move(distance > 0);
-      }
-    },
-    onClick(e: React.MouseEvent) {
-      if (!dragged.current || !e.detail) tap();
-      dragged.current = false;
-    },
-  };
-}
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 export function useDrawer(label: string) {
   const [folded, setFolded] = useState(false);

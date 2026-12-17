@@ -1,4 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
+import { swipe } from './touch';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react';
 import { ArtistShelf } from './ArtistShelf';
 import SearchBox from './SearchBox';
 import { bands, byCity, GENRES, type Band, cities } from './lib/data';
@@ -65,6 +74,14 @@ const sections = [
   ['concerts', 'ticket', 'Афиша'],
   ['streets', 'route', 'Навигатор'],
 ] as const;
+export function dockSwipe(page: Page, go: (page: Page) => void) {
+  const tabs: Page[] = ['music', 'radio', 'concerts', 'streets', 'profile'];
+  const current = tabs.indexOf(page === 'map' ? 'music' : page);
+  return swipe({
+    left: () => go(tabs[(current + 1) % tabs.length]),
+    right: () => go(tabs[(current + tabs.length - 1) % tabs.length]),
+  });
+}
 export function Sections({ page, go }: Pick<Props, 'page' | 'go'>) {
   return (
     <div className="tune-tabs" role="navigation" aria-label="Разделы">
@@ -165,6 +182,7 @@ function backdrop() {
 }
 export default function RadioHome(p: Props) {
   const { radio: r, studio, page, go } = p;
+  const [compact, setCompact] = useState(false);
   const station =
     r.station ??
     r.stations.find((s) => s.stationuuid === 'b9f1682b-2d8a-414f-93b0-ef6e58e78ae3') ??
@@ -309,7 +327,7 @@ export default function RadioHome(p: Props) {
             </section>
           </main>
         ) : page === 'radio' ? (
-          <div className="tune-radio">
+          <div className={'tune-radio' + (compact ? ' compact-player' : '')}>
             <div className="tune-main">
               <div className="tune-earth">
                 <Suspense fallback={<div className="earth-loader" />}>
@@ -333,7 +351,25 @@ export default function RadioHome(p: Props) {
                   </span>
                 </button>
               </div>
-              <section className="tune-card" aria-label="Радиоплеер" {...motion}>
+              <section
+                className="tune-card"
+                aria-label="Радиоплеер"
+                {...motion}
+                onTouchStart={swipe({
+                  left: () => step(1),
+                  right: () => step(-1),
+                  up: compact ? () => setCompact(false) : p.openStations,
+                  down: compact ? undefined : () => setCompact(true),
+                })}
+              >
+                <button
+                  className="player-grip"
+                  aria-expanded={!compact}
+                  aria-label={compact ? 'Развернуть плеер' : 'Свернуть плеер'}
+                  onClick={() => setCompact(!compact)}
+                >
+                  <i />
+                </button>
                 <div className="tune-info">
                   <button
                     className="tune-cover"
@@ -509,7 +545,12 @@ export default function RadioHome(p: Props) {
             )}
           </div>
         )}
-        <div className="tune-dock" role="navigation" aria-label="Основное меню">
+        <div
+          onTouchStart={dockSwipe(page, go)}
+          className="tune-dock"
+          role="navigation"
+          aria-label="Основное меню"
+        >
           <Sections page={page} go={go} />
           <button onClick={() => go('profile')} aria-label="Профиль">
             <Icon name="user" />

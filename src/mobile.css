@@ -1,0 +1,518 @@
+/* Keep the composer in the visible viewport, including when iOS pans the page. */
+#root .navigator {
+  width: min(415px, calc(100% - 32px));
+  max-height: min(76dvh, 690px);
+  background: var(--panel);
+  padding: 16px;
+  border: 1px solid var(--aurora-edge);
+  border-radius: 24px;
+}
+.navigator .dialog-title {
+  margin: 0 0 8px;
+  min-height: 44px;
+}
+.navigator h2 i {
+  font-style: normal;
+  color: var(--accent);
+  padding-right: 5px;
+}
+.navigator .chat-thread {
+  min-height: 0;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+.navigator .chat-turn {
+  font-size: 15px;
+  line-height: 1.55;
+  padding: 0 0 8px;
+}
+.navigator .chat-turn > span {
+  border-color: var(--aurora-edge);
+  background: var(--surface-hover);
+}
+.navigator .suggestions {
+  max-height: none;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 3px 0;
+}
+.navigator .suggestions button {
+  font-size: 14px;
+  padding: 9px 13px;
+  border: 1px solid var(--aurora-edge);
+  border-radius: 16px;
+  min-height: 40px;
+}
+.navigator form {
+  align-items: flex-end;
+  gap: 3px;
+  background: var(--ink);
+  border: 1px solid var(--aurora-edge);
+  border-radius: 20px;
+  padding: 4px;
+}
+.navigator form:focus-within {
+  border-color: var(--accent);
+}
+.navigator form textarea {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  outline: none;
+  resize: none;
+  font: 400 16px/22px var(--body);
+  min-height: 44px;
+  max-height: 110px;
+  padding: 11px 8px;
+  field-sizing: content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.navigator form textarea::placeholder {
+  color: var(--muted);
+}
+.navigator form button {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  flex: none;
+}
+.navigator form button[type='submit'] svg {
+  transform: rotate(-90deg);
+}
+.navigator form button[type='button'] {
+  background: none;
+  border: none;
+}
+.navigator > p[role='status'] {
+  font-size: 13px;
+  margin: 4px 0;
+}
+@media (pointer: coarse), (max-width: 799px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+  #root
+    :is(
+      input:not([type='checkbox'], [type='range'], [type='radio']),
+      select,
+      textarea,
+      [contenteditable='true']
+    ) {
+    font-size: max(16px, 1rem) !important;
+  }
+  #root :is(button, a, summary) {
+    touch-action: manipulation;
+  }
+  #root :is(.sheet-toggle, .city-fold),
+  .navigator .dialog-title,
+  .dialog .dialog-title {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #root .sheet-toggle,
+  .city-window .city-fold {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 38px;
+    height: 38px;
+    color: var(--muted);
+    font: 550 12px var(--body);
+    background: var(--panel);
+  }
+  #root .sheet-toggle i,
+  .city-window .city-fold:before,
+  .navigator .dialog-title:before,
+  .dialog[open]:before {
+    content: '';
+    width: 42px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--muted);
+    opacity: 0.85;
+  }
+  .dialog[open]:before {
+    display: block;
+    margin: 10px auto 0;
+  }
+  .navigator .dialog-title:before {
+    position: absolute;
+    top: 10px;
+    left: calc(50% - 21px);
+  }
+  .dialog .dialog-title {
+    min-height: 42px;
+    margin-bottom: 8px;
+  }
+  .dialog .dialog-body {
+    padding-top: 10px;
+  }
+  .dialog[open] {
+    overscroll-behavior: contain;
+    overflow-x: hidden;
+  }
+  #root .navigator {
+    bottom: max(0px, calc(100% - var(--visible-top) - var(--visible-height)));
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: min(76dvh, calc(var(--visible-height) - 8px - env(safe-area-inset-top)));
+    padding: 18px 14px max(12px, env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -16px 70px #0006;
+  }
+  .navigator .dialog-title {
+    margin-bottom: 3px;
+  }
+  .navigator .dialog-title h2 {
+    font-size: 17px;
+  }
+  .navigator .dialog-title button {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+  }
+  .navigator .chat-turn p {
+    margin-block: 4px;
+  }
+  .navigator .suggestions button {
+    min-height: 44px;
+  }
+  #root .navigator form {
+    margin-top: 8px;
+  }
+  [data-keyboard] #root .navigator {
+    height: calc(var(--visible-height) - 8px - env(safe-area-inset-top));
+    max-height: none;
+    padding: 14px 12px 6px;
+  }
+  [data-keyboard] .chat-thread {
+    flex: 1;
+  }
+  [data-keyboard] .navigator textarea {
+    max-height: 88px;
+  }
+  [data-keyboard] .dialog[open] {
+    position: fixed;
+    inset: auto 0 auto;
+    top: calc(var(--visible-top) + 6px + env(safe-area-inset-top));
+    max-height: calc(var(--visible-height) - 12px - env(safe-area-inset-top));
+    margin: 0 auto;
+  }
+  [data-keyboard] .dialog-body:has(.command-search),
+  [data-keyboard] .world-search .dialog-body {
+    max-height: calc(var(--visible-height) - 33px - env(safe-area-inset-top));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 12px 8px;
+  }
+  [data-keyboard] .dialog .catalog-pulse,
+  [data-keyboard] .dialog .dialog-hint {
+    display: none;
+  }
+  [data-keyboard] .dialog .command-list,
+  [data-keyboard] .dialog .world-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  [data-keyboard] .dialog .command-search {
+    flex: none;
+  }
+  [data-keyboard] #root:has(> aside :is(input, textarea):focus):not(:has(.navigator)) > aside {
+    position: fixed;
+    inset: auto 6px auto;
+    top: calc(var(--visible-top) + env(safe-area-inset-top) + 4px);
+    max-height: calc(var(--visible-height) - env(safe-area-inset-top) - 10px);
+    z-index: 9;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (min-width: 711px) {
+  #root aside .sheet-toggle {
+    display: none;
+  }
+}
+@media (min-width: 800px) {
+  #root .city-window .city-fold {
+    display: none;
+  }
+}
+@media (max-width: 710px) {
+  #root .masthead .toolbar .action {
+    height: 44px;
+    min-height: 44px;
+    width: 44px;
+  }
+  #root .masthead .toolbar {
+    gap: 1px;
+  }
+  #root .masthead .brand {
+    gap: 6px;
+  }
+  #root .masthead .brand strong {
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  #root .modes button {
+    min-height: 44px;
+  }
+  #root aside.small {
+    max-height: 46px;
+    padding-bottom: 4px;
+  }
+  #root .hero .legend {
+    font-size: 10px;
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  #root .hero .map-radio b {
+    display: none;
+  }
+  #root .hero .world-open {
+    top: 6px;
+    left: 5px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  #root .hero .map-controls button {
+    width: 42px;
+  }
+  #root .tune-card .tune-info,
+  .tune-dock,
+  .atlas-dock {
+    touch-action: pan-y pinch-zoom;
+  }
+  #root .tune .tune-earth .explore {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  #root .tune[data-section='radio'] .tune-earth {
+    height: clamp(240px, 32dvh, 360px);
+  }
+}
+@media (max-width: 365px) {
+  #root .masthead .brand strong,
+  #root .tune-head .tune-brand strong {
+    display: none;
+  }
+  #root .hero .legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    line-height: 1.35;
+  }
+}
+
+.player-grip {
+  display: none;
+}
+#root .tune-card {
+  background: var(--card-glass);
+  border: 1px solid var(--aurora-edge);
+  box-shadow:
+    0 12px 40px #02061740,
+    inset 0 1px 0 #ffffff0f;
+}
+#root .tune-card::before,
+#root .tune-card::after {
+  display: none;
+}
+@media (max-width: 710px) {
+  #root .tune-card .player-grip {
+    display: flex;
+    width: 100%;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    margin: -14px 0 0;
+    background: none;
+    border: none;
+  }
+  .player-grip i {
+    height: 4px;
+    width: 42px;
+    border-radius: 4px;
+    background: var(--muted);
+  }
+  #root .tune-radio .tune-card {
+    border-radius: 24px;
+    padding-top: 14px;
+  }
+  #root .tune-radio .tune-volume {
+    margin-block: 8px;
+  }
+  #root .tune-radio .tune-volume button {
+    height: 36px;
+    width: 36px;
+  }
+  #root .tune-radio .tune-volume input {
+    height: 6px;
+    outline-offset: 7px;
+  }
+  #root .tune-radio .tune-player button:not(.tune-play) {
+    background: var(--surface-hover);
+    border: 1px solid var(--aurora-edge);
+    color: var(--text);
+    box-shadow: none;
+  }
+  #root .tune-radio .tune-play {
+    background: var(--lime);
+    color: var(--lime-ink);
+    box-shadow: 0 0 22px #d9ff452e;
+    border: none;
+  }
+  #root .tune-radio .tune-play svg {
+    color: inherit;
+    filter: none;
+  }
+  #root .tune-radio .tune-cover {
+    width: 29%;
+    border-radius: 15px;
+  }
+  #root .tune-card .tune-info {
+    align-items: center;
+  }
+  #root .tune[data-section='radio'] .compact-player .tune-earth {
+    height: clamp(300px, 50dvh, 520px);
+    max-height: 520px;
+  }
+  #root .compact-player .tune-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px;
+    align-items: center;
+    column-gap: 8px;
+    padding: 12px;
+  }
+  #root .compact-player .player-grip {
+    grid-column: 1/-1;
+  }
+  #root
+    .compact-player
+    :is(
+      .tune-volume,
+      .tune-wave,
+      .tune-place,
+      .analysis-status,
+      .tune-player button:not(.tune-play)
+    ) {
+    display: none;
+  }
+  #root .compact-player .tune-player {
+    margin: 0;
+  }
+  #root .compact-player .tune-cover {
+    width: 50px;
+  }
+  #root .compact-player .tune-play {
+    min-width: 48px;
+    height: 48px;
+  }
+  #root .compact-player h1 {
+    font-size: 16px;
+  }
+  #root .compact-player .tune-meta p {
+    margin: 2px 0;
+  }
+  #root .dialog[open] {
+    margin: auto auto 0;
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-height: min(86dvh, calc(var(--visible-height) - 8px - env(safe-area-inset-top)));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel);
+  }
+  #root .dialog .dialog-hint {
+    display: none;
+  }
+  #root .dialog .command-list button {
+    min-height: 44px;
+  }
+  #root .dialog .command-list kbd {
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #root .dialog-title .icon-button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+  }
+  #root .city-window .city-fold {
+    height: 42px;
+    min-height: 42px;
+  }
+  #root aside.small > :not(.sheet-toggle) {
+    display: none;
+  }
+  #root .navigator form {
+    margin-bottom: 0;
+  }
+}
+@media (max-height: 700px) and (max-width: 710px) {
+  #root .tune-radio:not(.compact-player) .tune-earth {
+    height: 195px;
+  }
+  #root .tune-radio .tune-volume {
+    margin-block: 3px;
+  }
+  #root .tune-radio .tune-info .tune-cover {
+    width: 25%;
+  }
+}
+
+@media (max-width: 710px) {
+  #root .tune[data-section='radio'] .compact-player .tune-earth {
+    flex: 1 0 270px;
+    min-height: 270px;
+    max-height: 530px;
+  }
+  #root .tune[data-section='radio'] .tune-earth:before {
+    mask-image: linear-gradient(transparent, black 22%, black 78%, transparent);
+  }
+  #root .tune-radio .tune-meta h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  #root .tune-radio .tune-title {
+    max-width: 100%;
+    display: block;
+  }
+  #root .tune-radio .tune-place {
+    overflow: hidden;
+  }
+  #root .dialog .command-list button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .city-window .city-heading select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 799px) and (max-height: 480px) {
+  #root .navigator {
+    max-height: calc(var(--visible-height) - 6px);
+    padding-top: 10px;
+  }
+  #root .navigator .dialog-title {
+    margin: 0;
+  }
+  #root .navigator form textarea {
+    max-height: 48px;
+  }
+}

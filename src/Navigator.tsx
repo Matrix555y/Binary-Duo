@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { swipe } from './touch';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { chatPlan, type ChatPlan } from './lib/chat';
 import { canDiscuss, topicOf, guide } from './lib/siteGuide.mjs';
 import { refusal } from './lib/topic.mjs';
@@ -45,9 +46,15 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
   const undo = useRef<() => void>();
   const pending = useRef<AbortController>();
   const mic = useRef<Speech>();
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const field = input.current;
+    if (!field || CSS.supports('field-sizing', 'content')) return;
+    field.style.height = 'auto';
+    field.style.height = field.scrollHeight + 'px';
+  }, [query]);
   useEffect(() => {
-    input.current?.focus();
+    if (matchMedia('(pointer:fine)').matches) input.current?.focus({ preventScroll: true });
     return () => {
       pending.current?.abort();
       mic.current?.abort();
@@ -211,18 +218,21 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
       await executeActions(result.actions, apply, controller.signal);
     }
     setBusy(false);
-    input.current?.focus({ preventScroll: true });
+    if (matchMedia('(pointer:fine)').matches) input.current?.focus({ preventScroll: true });
   }
   return (
     <section
       className="navigator"
+      onTouchStart={swipe({ down: close })}
       aria-label="ИИ-помощник"
       onKeyDown={(e) => {
         if (e.key === 'Escape') close();
       }}
     >
       <div className="dialog-title">
-        <h2>ИИ-помощник</h2>
+        <h2>
+          <i aria-hidden="true">✦</i> ИИ-помощник
+        </h2>
         <button className="action icon-button" onClick={close} aria-label="Закрыть ИИ-помощника">
           <Icon name="close" />
         </button>
@@ -236,10 +246,7 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
         ))}
         <div ref={latest} className="chat-turn" aria-live="polite">
           {!plan && !busy && (
-            <p>
-              Спросите, как устроена Звукорбита, или расскажите, что хотите послушать. Можно
-              уточнять по ходу разговора.
-            </p>
+            <p>Что хочется послушать? Могу включить радио, найти концерт или помочь собрать тур.</p>
           )}
           {(busy || plan) && <span>{last}</span>}
           {busy ? (
@@ -315,7 +322,15 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
           void ask(query);
         }}
       >
-        <input
+        <textarea
+          rows={1}
+          enterKeyHint="send"
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              void ask(query);
+            }
+          }}
           aria-label="Запрос ИИ-помощнику"
           ref={input}
           placeholder="О музыке и Звукорбите…"
@@ -332,6 +347,9 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
           type="submit"
           className="primary"
           aria-label="Спросить"
+          onPointerDown={(e) => {
+            if (document.activeElement === input.current) e.preventDefault();
+          }}
           disabled={!query.trim() || busy}
         >
           <Icon name="arrow" />

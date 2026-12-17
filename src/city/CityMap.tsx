@@ -1,4 +1,5 @@
-import { useDrawer, useGrip } from '../Drawers';
+import { swipe } from '../touch';
+import { useDrawer } from '../Drawers';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { cities } from '../lib/data';
 import Icon from '../Icon';
@@ -66,7 +67,10 @@ function RouteView({
   const ref = useRef<HTMLDialogElement>(null);
   const [compact, setCompact] = useState(false);
   const drawer = useDrawer('навигатор');
-  const grip = useGrip(setCompact, () => setCompact(!compact));
+  const dragRoute = swipe({
+    down: () => setCompact(true),
+    up: compact ? () => setCompact(false) : undefined,
+  });
   const selectVenue = useCallback(
     (v: typeof venue) => {
       drawer.pin();
@@ -157,7 +161,7 @@ function RouteView({
       <div className={'city-layout' + drawer.state}>
         {!nav.journey && !flying && drawer.grip}
         {!nav.journey && (
-          <header {...drawer.hold} className="city-heading">
+          <header {...drawer.hold} className="city-heading" onTouchStart={swipe({ right: close })}>
             <button className="action" onClick={close}>
               ← Назад
             </button>
@@ -210,9 +214,14 @@ function RouteView({
           <section
             {...drawer.hold}
             className={'city-sheet' + (compact ? ' compact' : '')}
+            onTouchStart={dragRoute}
             aria-label="План поездки"
           >
-            <button className="city-fold" aria-expanded={!compact} {...grip}>
+            <button
+              className="city-fold"
+              aria-expanded={!compact}
+              onClick={() => setCompact(!compact)}
+            >
               {compact ? 'Открыть маршрут ↑' : 'Свернуть ↓'}
             </button>
             <div className="city-endpoints">

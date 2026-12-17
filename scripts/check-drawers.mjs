@@ -23,6 +23,10 @@ try {
     const button = (name) => page.getByRole('button', { name, exact: true });
     const session = await page.context().newCDPSession(page);
     async function swipe(selector, dy) {
+      await page.locator(selector).evaluate(async (el) => {
+        const panel = el.closest('aside,.city-sheet,.tune-card') || el;
+        await Promise.allSettled(panel.getAnimations().map((a) => a.finished));
+      });
       const { x, y, width, height } = await page.locator(selector).boundingBox();
       const touch = (type, d) =>
         session.send('Input.dispatchTouchEvent', {
