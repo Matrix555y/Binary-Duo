@@ -1,9 +1,10 @@
+import { apiUrl } from './lib/api';
 import { useEffect, useRef, useState } from 'react';
 import { bands } from './lib/data';
 import { keywordSearch } from './lib/search';
-export function useSearch() {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState(bands);
+export function useSearch(initial?: (typeof bands)[number]) {
+  const [query, setQuery] = useState(initial?.name || '');
+  const [results, setResults] = useState(initial ? [initial] : bands);
   const current = useRef<AbortController>();
   useEffect(() => () => current.current?.abort(), []);
   async function submit(value: string) {
@@ -15,7 +16,7 @@ export function useSearch() {
     setResults(local);
     if (!value || location.protocol === 'file:' || !navigator.onLine) return;
     try {
-      const r = await fetch('/api/ai-search', {
+      const r = await fetch(apiUrl('/api/ai-search'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ query: value }),
@@ -30,5 +31,10 @@ export function useSearch() {
       /* Результат локального поиска уже показан. */
     }
   }
-  return { query, results, submit, cancelRefinement: () => current.current?.abort() };
+  function restore(value: string, list: typeof bands) {
+    current.current?.abort();
+    setQuery(value);
+    setResults(list);
+  }
+  return { query, results, submit, restore, cancelRefinement: () => current.current?.abort() };
 }

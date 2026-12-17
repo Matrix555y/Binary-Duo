@@ -1,6 +1,10 @@
+import concertsHandler from './api/concerts.mjs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import navigatorHandler from './api/navigator.mjs';
+import nowPlaying from './api/now-playing.mjs';
+import routeHandler from './api/route.mjs';
 import searchHandler from './api/ai-search.mjs';
 
 export default defineConfig(({ mode }) => ({
@@ -21,22 +25,37 @@ export default defineConfig(({ mode }) => ({
         },
       },
       configureServer(server) {
-        const env = loadEnv(mode, process.cwd(), 'GEMINI_');
-        for (const field of ['GEMINI_MODEL', 'GEMINI_API_KEY']) {
+        server.middlewares.use('/api/now-playing', nowPlaying);
+        server.middlewares.use('/api/concerts', concertsHandler);
+        const env = loadEnv(mode, process.cwd(), [
+          'ORS_API_KEY',
+          'ROUTES_MODE',
+          'GEMINI_',
+          'GIGACHAT_',
+          'LLM_',
+          'NAVIGATOR_',
+          'OPENROUTER_',
+        ]);
+        for (const field of Object.keys(env)) {
           if (!process.env[field] && env[field]) process.env[field] = env[field];
         }
-        server.middlewares.use('/api/ai-search', async (req, res) => {
-          let text = '';
-          for await (const chunk of req) {
-            text += chunk;
-            if (text.length > 4096) {
-              res.statusCode = 413;
-              res.end();
-              return;
+        for (const [path, handler] of [
+          ['/api/route', routeHandler],
+          ['/api/ai-search', searchHandler],
+          ['/api/navigator', navigatorHandler],
+        ] as const)
+          server.middlewares.use(path, async (req, res) => {
+            let text = '';
+            for await (const chunk of req) {
+              text += chunk;
+              if (text.length > 12000) {
+                res.statusCode = 413;
+                res.end();
+                return;
+              }
             }
-          }
-          await searchHandler(Object.assign(req, { body: text }), res);
-        });
+            await handler(Object.assign(req, { body: text }), res);
+          });
       },
     },
   ],

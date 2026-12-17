@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="l"><stop stop-color="#3484f5" stop-opacity="0"/><stop offset=".18" stop-color="#00ffad"/><stop offset=".35" stop-color="#0599bc"/><stop offset=".67" stop-color="#6952ec"/><stop offset=".85" stop-color="#00f5c2"/><stop offset="1" stop-color="#087eff" stop-opacity="0"/></linearGradient>
+ <path id="a" d="M-50 502 Q180 280 230 345 T425 203 Q612 80 726 160 T966 244 Q1090 180 1065 102 T1285 35"/>
+ <filter id="h" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="17"/></filter>
+ <filter id="f" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="4 28"/></filter>
+ <filter id="b"><feGaussianBlur stdDeviation="3"/></filter>
+ <g id="wave" fill="none" stroke="url(#l)">
+ <use href="#a" filter="url(#h)" stroke-width="56" opacity=".3"/>
+ <use href="#a" filter="url(#f)" stroke-width="85" stroke-dasharray="3 8 10 5 2 6" opacity=".66"/>
+ <use href="#a" filter="url(#b)" stroke-width="5" opacity=".59"/>
+ </g>
+</defs>
+<use href="#wave" transform="translate(-65 -26)"/>
+<use href="#wave" transform="translate(1200 860) rotate(180)" opacity=".74"/>
+</svg>

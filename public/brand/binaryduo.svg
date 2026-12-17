@@ -1,0 +1,14 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="ki-sky" x2=".8" y2="1"><stop stop-color="#184668"/><stop offset=".48" stop-color="#040d23"/><stop offset=".8" stop-color="#061433"/><stop offset="1" stop-color="#125987"/></linearGradient>
+ <linearGradient id="ki-edge" x2=".9" y2=".6"><stop stop-color="#efffff"/><stop offset=".32" stop-color="#36e8ff"/><stop offset=".7" stop-color="#7bdaff"/><stop offset="1" stop-color="#d9ff45"/></linearGradient>
+ <linearGradient id="ki-metal" x2=".26" y2="1"><stop stop-color="white"/><stop offset=".53" stop-color="#eefaff"/><stop offset=".68" stop-color="#9abdda"/><stop offset="1" stop-color="white"/></linearGradient>
+</defs>
+<rect class="ki-back" x="3" y="3" width="506" height="506" rx="112" fill="url(#ki-sky)" stroke="url(#ki-edge)" stroke-width="5"/>
+<g fill="url(#ki-metal)">
+ <path class="ki-k" d="M92 344 144 129 211 93 178 226 313 114H398L238 245 304 309 285 381 184 282 162 300 159 307Z"/>
+ <path class="ki-i" d="M290 226 397 159 345 382 277 422 326 226Z"/>
+</g>
+<path class="ki-track" pathLength="1" d="M110 304C-97 492 386 283 452 160C472 121 411 133 356 155" stroke="url(#ki-edge)" stroke-width="6" stroke-linecap="round"/>
+<path class="ki-star" d="M454 99Q452 142 493 142Q452 143 448 184Q449 144 409 144Q450 142 454 99" fill="white"/>
+</svg>

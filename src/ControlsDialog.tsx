@@ -6,12 +6,16 @@ export type DialogMode = 'commands' | 'help' | 'stations';
 
 export default function ControlsDialog({
   mode,
+  disabledSpace,
+  toggleSpace,
   close,
   commands,
   egg,
   stationCatalog,
 }: {
   mode: DialogMode;
+  disabledSpace: boolean;
+  toggleSpace(): void;
   close(): void;
   commands: Command[];
   egg(): void;
@@ -50,7 +54,8 @@ export default function ControlsDialog({
     const node = dialog.current!;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     node.showModal();
-    if (mode !== 'help') input.current?.focus();
+    if (mode !== 'help' && matchMedia('(pointer:fine)').matches)
+      input.current?.focus({ preventScroll: true });
     return () => {
       node.close();
       previous?.focus();
@@ -130,6 +135,12 @@ export default function ControlsDialog({
               </button>
             )}
           </div>
+        )}
+        {mode === 'help' && (
+          <label>
+            <input type="checkbox" checked={disabledSpace} onChange={toggleSpace} /> Отключить
+            заставку после 10 секунд бездействия (V — вручную)
+          </label>
         )}
         {mode !== 'help' ? (
           <>

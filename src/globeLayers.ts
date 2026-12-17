@@ -1,6 +1,7 @@
 import type { Map as LibreMap, SymbolLayerSpecification } from 'maplibre-gl';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
+import { earthLayer } from './earthLayer';
 import { unwrapRing } from './lib/antimeridian';
 import countries from 'i18n-iso-countries';
 import ru from 'i18n-iso-countries/langs/ru.json';
@@ -71,7 +72,8 @@ function labelLayer(
     layout: {
       'text-field': ['get', 'name'],
       'text-font': ['Arial'],
-      'text-size': city ? 13 : 11,
+      'text-size': city ? ['interpolate', ['linear'], ['zoom'], 0, 11.5, 3, 13, 6, 16] : 12,
+      ...(city && { 'symbol-sort-key': ['-', 0, ['get', 'n']] as ['-', number, ['get', string]] }),
       'text-anchor': city ? 'top' : 'center',
       'text-offset': city ? [0, 1.1] : [0, 0],
       'text-padding': 4,
@@ -79,18 +81,19 @@ function labelLayer(
     paint: {
       'text-color': city ? '#ffffff' : '#e0d8f8',
       'text-halo-color': '#172739',
-      'text-halo-width': 1,
+      'text-halo-width': city ? 2 : 1,
     },
   };
 }
 export function addLayers(m: LibreMap) {
   m.addSource('land', { type: 'geojson', data: land });
-  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#343052' } });
+  m.addLayer({ id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#104449' } });
+  m.addLayer(earthLayer(m));
   m.addLayer({
     id: 'borders',
     type: 'line',
     source: 'land',
-    paint: { 'line-color': '#8172a7', 'line-opacity': 0.55, 'line-width': 0.6 },
+    paint: { 'line-color': '#41b8e3', 'line-opacity': 0.48, 'line-width': 0.6 },
   });
   m.addSource('regions', { type: 'geojson', data: regions, promoteId: 'name' });
   m.addLayer({
@@ -101,37 +104,64 @@ export function addLayers(m: LibreMap) {
       'fill-color': [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
-        '#7c679e',
+        '#55ddc5',
         [
           'interpolate',
           ['linear'],
           ['coalesce', ['feature-state', 'count'], 0],
           0,
-          '#443760',
+          '#175754',
           1,
-          '#5a497d',
+          '#207e71',
           8,
-          '#917ac7',
+          '#49cda2',
         ],
       ],
-      'fill-opacity': 0.94,
+      'fill-opacity': [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        0.56,
+        [
+          'interpolate',
+          ['linear'],
+          ['coalesce', ['feature-state', 'count'], 0],
+          0,
+          0.04,
+          1,
+          0.16,
+          15,
+          0.31,
+        ],
+      ],
     },
   });
   m.addLayer({
     id: 'region-lines',
     type: 'line',
     source: 'regions',
-    paint: { 'line-color': '#b3a5db', 'line-opacity': 0.5, 'line-width': 0.65 },
+    paint: {
+      'line-color': '#48ffcc',
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.44, 4, 0.83],
+      'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 4, 1.1],
+    },
   });
   m.addLayer({
     id: 'selection',
     type: 'line',
     source: 'regions',
     filter: ['==', 'name', ''],
-    paint: { 'line-color': '#e5ff65', 'line-width': 2 },
+    paint: { 'line-color': '#d9ff45', 'line-width': 2 },
   });
-  for (const id of ['cities', 'route', 'on-air', 'concerts'])
+  for (const id of ['cities', 'route', 'on-air'])
     m.addSource(id, { type: 'geojson', data: collection([]) });
+  m.addSource('concerts', {
+    type: 'geojson',
+    data: collection([]),
+    cluster: true,
+    clusterRadius: 61,
+    clusterMaxZoom: 8,
+    clusterProperties: { total: ['+', ['get', 'count']] },
+  });
   m.addSource('radio', {
     type: 'geojson',
     data: collection([]),
@@ -140,10 +170,16 @@ export function addLayers(m: LibreMap) {
     clusterMaxZoom: 7,
   });
   m.addLayer({
+    id: 'route-shine',
+    type: 'line',
+    source: 'route',
+    paint: { 'line-color': '#bdff64', 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.64 },
+  });
+  m.addLayer({
     id: 'route',
     type: 'line',
     source: 'route',
-    paint: { 'line-color': '#ffad89', 'line-width': 2.5, 'line-opacity': 0.95 },
+    paint: { 'line-color': '#d9ff45', 'line-width': 2.5, 'line-opacity': 0.95 },
   });
   m.addLayer({
     id: 'radio',
@@ -151,7 +187,7 @@ export function addLayers(m: LibreMap) {
     source: 'radio',
     filter: ['!', ['has', 'point_count']],
     paint: {
-      'circle-color': '#e5ff65',
+      'circle-color': '#d9ff45',
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 2, 6, 5],
       'circle-opacity': 0.9,
     },
@@ -162,11 +198,11 @@ export function addLayers(m: LibreMap) {
     source: 'radio',
     filter: ['has', 'point_count'],
     paint: {
-      'circle-color': '#282438',
-      'circle-radius': ['step', ['get', 'point_count'], 6, 15, 8, 50, 10],
-      'circle-opacity': 0.88,
+      'circle-color': '#b3cd23',
+      'circle-radius': ['step', ['get', 'point_count'], 4, 15, 6, 50, 8],
+      'circle-opacity': 0.28,
       'circle-stroke-width': 1,
-      'circle-stroke-color': '#d7e47e',
+      'circle-stroke-color': '#b3f8f97a',
     },
   });
   m.addLayer({
@@ -190,7 +226,7 @@ export function addLayers(m: LibreMap) {
     source: 'on-air',
     paint: {
       'circle-radius': 8,
-      'circle-color': '#e5ff65',
+      'circle-color': '#d9ff45',
       'circle-stroke-color': '#fff',
       'circle-stroke-width': 2,
       'circle-opacity': 0.95,
@@ -202,7 +238,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 9, ['sqrt', ['get', 'size']]],
+      'circle-radius': ['min', 24, ['*', 6, ['sqrt', ['get', 'size']]]],
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -213,11 +249,34 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['*', 3.3, ['sqrt', ['get', 'size']]],
+      'circle-radius': [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        1,
+        ['min', 8, ['*', 2.45, ['sqrt', ['get', 'size']]]],
+        4,
+        ['min', 13, ['*', 3.3, ['sqrt', ['get', 'size']]]],
+      ],
       'circle-stroke-color': '#f2f7f5',
       'circle-stroke-width': 1.2,
     },
   });
+  m.addSource('lights', { type: 'geojson', data: collection([]) });
+  m.addLayer(
+    {
+      id: 'night-lights',
+      type: 'circle',
+      source: 'lights',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 0.55, 3, 1.1, 6, 2.1],
+        'circle-color': '#ffd593',
+        'circle-blur': 0.56,
+        'circle-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.86, 4, 0.63, 7, 0],
+      },
+    },
+    'selection'
+  );
   m.addSource('names', { type: 'geojson', data: countryLabels() });
   for (const [id, min, large] of [
     ['major', 0, true],
@@ -225,15 +284,15 @@ export function addLayers(m: LibreMap) {
   ] as const) {
     m.addLayer({ ...labelLayer(id, 'names', min), filter: ['==', 'major', large] });
   }
-  m.addLayer(labelLayer('city-names', 'cities', 3.2, true));
+  m.addLayer(labelLayer('city-names', 'cities', 0, true));
   m.addLayer({
     id: 'concert-halo',
     type: 'circle',
     source: 'concerts',
     layout: { visibility: 'none' },
     paint: {
-      'circle-radius': ['+', 7, ['get', 'radius']],
-      'circle-color': '#ffad89',
+      'circle-radius': ['+', 7, ['coalesce', ['get', 'radius'], 17]],
+      'circle-color': '#ffad85',
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -244,8 +303,8 @@ export function addLayers(m: LibreMap) {
     source: 'concerts',
     layout: { visibility: 'none' },
     paint: {
-      'circle-radius': ['get', 'radius'],
-      'circle-color': '#ffad89',
+      'circle-radius': ['coalesce', ['get', 'radius'], 17],
+      'circle-color': ['case', ['has', 'cluster_id'], '#dcff52', '#ffad85'],
       'circle-stroke-width': 1.3,
       'circle-stroke-color': '#fff2e6',
     },
@@ -256,9 +315,9 @@ export function addLayers(m: LibreMap) {
     source: 'concerts',
     layout: {
       visibility: 'none',
-      'text-field': ['to-string', ['get', 'count']],
+      'text-field': ['to-string', ['coalesce', ['get', 'total'], ['get', 'count']]],
       'text-font': ['Arial'],
-      'text-size': 10,
+      'text-size': 11,
       'text-allow-overlap': true,
       'text-ignore-placement': true,
     },

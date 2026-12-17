@@ -1,0 +1,371 @@
+.atlas-tools {
+  position: relative;
+  order: 5;
+}
+.atlas-tools summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+}
+.atlas-tools summary::-webkit-details-marker {
+  display: none;
+}
+.atlas-tools summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+#root .masthead .toolbar .atlas-tools[open] summary {
+  color: var(--lime);
+  border-color: currentColor;
+}
+.atlas-tools > div {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 228px;
+  background: var(--panel);
+  border: 1px solid var(--aurora-edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 7px;
+  backdrop-filter: blur(20px);
+}
+.atlas-tools button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 44px;
+  color: var(--text);
+  border-radius: 14px;
+  font: 550 14px var(--body);
+  background: transparent;
+  border: none;
+}
+.atlas-tools button:hover {
+  background: var(--surface-hover);
+}
+.atlas-tools button :is(svg, b) {
+  width: 20px;
+  text-align: center;
+  color: var(--accent);
+}
+.atlas-tools button[aria-pressed='true']:after {
+  content: '✓';
+  margin-left: auto;
+  color: var(--lime);
+}
+.drawer-edge {
+  display: none;
+}
+#root > aside,
+.city-layout > :is(.city-sheet, .city-heading) {
+  background: var(--card-glass);
+  border-color: var(--aurora-edge);
+}
+#root > aside .modes {
+  border: 1px solid var(--aurora-edge);
+  background: var(--ink);
+  border-radius: 16px;
+  gap: 2px;
+}
+#root .modes button[aria-pressed='true'],
+#root .concert-periods button[aria-pressed='true'] {
+  color: var(--lime-ink);
+  background: var(--lime);
+}
+#root .modes button[aria-pressed='true'] svg {
+  color: inherit;
+}
+#root .concert-periods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+#root .concert-periods button {
+  border-radius: 24px;
+  padding: 6px;
+  min-height: 38px;
+  font-size: 13px;
+  border: 1px solid var(--aurora-edge);
+}
+.event-filter {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--aurora-edge);
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--text);
+  font: inherit;
+}
+.event-filter::placeholder {
+  color: var(--muted);
+}
+.concert-panel .concert-cities .row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--aurora-edge);
+}
+.concert-panel .row span small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.concert-panel .row span {
+  min-width: 0;
+}
+.event-date {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: var(--accent);
+  height: 54px;
+  font-size: 12px;
+  border: 1px solid var(--aurora-edge);
+  background: var(--ink);
+  border-radius: 14px;
+}
+.event-date strong {
+  font-size: 18px;
+}
+.concert-panel .concert-cities .row b {
+  font-size: 12px;
+}
+.city-layout .city-endpoints,
+.city-layout .city-modes,
+.city-layout .city-start button {
+  border-color: var(--aurora-edge);
+  border-radius: 16px;
+}
+.city-layout .city-start button {
+  background: var(--surface-hover);
+}
+.city-sheet #city-privacy {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.city-layout .city-fold,
+.sheet-toggle {
+  touch-action: none;
+  cursor: ns-resize;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--panel);
+  border-radius: 14px;
+}
+@media (min-width: 711px) {
+  #root:has(> aside.tucked) {
+    overflow: clip;
+  }
+  #root:has(> aside.tucked) > .hero {
+    grid-column: 1/-1;
+  }
+  #root:has(> aside.tucked) .hero :is(.artist-shelf, .event-strip) {
+    display: none;
+  }
+  #root:has(> aside.tucked) .hero .map-stage {
+    bottom: 0;
+  }
+  #root > aside {
+    z-index: 3;
+  }
+  #root > aside.tucked:not(.peeking) {
+    transform: translateX(calc(100% + 40px));
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #root > aside.peeking {
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(24px);
+  }
+  #root > .drawer-edge,
+  .city-layout > .drawer-edge {
+    display: grid;
+    place-items: center;
+    grid-area: 2/2;
+    align-self: center;
+    justify-self: start;
+    transform: translateX(-72%);
+    height: 64px;
+    width: 29px;
+    padding: 0;
+    border-radius: 16px;
+    z-index: 5;
+    background: var(--panel);
+    border: 1px solid var(--aurora-edge);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .drawer-edge svg {
+    width: 20px;
+  }
+  #root > .drawer-edge.tucked {
+    justify-self: end;
+    transform: none;
+    color: var(--lime);
+  }
+  #root > .drawer-edge:is(:hover, :focus-visible),
+  .city-layout > .drawer-edge:is(:hover, :focus-visible) {
+    color: var(--lime-ink);
+    background: var(--lime);
+  }
+  #root > .drawer-edge.tucked svg,
+  .city-layout > .drawer-edge:not(.tucked) svg {
+    transform: rotate(180deg);
+  }
+}
+@media (min-width: 800px) {
+  .city-layout > .drawer-edge {
+    grid-area: 1/1/3/2;
+    justify-self: end;
+    transform: translateX(72%);
+  }
+  .city-layout > .drawer-edge.tucked {
+    justify-self: start;
+    transform: none;
+  }
+  .city-layout.tucked > .street-view {
+    grid-column: 1/-1;
+  }
+  .city-layout.tucked > :is(.city-heading, .city-sheet) {
+    z-index: 3;
+    grid-column: 1;
+  }
+  .city-layout.tucked > .city-heading {
+    grid-row: 1;
+  }
+  .city-layout.tucked:not(.peeking) > :is(.city-heading, .city-sheet) {
+    transform: translateX(calc(-100% - 32px));
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (max-width: 799px) {
+  .city-layout > .drawer-edge {
+    display: none;
+  }
+}
+@media (max-width: 710px) {
+  .atlas-tools .tools-profile {
+    display: none;
+  }
+  #root .masthead .toolbar .atlas-tools summary {
+    display: flex;
+  }
+  #root .masthead .toolbar .action {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  #root .masthead {
+    gap: 4px;
+  }
+  #root .masthead .brand strong {
+    font-size: 13px;
+  }
+  #root .concert-cities .row {
+    gap: 8px;
+  }
+  .event-filter {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #root > aside,
+  .city-layout > :is(.city-heading, .city-sheet) {
+    transition:
+      transform 0.32s var(--ease),
+      visibility 0s;
+  }
+  #root > aside.tucked:not(.peeking),
+  .city-layout.tucked:not(.peeking) > :is(.city-heading, .city-sheet) {
+    transition-delay: 0s, 0.32s;
+  }
+  .atlas-tools[open] > div,
+  .city-sheet:not(.compact) > :nth-child(2),
+  aside:not(.small) > .modes {
+    animation: atlas-reveal 0.25s var(--ease);
+  }
+  @keyframes atlas-reveal {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+}
+@media (min-width: 800px) {
+  .city-window:not(.navigating, .in-flight) .city-heading {
+    grid-area: 1/1;
+  }
+  .city-window:not(.navigating, .in-flight) .city-sheet {
+    grid-area: 2/1;
+  }
+}
+@media (max-width: 710px) {
+  #root aside .sheet-toggle,
+  .city-layout .city-sheet .city-fold {
+    margin: 0;
+  }
+  #root aside:is(.middle, .expanded):has(.concert-panel) {
+    max-height: clamp(265px, 100dvh - 393px, 54dvh);
+  }
+  .concert-panel .concert-meta {
+    margin: 2px 0 8px;
+  }
+  .concert-panel .event-filter {
+    padding: 9px 12px;
+  }
+}
+
+.event-search {
+  display: flex;
+  gap: 6px;
+}
+.event-search .event-filter {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.event-artists {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--aurora-edge);
+  border-radius: 14px;
+  color: var(--accent);
+  background: var(--surface-hover);
+  font-size: 13px;
+  font-weight: 650;
+}
+.event-artists svg {
+  width: 17px;
+  height: 17px;
+}
+.event-artists select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.event-artists:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.concert-events .tour-source {
+  margin-right: 14px;
+}

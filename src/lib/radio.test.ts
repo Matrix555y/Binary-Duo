@@ -1,6 +1,12 @@
 import { expect, test } from 'vitest';
 import snapshot from '../../data/radio-snapshot.json';
-import { backupStation, balancedStations, normalizeStations, stationCountryCount } from './radio';
+import {
+  musicQueue,
+  backupStation,
+  balancedStations,
+  normalizeStations,
+  stationCountryCount,
+} from './radio';
 const reserve = normalizeStations(snapshot);
 test('оставляет уникальные HTTPS-потоки с координатами, пропускает HLS', () => {
   const s = reserve[0];
@@ -28,4 +34,19 @@ test('резерв географически разнообразен, а за�
   expect(backupStation(chosen, [chosen, distant, local])).toBe(local);
   expect(backupStation(chosen, [chosen, distant])).toBe(distant);
   expect(balancedStations([...Array.from({ length: 40 }, () => distant), chosen])).toHaveLength(37);
+});
+
+test('музыкальная очередь учитывает популярность, пропускает новости и не повторяет текущую станцию', () => {
+  const [a, b, c] = normalizeStations(
+    reserve
+      .slice(0, 3)
+      .map((s, i) => ({
+        ...s,
+        name: ['Jazz', 'News Talk', 'Rock'][i],
+        clickcount: [20, 90, 30][i],
+      }))
+  );
+  expect(musicQueue([a, b, c])).toEqual([c, a]);
+  expect(musicQueue([a, b, c], c, true)).toEqual([a]);
+  expect(musicQueue([])).toEqual([]);
 });

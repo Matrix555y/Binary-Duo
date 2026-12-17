@@ -3,3 +3,9 @@
 dist export-ignore
 node_modules export-ignore
 preview export-ignore
+
+# Vite hashes these resources byte for byte, including their line endings.
+data/places/*.csv -text
+*.svg -text
+public/robots.txt -text
+.env.example -export-ignore

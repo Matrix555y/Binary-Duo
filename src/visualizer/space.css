@@ -1,0 +1,46 @@
+dialog.space-view {
+  position: fixed;
+  inset: 0;
+  background: #040613;
+  color: #eeeaff;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  animation: space-in 0.5s ease;
+}
+.space-view::backdrop {
+  background: transparent;
+}
+@keyframes space-in {
+  from {
+    opacity: 0;
+  }
+}
+.space-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.space-view canvas {
+  touch-action: none;
+  cursor: none;
+}
+
+.ambient-notice {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #050b19dc;
+  border-radius: 20px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  font: 500 13px var(--body);
+  pointer-events: none;
+}

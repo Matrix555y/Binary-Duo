@@ -6,6 +6,9 @@ export interface Station {
   geo_lat: number;
   geo_long: number;
   hls: number;
+  analysable?: boolean;
+  clickcount?: number;
+  tags?: string;
 }
 const countries = new Intl.DisplayNames(['ru'], { type: 'region' });
 export const stationCountry = (code: string) =>
@@ -60,6 +63,9 @@ export function normalizeStations(value: unknown): Station[] {
       geo_lat: row.geo_lat,
       geo_long: row.geo_long,
       hls: 0,
+      ...(typeof row.analysable === 'boolean' && { analysable: row.analysable }),
+      ...(Number.isFinite(row.clickcount) && { clickcount: row.clickcount }),
+      ...(typeof row.tags === 'string' && { tags: row.tags }),
     });
   }
   return stations;
@@ -90,6 +96,30 @@ export function backupStation(chosen: Station, stations: Station[]) {
     alternatives.find((s) => s.countrycode && s.countrycode === chosen.countrycode) ||
     alternatives[0]
   );
+}
+
+// Prefer music over speech. Preserve snapshot order if live popularity is absent.
+export function musicQueue(stations: Station[], current?: Station, shuffle = false) {
+  const music = stations.filter((s) => {
+    const description = s.name + ' ' + (s.tags || '');
+    return (
+      !/news|talk|sport|politic|новост|разговор|религи|религия/i.test(description) &&
+      /music|rock|jazz|dance|pop|hits?|vinyl|retro|classic|chill|indie|soul|house|electro|музык|рок|хит|джаз|ретро/i.test(
+        description
+      )
+    );
+  });
+  const list = (music.length ? music : [...stations]).sort(
+    (a, b) => (b.clickcount ?? 0) - (a.clickcount ?? 0)
+  );
+  const index = list.findIndex((s) => s.stationuuid === current?.stationuuid);
+  if (index >= 0 && list.length > 1) {
+    list.splice(index, 1);
+    list.push(...list.splice(0, index));
+  }
+  if (shuffle && list.length > 1)
+    list.unshift(...list.splice(Math.floor(Math.random() * list.length), 1));
+  return list;
 }
 
 const queries = [

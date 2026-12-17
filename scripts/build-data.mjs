@@ -53,6 +53,7 @@ const bands = read('bands').map((b) => {
   };
 });
 unique(bands);
+const tours = new Map(read('tour-sources').map((s) => [s.sourceUrl, s.performer]));
 const concerts = read('concerts').map((concert) => {
   const { id, cityId, title, venue, startsAt, sourceUrl } = concert;
   const iso = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d[+-](?:0\d|1[0-4]):[0-5]\d$/;
@@ -66,14 +67,41 @@ const concerts = read('concerts').map((concert) => {
     'Дата концерта: ' + id
   );
   check(sourceUrl && new URL(sourceUrl).protocol === 'https:', 'Источник концерта: ' + id);
-  return { id, cityId, title, venue, startsAt, sourceUrl };
+  const row = { id, cityId, title, venue, startsAt, sourceUrl };
+  if (!concert.eventUrl) return row;
+  check(
+    tours.has(sourceUrl) && /^https:\/\/rolld\.ru\/event\/[a-z0-9_-]+$/.test(concert.eventUrl),
+    'Адрес события: ' + id
+  );
+  return { ...row, eventUrl: concert.eventUrl, performer: tours.get(sourceUrl) };
 });
 unique(concerts.map(({ id, title }) => ({ id, name: title })));
+// Keep editorial credits separate from the two automatically replaced feeds.
+const events = new Map(concerts.map((event) => [event.id, event]));
+const verified = new Set(bands.filter((band) => band.verified).map((band) => band.id));
+for (const { eventId, bandId, sourceUrl } of read('concert-artists')) {
+  const event = events.get(eventId);
+  check(event, 'Нет события для привязки: ' + eventId);
+  check(verified.has(bandId), 'Нет проверенного артиста: ' + bandId);
+  check(url(sourceUrl), 'Нет источника состава: ' + eventId);
+  event.bandIds ??= [];
+  check(!event.bandIds.includes(bandId), 'Повтор артиста: ' + eventId);
+  event.bandIds.push(bandId);
+}
 if (process.argv.includes('--production'))
   check(
     bands.every((b) => b.verified && b.sourceUrl && !/^TEST BAND \d+$/.test(b.name)),
     'Остались непроверенные записи'
   );
-for (const [name, rows] of Object.entries({ cities, bands, concerts }))
+// Tour stops do not imply that an artist is based in the same city.
+const origins = new Set(bands.map((b) => b.cityId));
+const stops = new Set(concerts.map((e) => e.cityId));
+const tourCities = cities.filter((c) => !origins.has(c.id) && stops.has(c.id));
+for (const [name, rows] of Object.entries({
+  cities: cities.filter((c) => origins.has(c.id)),
+  tourCities,
+  bands,
+  concerts,
+}))
   writeFileSync(`src/data/${name}.json`, JSON.stringify(rows));
 console.log(`Городов ${cities.length}, групп ${bands.length}, концертов ${concerts.length}`);

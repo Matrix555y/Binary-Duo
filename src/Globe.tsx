@@ -1,9 +1,13 @@
+import { renderRatio } from './lib/resolution';
+import { WorldSearch, PlaceInfo, type Place } from './World';
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
+import { bands, cities, byCity, mainGenre, GENRES, type Band } from './lib/data';
 import type { Station } from './lib/radio';
+import { lightweight } from './lib/device';
 import Icon from './Icon';
+import nightImage from './assets/night-earth.jpg?inline';
 import { collection, point } from './mapFeatures';
 
 import type { Tour } from './lib/tour';
@@ -11,7 +15,10 @@ import { concertCount, type ConcertCity } from './lib/concerts';
 
 interface Props {
   route: Tour;
-  onInteract(): void;
+  showing: boolean;
+  paused: boolean;
+  rhythm: React.MutableRefObject<import('./visualizer/audio').Analysis | undefined>;
+  onReady(map: LibreMap): void;
   planning: boolean;
   concertMode: boolean;
   concertCities: ConcertCity[];
@@ -21,7 +28,7 @@ interface Props {
   stations: Station[];
   focus: string;
   region: string;
-  onRegion(name: string): void;
+  onRegion(name: string, point: { lat: number; lon: number }): void;
   onCity(id: string): void;
   onStation(s: Station): void;
   onStationGroup(ids: string[]): void;
@@ -29,10 +36,10 @@ interface Props {
   playingStation?: Station;
   revealStation?: Station;
 }
-const home: [number, number] = [68, 46];
+const home: [number, number] = [84, 55];
 const northUp = { bearing: 0, pitch: 0, roll: 0 };
 const homeZoom = (el: HTMLElement) =>
-  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 0.94) / 210);
+  Math.log2(Math.max(160, Math.min(el.clientWidth, el.clientHeight) * 1.035) / 210);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function Globe(p: Props) {
   const el = useRef<HTMLDivElement>(null);
@@ -42,17 +49,20 @@ export default function Globe(p: Props) {
   const regionIds = useRef<string[]>([]);
   const callbacks = useRef(p);
   callbacks.current = p;
+  const [world, setWorld] = useState(false);
+  const [place, setPlace] = useState<Place>();
   const [ready, setReady] = useState(false);
   const [painted, setPainted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [spin, setSpin] = useState(() => !reduced());
+  const [spin, setSpin] = useState(() => !reduced() && !lightweight);
   const pulse = useRef<maplibregl.Marker>();
   useEffect(() => {
     const container = el.current!;
     let m: LibreMap;
     let overviewZoom = homeZoom(container);
+    const ratio = () =>
+      renderRatio(container.clientWidth, container.clientHeight, devicePixelRatio, lightweight);
     try {
-      const coarse = matchMedia('(pointer: coarse)').matches;
       m = new maplibregl.Map({
         container,
         center: home,
@@ -62,19 +72,19 @@ export default function Globe(p: Props) {
         maxPitch: 0,
         dragRotate: false,
         touchPitch: false,
-        pixelRatio: Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
+        pixelRatio: ratio(),
         attributionControl: false,
-        canvasContextAttributes: { antialias: !coarse },
+        canvasContextAttributes: { antialias: !lightweight && ratio() < 2 },
         style: {
           version: 8,
           projection: { type: 'globe' },
           sky: {
-            'sky-color': '#211643',
-            'horizon-color': '#9476ef',
-            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 4, 0],
+            'sky-color': '#071732',
+            'horizon-color': '#56e2eb',
+            'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.98, 4, 0],
           },
           sources: {},
-          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#181633' } }],
+          layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#092860' } }],
         },
       });
     } catch {
@@ -86,7 +96,6 @@ export default function Globe(p: Props) {
     map.current = m;
     const stop = () => {
       setSpin(false);
-      callbacks.current.onInteract();
     };
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const motionChanged = () => {
@@ -108,6 +117,33 @@ export default function Globe(p: Props) {
         return;
       }
       module.addLayers(m);
+      const night = new Image();
+      night.onload = () => {
+        if (disposed) return;
+        // Project samples of the equirectangular light map as geographic points.
+        const layer = document.createElement('canvas');
+        layer.width = lightweight ? 1200 : 1800;
+        layer.height = layer.width / 2;
+        const ctx = layer.getContext('2d')!;
+        ctx.drawImage(night, 0, 0, layer.width, layer.height);
+        const data = ctx.getImageData(0, 0, layer.width, layer.height).data;
+        const lights = [];
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] - data[i + 2] < 51 || data[i] < 146) continue;
+          const k = i / 4;
+          lights.push(
+            point(
+              [
+                (((k % layer.width) + 0.5) / layer.width) * 360 - 180,
+                90 - ((Math.floor(k / layer.width) + 0.5) / layer.height) * 180,
+              ],
+              {}
+            )
+          );
+        }
+        (m.getSource('lights') as GeoJSONSource).setData(collection(lights));
+      };
+      night.src = nightImage;
       regionIds.current = module.regions.features.map((f) => f.properties!.name);
       const hitLayers = () =>
         callbacks.current.concertMode
@@ -116,12 +152,51 @@ export default function Globe(p: Props) {
             ? ['cities', 'radio', 'radio-clusters']
             : ['cities', 'radio', 'radio-clusters', 'regions'];
       m.on('click', async (e) => {
-        const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
+        let hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
+        // Preserve exact map hits, but make small markers easier to touch in empty space.
+        if (!hit && matchMedia('(pointer:coarse)').matches) {
+          const { x, y } = e.point;
+          const nearby = m.queryRenderedFeatures(
+            [
+              [x - 8, y - 8],
+              [x + 8, y + 8],
+            ],
+            { layers: hitLayers().filter((l) => l !== 'regions') }
+          );
+          hit = nearby[0];
+        }
         if (!hit) return;
+        setPlace(undefined);
         hideTip();
-        if (hit.layer.id === 'concerts') callbacks.current.onConcertCity(hit.properties.id);
-        else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
-        else if (hit.layer.id === 'regions') callbacks.current.onRegion(hit.properties.name);
+        if (hit.layer.id === 'concerts') {
+          if (!hit.properties.cluster) {
+            callbacks.current.onConcertCity(hit.properties.id);
+            return;
+          }
+          if (hit.geometry.type !== 'Point') return;
+          const [lon, lat] = hit.geometry.coordinates;
+          const source = m.getSource('concerts') as GeoJSONSource;
+          const previous = callbacks.current.concertCities;
+          let zoom = m.getZoom() + 1.8;
+          try {
+            zoom = Math.max(zoom, await source.getClusterExpansionZoom(hit.properties.cluster_id));
+          } catch {
+            // A station or schedule refresh can invalidate the cluster index.
+          }
+          if (
+            !disposed &&
+            callbacks.current.concertMode &&
+            previous === callbacks.current.concertCities
+          )
+            m.easeTo({
+              center: [lon, lat],
+              zoom: Math.min(zoom, 9),
+              duration: reduced() ? 0 : 580,
+              ...northUp,
+            });
+        } else if (hit.layer.id === 'cities') callbacks.current.onCity(hit.properties.id);
+        else if (hit.layer.id === 'regions')
+          callbacks.current.onRegion(hit.properties.name, { lat: e.lngLat.lat, lon: e.lngLat.lng });
         else if (hit.layer.id === 'radio-clusters') {
           const source = m.getSource('radio') as GeoJSONSource;
           try {
@@ -174,7 +249,9 @@ export default function Globe(p: Props) {
           : hit.properties.n;
         tip.textContent =
           hit.layer.id === 'concerts'
-            ? hit.properties.name + ' · ' + concertCount(hit.properties.count)
+            ? hit.properties.cluster
+              ? concertCount(hit.properties.total) + ' · приблизить'
+              : hit.properties.name + ' · ' + concertCount(hit.properties.count)
             : callbacks.current.planning && hit.layer.id === 'cities'
               ? hit.properties.name +
                 (callbacks.current.route.stops.some((city) => city.id === hit.properties.id)
@@ -200,15 +277,24 @@ export default function Globe(p: Props) {
         if (!['land', 'regions', 'cities'].every((id) => m.isSourceLoaded(id))) return;
         m.off('render', showMap);
         setPainted(true);
+        callbacks.current.onReady(m);
       }
       m.on('render', showMap);
       setReady(true);
     });
+    const updateSky = () => {
+      const fade = Math.max(0, Math.min(1, (m.getZoom() - 2) / 2));
+      container.closest<HTMLElement>('.hero')?.style.setProperty('--sky', String(1 - fade));
+    };
+    m.on('zoom', updateSky);
     const resize = new ResizeObserver(() => {
       const wasOverview = !m.isZooming() && Math.abs(m.getZoom() - overviewZoom) < 0.02;
-      m.resize();
+      if (container.clientWidth && container.clientHeight && m.getPixelRatio() !== ratio())
+        m.setPixelRatio(ratio());
+      else m.resize();
       const fitted = homeZoom(container);
-      if (wasOverview && Math.abs(fitted - overviewZoom) >= 0.02) m.setZoom(fitted);
+      if (!callbacks.current.showing && wasOverview && Math.abs(fitted - overviewZoom) >= 0.02)
+        m.setZoom(fitted);
       overviewZoom = fitted;
     });
     resize.observe(container);
@@ -223,12 +309,16 @@ export default function Globe(p: Props) {
     };
   }, []);
   useEffect(() => {
-    if (!painted || !spin) return;
+    if (p.paused && !p.showing) {
+      map.current?.stop();
+      return;
+    }
+    if (!painted || !spin || p.showing) return;
     const m = map.current!;
     let frame = 0,
       last = 0,
       nextDraw = 0;
-    const interval = 1000 / 60;
+    const interval = 1000 / (lightweight ? 30 : 60);
     const tick = (t: number) => {
       if (t >= nextDraw - 0.4) {
         if (last) {
@@ -253,11 +343,11 @@ export default function Globe(p: Props) {
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [painted, spin]);
+  }, [painted, spin, p.showing, p.paused]);
   useEffect(() => {
     if (!ready) return;
     const m = map.current!,
-      top = byCity(p.bands, p.genre);
+      top = byCity(p.showing ? bands : p.bands, p.showing ? '' : p.genre);
     const counts = new Map<string, number>();
     for (const x of top)
       counts.set(x.city.region, (counts.get(x.city.region) || 0) + x.bands.length);
@@ -285,7 +375,7 @@ export default function Globe(p: Props) {
         })
       )
     );
-  }, [ready, p.bands, p.genre, p.planning, p.route]);
+  }, [ready, p.bands, p.genre, p.planning, p.route, p.showing]);
   useEffect(() => {
     if (!ready) return;
     const m = map.current!;
@@ -303,7 +393,11 @@ export default function Globe(p: Props) {
     for (const id of concertLayers)
       m.setLayoutProperty(id, 'visibility', p.concertMode ? 'visible' : 'none');
     for (const id of catalogLayers)
-      m.setLayoutProperty(id, 'visibility', p.concertMode ? 'none' : 'visible');
+      m.setLayoutProperty(
+        id,
+        'visibility',
+        p.concertMode || (lightweight && id === 'glow') ? 'none' : 'visible'
+      );
     if (tooltip.current) tooltip.current.hidden = true;
     m.getCanvas().style.cursor = '';
     if (p.concertMode) {
@@ -352,7 +446,7 @@ export default function Globe(p: Props) {
     );
   }, [ready, p.playingStation]);
   useEffect(() => {
-    if (!ready || !p.revealStation) return;
+    if (!ready || !p.revealStation || p.paused || p.showing) return;
     const m = map.current!;
     const s = p.revealStation;
     setSpin(false);
@@ -360,7 +454,8 @@ export default function Globe(p: Props) {
       center: [s.geo_long, s.geo_lat],
       zoom: Math.min(4, Math.max(2.2, m.getZoom())),
       ...northUp,
-      duration: reduced() ? 0 : 900,
+      duration: reduced() ? 0 : 1360,
+      easing: (t) => 1 - (1 - t) ** 3,
     });
   }, [ready, p.revealStation]);
   useEffect(() => {
@@ -417,7 +512,62 @@ export default function Globe(p: Props) {
       duration: reduced() ? 0 : 950,
     });
   }, [ready, p.route]);
+  useEffect(() => {
+    if (!painted || p.paused || p.showing || p.concertMode) return;
+    const m = map.current!;
+    const markers: maplibregl.Marker[] = [];
+    const current = p.playingStation;
+    const nodes = byCity(p.bands, p.genre).slice(0, 10);
+    for (const { city, bands: local } of nodes) {
+      const node = document.createElement('span');
+      node.className = 'city-signal';
+      node.style.setProperty('--beam', GENRES[mainGenre(local)][1]);
+      markers.push(
+        new maplibregl.Marker({ element: node, opacityWhenCovered: '0' })
+          .setLngLat([city.lon, city.lat])
+          .addTo(m)
+      );
+    }
+    let frame = 0;
+    if (current) {
+      const live = document.createElement('span');
+      live.className = 'city-signal is-live';
+      markers.push(
+        new maplibregl.Marker({ element: live, opacityWhenCovered: '0' })
+          .setLngLat([current.geo_long, current.geo_lat])
+          .addTo(m)
+      );
+      if (!reduced()) {
+        const pulse = () => {
+          const a = p.rhythm.current;
+          live.style.setProperty('--strength', String(a?.live ? a.beat : 0));
+          frame = requestAnimationFrame(pulse);
+        };
+        pulse();
+      }
+    }
+    return () => {
+      cancelAnimationFrame(frame);
+      markers.forEach((marker) => marker.remove());
+    };
+  }, [painted, p.paused, p.showing, p.playingStation, p.bands, p.genre, p.concertMode, p.rhythm]);
+  useEffect(
+    () => setPlace(undefined),
+    [p.focus, p.region, p.concertMode, p.planning, p.paused, p.revealStation]
+  );
+  useEffect(() => {
+    if (!place || !ready) return;
+    const node = document.createElement('div');
+    node.className = 'selected-dot';
+    const marker = new maplibregl.Marker({ element: node, opacityWhenCovered: '0' })
+      .setLngLat([place.lon, place.lat])
+      .addTo(map.current!);
+    return () => {
+      marker.remove();
+    };
+  }, [place, ready]);
   function reset() {
+    setPlace(undefined);
     setSpin(false);
     if (!p.concertMode) p.onCity('');
     map.current?.flyTo({
@@ -466,13 +616,52 @@ export default function Globe(p: Props) {
               </button>
             </div>
           )}
+          {import.meta.env.MODE !== 'single' && !p.showing && !p.planning && !p.concertMode && (
+            <>
+              <button className="world-open" aria-haspopup="dialog" onClick={() => setWorld(true)}>
+                <Icon name="orbit" />
+                Города мира
+              </button>
+              {world && (
+                <WorldSearch
+                  close={() => setWorld(false)}
+                  select={(choice, localId) => {
+                    setWorld(false);
+                    setSpin(false);
+                    if (localId) {
+                      setPlace(undefined);
+                      p.onCity(localId);
+                      return;
+                    }
+                    p.onCity('');
+                    requestAnimationFrame(() => {
+                      setPlace(choice);
+                      map.current?.flyTo({
+                        center: [choice.lon, choice.lat],
+                        zoom: 5,
+                        ...northUp,
+                        duration: reduced() ? 0 : 1300,
+                      });
+                    });
+                  }}
+                />
+              )}
+              {place && (
+                <PlaceInfo
+                  place={place}
+                  stations={p.stations}
+                  listen={p.onStation}
+                  close={() => setPlace(undefined)}
+                />
+              )}
+            </>
+          )}
           <div className="map-controls">
             <button onClick={reset} title="Обзор России" aria-label="Обзор России">
               <Icon name="home" />
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin(false);
                 map.current?.zoomIn({ duration: reduced() ? 0 : 250 });
               }}
@@ -482,7 +671,6 @@ export default function Globe(p: Props) {
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin(false);
                 map.current?.zoomOut({ duration: reduced() ? 0 : 250 });
               }}
@@ -492,7 +680,6 @@ export default function Globe(p: Props) {
             </button>
             <button
               onClick={() => {
-                p.onInteract();
                 setSpin((v) => !v);
               }}
               aria-label={spin ? 'Остановить вращение' : 'Вращать глобус'}
