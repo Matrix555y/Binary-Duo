@@ -116,6 +116,23 @@ try {
     }
     assert.ok(await input.evaluate((el) => parseFloat(getComputedStyle(el).fontSize) >= 16));
     await shot('keyboard');
+    const question = await input.inputValue();
+    await input.fill(question.repeat(4).slice(0, 300));
+    await settle();
+    assert.ok(
+      await input.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 2),
+      'Конец вставленного сообщения не виден'
+    );
+    if (width === 375) {
+      await p.setViewportSize({ width: height, height: width });
+      await keyboard(178, 12);
+      await shot('landscape');
+      const box = await p.locator('.navigator form').boundingBox();
+      assert.ok(box.y >= 12 && box.y + box.height <= 190, 'Клавиатура закрывает форму');
+      await p.setViewportSize({ width, height });
+      await keyboard(visible, 28);
+    }
+    await input.fill(question);
     await input.press('Enter');
     await show('.chat-turn[aria-live] > span');
     await keyboard(height);
@@ -133,6 +150,18 @@ try {
     await show('.tune-card');
     await p.waitForTimeout(1800);
     await shot('player');
+    // Test station selection without depending on an external stream.
+    await p.evaluate(() => {
+      HTMLMediaElement.prototype.play = async () => {};
+      Object.defineProperty(HTMLMediaElement.prototype, 'src', { set() {}, configurable: true });
+    });
+    const title = p.locator('.tune-title');
+    const initial = await title.getAttribute('title');
+    await drag('.tune-info', -90, 0);
+    assert.notEqual(await title.getAttribute('title'), initial);
+    await drag('.tune-info', 90, 0);
+    assert.equal(await title.getAttribute('title'), initial);
+    await button('Остановить радио').tap();
     await drag('.tune-info', 0, 82);
     await show('.compact-player');
     await shot('compact');

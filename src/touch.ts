@@ -19,7 +19,10 @@ function start(node: HTMLElement, event: TouchEvent, actions: Actions) {
   if (!mobile() || event.touches.length !== 1 || !(event.target instanceof Element)) return;
   const target = event.target;
   if (
-    target.closest('input,textarea,select,[contenteditable],canvas,.maplibregl-map') ||
+    target.closest('input,textarea,[contenteditable],canvas,.maplibregl-map') ||
+    // Touch hit testing can retarget the small city heading to its nearby select.
+    // The closed picker still accepts a tap. Only a horizontal drag navigates back.
+    (target.closest('select') && !node.matches('.city-heading')) ||
     target.closest('dialog') !== node.closest('dialog')
   )
     return;

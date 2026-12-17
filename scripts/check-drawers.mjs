@@ -22,20 +22,23 @@ try {
     await page.goto((process.env.ATLAS_URL || 'http://127.0.0.1:5173/') + '#music');
     const button = (name) => page.getByRole('button', { name, exact: true });
     const session = await page.context().newCDPSession(page);
-    async function swipe(selector, dy) {
+    async function swipe(selector, dy, dx = 0) {
       await page.locator(selector).evaluate(async (el) => {
         const panel = el.closest('aside,.city-sheet,.tune-card') || el;
         await Promise.allSettled(panel.getAnimations().map((a) => a.finished));
       });
       const { x, y, width, height } = await page.locator(selector).boundingBox();
-      const touch = (type, d) =>
+      const touch = (type, progress) =>
         session.send('Input.dispatchTouchEvent', {
           type,
-          touchPoints: type === 'touchEnd' ? [] : [{ x: x + width / 2, y: y + height / 2 + d }],
+          touchPoints:
+            type === 'touchEnd'
+              ? []
+              : [{ x: x + width / 2 + progress * dx, y: y + height / 2 + progress * dy }],
         });
       await touch('touchStart', 0);
-      for (let i = 1; i <= 5; i++) await touch('touchMove', (dy * i) / 5);
-      await touch('touchEnd', dy);
+      for (let i = 1; i <= 5; i++) await touch('touchMove', i / 5);
+      await touch('touchEnd', 1);
     }
     const hidden = (selector) => page.locator(selector).waitFor({ state: 'hidden' });
     const shown = (selector) => page.locator(selector).waitFor();
@@ -82,6 +85,10 @@ try {
       await shown('.city-sheet.compact');
       await swipe('.city-fold', -78);
       await shown('.city-sheet:not(.compact)');
+      await swipe('.city-endpoints > div:first-child', 82);
+      await shown('.city-sheet.compact');
+      await swipe('.city-heading small', 0, 83);
+      await hidden('.city-sheet');
     } else {
       const box = async () => await page.locator('.street-view').boundingBox();
       assert.ok((await box()).width > 900);
@@ -89,8 +96,8 @@ try {
       await hidden('.city-sheet');
       assert.ok((await box()).width > 1300);
       await button('Закрепить навигатор').click();
+      await button('← Назад').click();
     }
-    await button('← Назад').click();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     console.log('Панели и поиск', width, 'OK');

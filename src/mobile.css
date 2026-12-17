@@ -198,8 +198,9 @@
   [data-keyboard] .chat-thread {
     flex: 1;
   }
-  [data-keyboard] .navigator textarea {
-    max-height: 88px;
+  [data-keyboard] .navigator form textarea {
+    /* Up to four full lines in portrait, one on the shortest keyboards. */
+    max-height: clamp(44px, calc(var(--visible-height) - 196px), 110px);
   }
   [data-keyboard] .dialog[open] {
     position: fixed;
@@ -384,10 +385,6 @@
   #root .tune-card .tune-info {
     align-items: center;
   }
-  #root .tune[data-section='radio'] .compact-player .tune-earth {
-    height: clamp(300px, 50dvh, 520px);
-    max-height: 520px;
-  }
   #root .compact-player .tune-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 52px;
@@ -475,6 +472,7 @@
 
 @media (max-width: 710px) {
   #root .tune[data-section='radio'] .compact-player .tune-earth {
+    height: clamp(300px, 50dvh, 520px);
     flex: 1 0 270px;
     min-height: 270px;
     max-height: 530px;
@@ -504,7 +502,7 @@
     max-width: 100%;
   }
 }
-@media (max-width: 799px) and (max-height: 480px) {
+@media (pointer: coarse) and (max-height: 480px), (max-width: 799px) and (max-height: 480px) {
   #root .navigator {
     max-height: calc(var(--visible-height) - 6px);
     padding-top: 10px;
@@ -513,6 +511,6 @@
     margin: 0;
   }
   #root .navigator form textarea {
-    max-height: 48px;
+    max-height: 44px;
   }
 }

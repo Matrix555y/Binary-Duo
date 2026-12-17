@@ -49,9 +49,14 @@ export default function Navigator({ context, apply, snapshot, close, radio }: Pr
   const input = useRef<HTMLTextAreaElement>(null);
   useLayoutEffect(() => {
     const field = input.current;
-    if (!field || CSS.supports('field-sizing', 'content')) return;
-    field.style.height = 'auto';
-    field.style.height = field.scrollHeight + 'px';
+    if (!field) return;
+    if (!CSS.supports('field-sizing', 'content')) {
+      field.style.height = 'auto';
+      field.style.height = field.scrollHeight + 'px';
+    }
+    // Pasting and voice input can exceed the field height in a single update.
+    // Keep an edit in the middle of the message where the user left it.
+    if (field.selectionStart === field.value.length) field.scrollTop = field.scrollHeight;
   }, [query]);
   useEffect(() => {
     if (matchMedia('(pointer:fine)').matches) input.current?.focus({ preventScroll: true });
