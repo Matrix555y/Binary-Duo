@@ -10,6 +10,7 @@ import './atlas.css';
 import './aurora.css';
 import './drawers.css';
 import './mobile.css';
+import './cartography.css';
 import { installTouch } from './touch';
 installTouch();
 import icon from './assets/favicon.svg?inline';

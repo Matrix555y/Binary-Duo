@@ -1,3 +1,4 @@
+import { renderRatio } from './lib/resolution';
 import { useEffect, useRef } from 'react';
 import * as T from 'three';
 import { disposeTree, vec } from './visualizer/universe/stage';
@@ -40,25 +41,30 @@ export default function NightPlanet(props: Props) {
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(40, 1, 0.05, 30);
     let disposed = false;
+    let loaded = 0;
     const [day, atlas] = earthMaps.map((url) => {
       const tex = new T.Texture();
+      tex.wrapS = T.RepeatWrapping;
       tex.flipY = false;
       tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      decodeMap(url)
+      decodeMap(url, renderer.capabilities.maxTextureSize)
         .then((img) => {
           if (!disposed) {
             tex.image = img;
             tex.needsUpdate = true;
+            loaded++;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (!disposed) el.classList.add('no-planet');
+        });
       return tex;
     });
     const globe = new T.Group();
     scene.add(globe);
     const uniforms = { relief: { value: day }, lights: { value: atlas }, bass: { value: 0 } };
     const sphere = new T.Mesh(
-      new T.SphereGeometry(1, 128, 80),
+      new T.SphereGeometry(1, lightweight ? 128 : 192, lightweight ? 80 : 112),
       new T.ShaderMaterial({
         uniforms,
         vertexShader: `varying vec2 coord;varying vec3 norm,eye;
@@ -67,7 +73,7 @@ export default function NightPlanet(props: Props) {
  ${surfaceGLSL}
  void main(){
  vec3 N=normalize(norm);
- gl_FragColor=vec4(earthColor(vec2(coord.x,1.-coord.y),dot(N,normalize(eye)),N.y,bass),1.);}`,
+ gl_FragColor=vec4(earthColor(vec2(coord.x,1.-coord.y),dot(N,normalize(eye)),N.xy,bass),1.);}`,
       })
     );
     globe.add(sphere);
@@ -270,7 +276,7 @@ export default function NightPlanet(props: Props) {
       camera.aspect = w / h;
       camera.position.z = Math.max(current.current.discovery ? 3.11 : 3.34, 3.55 / camera.aspect);
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(devicePixelRatio, lightweight ? 1.5 : 2));
+      renderer.setPixelRatio(renderRatio(w, h, devicePixelRatio, lightweight));
       renderer.setSize(w, h, false);
     }
     const observer = new ResizeObserver(resize);
@@ -291,7 +297,8 @@ export default function NightPlanet(props: Props) {
       my = 0,
       px = 0,
       py = 0,
-      drag: number | undefined,
+      drag: { x: number; y: number; id: number } | undefined,
+      vertical = 0,
       moved = false,
       offset = 0,
       tilt = 0,
@@ -300,20 +307,26 @@ export default function NightPlanet(props: Props) {
       const b = el.getBoundingClientRect();
       mx = (e.clientX - b.left) / b.width - 0.5;
       my = (e.clientY - b.top) / b.height - 0.5;
-      if (drag !== undefined) {
-        const shift = e.clientX - drag;
-        if (Math.abs(shift) > 2) moved = true;
+      if (drag?.id === e.pointerId) {
+        const shift = e.clientX - drag.x,
+          rise = e.clientY - drag.y;
+        if (!moved && Math.hypot(shift, rise) < 5) return;
+        moved = true;
         offset -= shift * 0.36;
-        drag = e.clientX;
-        rest = 3;
+        vertical = T.MathUtils.clamp(vertical + rise * 0.32, -82 - lat, 82 - lat);
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        rest = 4;
       }
     }
     function down(e: PointerEvent) {
-      drag = e.clientX;
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
       moved = false;
       el.setPointerCapture(e.pointerId);
     }
-    function up() {
+    function up(e: PointerEvent) {
+      if (e.pointerId !== drag?.id) return;
       drag = undefined;
     }
     function leave() {
@@ -347,6 +360,7 @@ export default function NightPlanet(props: Props) {
         fromLon = lon + offset;
         fromLat = lat;
         offset = 0;
+        vertical = 0;
         const delta = ((((station.geo_long - fromLon + 540) % 360) + 360) % 360) - 180;
         toLon = fromLon + delta;
         toLat = Math.min(60, Math.max(-60, station.geo_lat - 7));
@@ -370,8 +384,11 @@ export default function NightPlanet(props: Props) {
         py += (my - py) * (1 - Math.exp(-dt * 5));
       }
       if (rest > 0) rest -= dt;
-      else if (drag === undefined) offset *= Math.exp(-dt * 2.7);
-      tilt = lat + py * 12;
+      else if (drag === undefined) {
+        offset *= Math.exp(-dt * 2.7);
+        vertical *= Math.exp(-dt * 2.7);
+      }
+      tilt = T.MathUtils.clamp(lat + vertical + py * 12, -85, 85);
       globe.rotation.set(
         tilt * rad,
         -Math.PI / 2 - (lon + offset + px * 17 + Math.sin(time * 0.23) * 9) * rad,
@@ -412,6 +429,7 @@ export default function NightPlanet(props: Props) {
         pin.position.copy(dot.position);
       });
       renderer.render(scene, camera);
+      if (loaded === earthMaps.length && !el.dataset.ready) el.dataset.ready = 'true';
     }
     frame = requestAnimationFrame(draw);
     return () => {

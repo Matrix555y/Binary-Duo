@@ -72,7 +72,8 @@ function labelLayer(
     layout: {
       'text-field': ['get', 'name'],
       'text-font': ['Arial'],
-      'text-size': city ? 12 : 11,
+      'text-size': city ? ['interpolate', ['linear'], ['zoom'], 0, 11.5, 3, 13, 6, 16] : 12,
+      ...(city && { 'symbol-sort-key': ['-', 0, ['get', 'n']] as ['-', number, ['get', string]] }),
       'text-anchor': city ? 'top' : 'center',
       'text-offset': city ? [0, 1.1] : [0, 0],
       'text-padding': 4,
@@ -127,9 +128,9 @@ export function addLayers(m: LibreMap) {
           0,
           0.04,
           1,
-          0.21,
+          0.16,
           15,
-          0.39,
+          0.31,
         ],
       ],
     },
@@ -138,7 +139,11 @@ export function addLayers(m: LibreMap) {
     id: 'region-lines',
     type: 'line',
     source: 'regions',
-    paint: { 'line-color': '#48ffcc', 'line-opacity': 0.66, 'line-width': 0.85 },
+    paint: {
+      'line-color': '#48ffcc',
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.44, 4, 0.83],
+      'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 4, 1.1],
+    },
   });
   m.addLayer({
     id: 'selection',
@@ -225,7 +230,7 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['min', 32, ['*', 7, ['sqrt', ['get', 'size']]]],
+      'circle-radius': ['min', 24, ['*', 6, ['sqrt', ['get', 'size']]]],
       'circle-blur': 1,
       'circle-opacity': 0.6,
     },
@@ -236,7 +241,15 @@ export function addLayers(m: LibreMap) {
     source: 'cities',
     paint: {
       'circle-color': ['get', 'color'],
-      'circle-radius': ['min', 11, ['*', 2.45, ['sqrt', ['get', 'size']]]],
+      'circle-radius': [
+        'interpolate',
+        ['linear'],
+        ['zoom'],
+        1,
+        ['min', 8, ['*', 2.45, ['sqrt', ['get', 'size']]]],
+        4,
+        ['min', 13, ['*', 3.3, ['sqrt', ['get', 'size']]]],
+      ],
       'circle-stroke-color': '#f2f7f5',
       'circle-stroke-width': 1.2,
     },

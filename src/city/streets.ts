@@ -10,25 +10,40 @@ export async function streetStyle(signal: AbortSignal) {
   });
   if (!response.ok) throw Error('Style unavailable');
   const style: StyleSpecification = await response.json();
+  style.light = { anchor: 'viewport', position: [1.2, 215, 42], color: '#c6ecff', intensity: 0.48 };
   for (const layer of style.layers) {
     const id = layer.id;
     if (layer.type === 'background') layer.paint = { 'background-color': '#101c32' };
     if (layer.type === 'fill') {
       const color =
         id === 'water'
-          ? '#063766'
+          ? '#084678'
           : /park|wood|grass|cemetery/.test(id)
-            ? '#0f493d'
+            ? '#105144'
             : id === 'building'
-              ? '#405873'
+              ? '#304968'
               : '#122943';
-      layer.paint = { 'fill-color': color };
+      layer.paint = {
+        'fill-color': color,
+        ...(id === 'building' ? { 'fill-outline-color': '#0b2138' } : {}),
+      };
     }
     if (layer.type === 'fill-extrusion') {
       layer.paint = {
         ...layer.paint,
-        'fill-extrusion-color': '#496582',
-        'fill-extrusion-opacity': 0.82,
+        'fill-extrusion-color': [
+          'interpolate',
+          ['linear'],
+          ['coalesce', ['get', 'render_height'], 0],
+          0,
+          '#314760',
+          22,
+          '#476887',
+          80,
+          '#6491ae',
+        ],
+        'fill-extrusion-vertical-gradient': true,
+        'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 0.88, 17, 0.98],
       };
     }
     if (layer.type === 'line') {
@@ -37,14 +52,23 @@ export async function streetStyle(signal: AbortSignal) {
         : /casing|outline/.test(id)
           ? '#162339'
           : /primary|motorway|trunk/.test(id)
-            ? '#648cac'
+            ? '#8ab3ca'
             : /rail|path|track/.test(id)
-              ? '#45617c'
-              : '#446a8b';
+              ? '#455a75'
+              : /secondary|tertiary/.test(id)
+                ? '#6388a8'
+                : '#42627f';
       layer.paint = { ...layer.paint, 'line-color': color };
     }
     if (layer.type === 'symbol' && layer.layout?.['text-field']) {
-      if (id.startsWith('poi_')) delete layer.layout['icon-image'];
+      if (id.startsWith('poi_')) {
+        delete layer.layout['icon-image'];
+        layer.layout['text-padding'] = 5;
+      }
+      if (id.startsWith('highway-name-')) {
+        layer.layout['text-size'] = ['interpolate', ['linear'], ['zoom'], 13, 12, 16, 14, 18, 16];
+        layer.layout['text-padding'] = 4;
+      }
       if (!id.includes('shield'))
         layer.layout['text-field'] = [
           'coalesce',
@@ -54,9 +78,10 @@ export async function streetStyle(signal: AbortSignal) {
         ];
       layer.paint = {
         ...layer.paint,
-        'text-color': '#f4f7ff',
+        'text-color': id.startsWith('poi_') ? '#b9dfec' : /water/.test(id) ? '#99dbff' : '#f4f7ff',
         'text-halo-color': '#0a1a31',
-        'text-halo-width': 1.4,
+        'text-halo-width': 1.7,
+        'text-halo-blur': 0.35,
       };
     }
   }

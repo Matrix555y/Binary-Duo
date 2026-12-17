@@ -7,7 +7,7 @@ const vertex = `#version 300 es
 uniform mat4 matrix;
 uniform vec4 horizon;
 out vec2 uv;
-out vec2 light;
+out vec3 light;
 void main(){
  int row=gl_VertexID/514;
  int i=gl_VertexID%514;
@@ -16,19 +16,19 @@ void main(){
  vec3 p=vec3(sin(r.x)*cos(r.y),sin(r.y),cos(r.x)*cos(r.y));
  light.x=(dot(p,horizon.xyz)+horizon.w)/max(.001,length(horizon.xyz)+horizon.w);
  gl_Position=matrix*vec4(p,1.);
- light.y=gl_Position.y/gl_Position.w;
+ light.yz=gl_Position.xy/gl_Position.w;
  gl_Position.z=0.;
 }`;
 const fragment = `#version 300 es
 precision highp float;
 in vec2 uv;
-in vec2 light;
+in vec3 light;
 uniform float opacity;
 out vec4 color;
 ${surfaceGLSL}
 void main(){
  if(light.x<0.) discard;
- color=vec4(earthColor(uv,light.x,light.y,0.)*opacity,opacity);
+ color=vec4(earthColor(uv,light.x,clamp(light.yz,-1.,1.),0.)*opacity,opacity);
 }`;
 
 export function earthLayer(map: LibreMap): CustomLayerInterface {
@@ -58,7 +58,10 @@ export function earthLayer(map: LibreMap): CustomLayerInterface {
         return;
       }
       shader = program;
-      Promise.all(earthMaps.map(decodeMap))
+      const maxTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+      const ext = gl.getExtension('EXT_texture_filter_anisotropic');
+      const anisotropy = ext ? Math.min(4, gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1;
+      Promise.all(earthMaps.map((url) => decodeMap(url, maxTexture)))
         .then((images) => {
           if (disposed || gl.isContextLost()) return;
           const prev = gl.getParameter(gl.TEXTURE_BINDING_2D);
@@ -67,6 +70,8 @@ export function earthLayer(map: LibreMap): CustomLayerInterface {
             gl.bindTexture(gl.TEXTURE_2D, tex);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+            if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, anisotropy);
             gl.generateMipmap(gl.TEXTURE_2D);
             return tex;
           });
@@ -79,7 +84,7 @@ export function earthLayer(map: LibreMap): CustomLayerInterface {
     },
     render(gl, { defaultProjectionData: p }) {
       if (!shader || !textures.length || p.projectionTransition < 1) return;
-      const opacity = Math.min(1, (6 - map.getZoom()) / 1.2);
+      const opacity = Math.min(1, (5.35 - map.getZoom()) / 1.7);
       if (opacity <= 0) return;
       gl.useProgram(shader);
       gl.uniformMatrix4fv(gl.getUniformLocation(shader, 'matrix'), false, p.mainMatrix);

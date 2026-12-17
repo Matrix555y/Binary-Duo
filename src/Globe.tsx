@@ -1,3 +1,4 @@
+import { renderRatio } from './lib/resolution';
 import { WorldSearch, PlaceInfo, type Place } from './World';
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type Map as LibreMap } from 'maplibre-gl';
@@ -59,8 +60,9 @@ export default function Globe(p: Props) {
     const container = el.current!;
     let m: LibreMap;
     let overviewZoom = homeZoom(container);
+    const ratio = () =>
+      renderRatio(container.clientWidth, container.clientHeight, devicePixelRatio, lightweight);
     try {
-      const coarse = matchMedia('(pointer: coarse)').matches;
       m = new maplibregl.Map({
         container,
         center: home,
@@ -70,9 +72,9 @@ export default function Globe(p: Props) {
         maxPitch: 0,
         dragRotate: false,
         touchPitch: false,
-        pixelRatio: lightweight ? 1 : Math.min(devicePixelRatio, coarse ? 1.25 : 1.75),
+        pixelRatio: ratio(),
         attributionControl: false,
-        canvasContextAttributes: { antialias: !coarse && !lightweight },
+        canvasContextAttributes: { antialias: !lightweight && ratio() < 2 },
         style: {
           version: 8,
           projection: { type: 'globe' },
@@ -120,11 +122,11 @@ export default function Globe(p: Props) {
         if (disposed) return;
         // Project samples of the equirectangular light map as geographic points.
         const layer = document.createElement('canvas');
-        layer.width = night.width;
-        layer.height = night.height;
+        layer.width = lightweight ? 1200 : 1800;
+        layer.height = layer.width / 2;
         const ctx = layer.getContext('2d')!;
-        ctx.drawImage(night, 0, 0);
-        const data = ctx.getImageData(0, 0, night.width, night.height).data;
+        ctx.drawImage(night, 0, 0, layer.width, layer.height);
+        const data = ctx.getImageData(0, 0, layer.width, layer.height).data;
         const lights = [];
         for (let i = 0; i < data.length; i += 4) {
           if (data[i] - data[i + 2] < 51 || data[i] < 146) continue;
@@ -132,8 +134,8 @@ export default function Globe(p: Props) {
           lights.push(
             point(
               [
-                (((k % night.width) + 0.5) / night.width) * 360 - 180,
-                90 - ((Math.floor(k / night.width) + 0.5) / night.height) * 180,
+                (((k % layer.width) + 0.5) / layer.width) * 360 - 180,
+                90 - ((Math.floor(k / layer.width) + 0.5) / layer.height) * 180,
               ],
               {}
             )
@@ -150,7 +152,19 @@ export default function Globe(p: Props) {
             ? ['cities', 'radio', 'radio-clusters']
             : ['cities', 'radio', 'radio-clusters', 'regions'];
       m.on('click', async (e) => {
-        const hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
+        let hit = m.queryRenderedFeatures(e.point, { layers: hitLayers() })[0];
+        // Preserve exact map hits, but make small markers easier to touch in empty space.
+        if (!hit && matchMedia('(pointer:coarse)').matches) {
+          const { x, y } = e.point;
+          const nearby = m.queryRenderedFeatures(
+            [
+              [x - 8, y - 8],
+              [x + 8, y + 8],
+            ],
+            { layers: hitLayers().filter((l) => l !== 'regions') }
+          );
+          hit = nearby[0];
+        }
         if (!hit) return;
         setPlace(undefined);
         hideTip();
@@ -248,7 +262,9 @@ export default function Globe(p: Props) {
     m.on('zoom', updateSky);
     const resize = new ResizeObserver(() => {
       const wasOverview = !m.isZooming() && Math.abs(m.getZoom() - overviewZoom) < 0.02;
-      m.resize();
+      if (container.clientWidth && container.clientHeight && m.getPixelRatio() !== ratio())
+        m.setPixelRatio(ratio());
+      else m.resize();
       const fitted = homeZoom(container);
       if (!callbacks.current.showing && wasOverview && Math.abs(fitted - overviewZoom) >= 0.02)
         m.setZoom(fitted);

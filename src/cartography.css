@@ -1,0 +1,90 @@
+#root .night-planet {
+  touch-action: pinch-zoom;
+  filter: drop-shadow(0 0 16px #2b98bb36);
+}
+#root .tune-earth .earth-loader,
+#root .tune-earth .no-planet {
+  background: radial-gradient(
+    closest-side at center,
+    #153a54,
+    #093968 70%,
+    #1d91b5 84%,
+    #2595bf50 86%,
+    transparent 100%
+  );
+}
+#root .tune-earth .night-planet:not([data-ready]):not(.no-planet) {
+  opacity: 0;
+}
+#root .tune-earth:has(.night-planet:not([data-ready]):not(.no-planet))::after {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side at center,
+    #0b2136 35%,
+    #114f74 78%,
+    #36bccc85 93%,
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-planet {
+    transition: opacity 0.32s var(--ease);
+  }
+}
+#root .tune-radio .tune-location {
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid var(--aurora-edge);
+  box-shadow: none;
+}
+.city-window .street-tools {
+  background: var(--glass);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  border-color: var(--aurora-edge);
+  padding: 3px;
+}
+.city-window .street-tools button {
+  border: 0;
+  border-radius: 16px;
+  min-width: 44px;
+}
+.city-window .street-tools button:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+.city-window .city-pin {
+  box-shadow:
+    0 2px 8px #030e23a6,
+    0 0 0 4px #0e244db3;
+}
+.city-window .street-credit {
+  max-width: 100%;
+  padding-bottom: max(4px, env(safe-area-inset-bottom));
+}
+@media (max-width: 710px) {
+  #root aside.middle:has(.mobile-picks) {
+    max-height: 234px;
+  }
+  #root .hero .map-controls button {
+    min-width: 44px;
+  }
+  #root .world-open {
+    max-width: 46%;
+  }
+  .city-window .street-tools {
+    right: 7px;
+    top: 7px;
+  }
+}
+@media (max-height: 705px) and (max-width: 710px) {
+  #root aside.middle:has(.mobile-picks) {
+    max-height: 157px;
+  }
+  #root .city-window:not(.navigating, .in-flight) .city-sheet {
+    max-height: min(50dvh, calc(100dvh - 315px));
+  }
+}

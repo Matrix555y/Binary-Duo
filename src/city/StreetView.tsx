@@ -1,3 +1,5 @@
+import { renderRatio } from '../lib/resolution';
+import { lightweight } from '../lib/device';
 import { useEffect, useRef, useState } from 'react';
 import { Map as StreetMap, Marker, LngLatBounds } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -48,6 +50,11 @@ export default function StreetView({
   const [failed, setFailed] = useState(false);
   const live = useRef<StreetMap>();
   const overview = useRef(() => {});
+  const manualView = useRef(false);
+  const setOverview = () => {
+    manualView.current = false;
+    overview.current();
+  };
   const navigating = !!journey;
   useEffect(() => {
     const controller = new AbortController();
@@ -55,6 +62,16 @@ export default function StreetView({
     let m: StreetMap | undefined;
     let watchdog = 0;
     let observer: ResizeObserver | undefined;
+    manualView.current = false;
+    function ratio() {
+      const container = node.current!;
+      return renderRatio(
+        container.clientWidth,
+        container.clientHeight,
+        devicePixelRatio,
+        lightweight
+      );
+    }
     setError('');
     setFailed(false);
     async function setup() {
@@ -75,6 +92,8 @@ export default function StreetView({
           center: initial,
           zoom: 15.5,
           pitch: 49,
+          pixelRatio: ratio(),
+          canvasContextAttributes: { antialias: !lightweight && ratio() < 2 },
           attributionControl: false,
           renderWorldCopies: true,
           fadeDuration: 0,
@@ -86,6 +105,9 @@ export default function StreetView({
       }
       const active = m;
       live.current = active;
+      active.on('movestart', (e) => {
+        if (e.originalEvent) manualView.current = true;
+      });
       let loaded = false;
       function show() {
         if (loaded || signal.aborted) return;
@@ -105,8 +127,11 @@ export default function StreetView({
       }, 8500);
       observer = new ResizeObserver(() => {
         if (signal.aborted) return;
-        active.resize();
-        if (loaded && !node.current?.closest('.in-flight, .navigating')) overview.current();
+        const next = ratio();
+        if (active.getPixelRatio() !== next) active.setPixelRatio(next);
+        else active.resize();
+        if (loaded && !manualView.current && !node.current?.closest('.in-flight, .navigating'))
+          overview.current();
       });
       observer.observe(node.current!);
     }
@@ -181,7 +206,10 @@ export default function StreetView({
         });
       };
       overview.current = draw;
-      if (!navigating) draw();
+      if (!navigating) {
+        manualView.current = false;
+        draw();
+      }
       map.addSource('journey', {
         type: 'geojson',
         data: {
@@ -197,7 +225,11 @@ export default function StreetView({
           type: 'line',
           source: 'journey',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#06152a', 'line-width': 10, 'line-opacity': 0.74 },
+          paint: {
+            'line-color': '#06152a',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 7, 15, 11, 18, 14],
+            'line-opacity': 0.82,
+          },
         });
       map.addLayer({
         id: 'journey',
@@ -205,7 +237,7 @@ export default function StreetView({
         type: 'line',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-width': air ? 3 : 6,
+          'line-width': air ? 3 : ['interpolate', ['linear'], ['zoom'], 8, 4, 15, 6, 18, 9],
           'line-color': air ? '#ffad85' : '#d9ff45',
           ...(air ? { 'line-dasharray': [2, 2] } : {}),
         },
@@ -360,28 +392,35 @@ export default function StreetView({
         <div className="street-tools">
           <button
             aria-label="Ближе к улице"
-            onClick={() => map.zoomIn({ duration: reduced ? 0 : 260 })}
+            onClick={() => {
+              manualView.current = true;
+              map.zoomIn({ duration: reduced ? 0 : 260 });
+            }}
           >
             +
           </button>
           <button
             aria-label="Дальше от улицы"
-            onClick={() => map.zoomOut({ duration: reduced ? 0 : 260 })}
+            onClick={() => {
+              manualView.current = true;
+              map.zoomOut({ duration: reduced ? 0 : 260 });
+            }}
           >
             −
           </button>
-          <button aria-label="Обзор маршрута" onClick={() => overview.current()}>
+          <button aria-label="Обзор маршрута" onClick={setOverview}>
             ◎
           </button>
           <button
             aria-label="Наклонить карту"
-            onClick={() =>
+            onClick={() => {
+              manualView.current = true;
               map.easeTo({
                 pitch: map.getPitch() > 15 ? 0 : 55,
                 zoom: Math.max(15, map.getZoom()),
                 duration: reduced ? 0 : 450,
-              })
-            }
+              });
+            }}
           >
             3D
           </button>
