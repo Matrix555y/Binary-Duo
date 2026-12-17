@@ -19,3 +19,18 @@
 - [Ярославль](<https://ru.wikipedia.org/wiki/%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C>) · 57°37′ с. ш. 39°51′ в. д.
 - [Петрозаводск](<https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA>) · 61°47′46″ с. ш. 34°20′57″ в. д.
 - [Кызыл](<https://ru.wikipedia.org/wiki/%D0%9A%D1%8B%D0%B7%D1%8B%D0%BB>) · 51°42′ с. ш. 94°22′ в. д.
+
+## География новых анкет от 17.12.2026
+
+Города сопоставлены по русским названиям в [GeoNames cities500](https://download.geonames.org/export/dump/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Регион сверен с местом рождения в источнике анкеты.
+
+- [Гусев](https://www.geonames.org/557882/) · 54.59222, 22.19972
+- [Аткарск](https://www.geonames.org/580420/) · 51.88056, 45.00609
+- [Тобольск](https://www.geonames.org/1489530/) · 58.19807, 68.25457
+- [Выкса](https://www.geonames.org/470444/) · 55.32058, 42.17402
+- [Пикалёво](https://www.geonames.org/509598/) · 59.51833, 34.16639
+- [Ягодное](https://www.geonames.org/2119626/) · 62.52725, 149.62502
+- [Парфино](https://www.geonames.org/512570/) · 57.97259, 31.64782
+- [Златоуст](https://www.geonames.org/462444/) · 55.17182, 59.65471
+- [Похвистнево](https://www.geonames.org/507624/) · 53.65237, 52.12738
+- [Кумертау](https://www.geonames.org/539283/) · 52.76493, 55.78785
